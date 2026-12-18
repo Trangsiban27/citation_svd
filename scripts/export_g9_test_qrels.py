@@ -89,17 +89,32 @@ def export_qrels(base_dir: Path, output_dir: Path, qrels_version: str) -> dict[s
     if review_manifest.get("accessed_restricted_mapping_or_rankings") is not False:
         raise ValueError("Reviewer đã truy cập dữ liệu bị hạn chế; dừng export.")
 
+    audit_hashes = review_manifest.get("sha256", {})
+    judgments_at_audit_hash = review_manifest.get(
+        "judgments_sha256_at_audit",
+        review_manifest.get("judgments_sha256", audit_hashes.get("owner_judgments.csv")),
+    )
+    judgments_current_hash = review_manifest.get("current_judgments_sha256", judgments_at_audit_hash)
+    review_log_hash = review_manifest.get(
+        "review_log_sha256",
+        audit_hashes.get("owner_review_log_blinded.csv"),
+    )
     source_hashes = {
         "screen": blind_manifest.get("screen_sha256"),
         "mapping": blind_manifest.get("mapping_sha256"),
-        "judgments": review_manifest.get("judgments_sha256"),
-        "review_log": review_manifest.get("review_log_sha256"),
+        "judgments_current": judgments_current_hash,
+        "review_log": review_log_hash,
     }
-    if change_log_path.is_file():
-        source_hashes["change_log"] = review_manifest.get("owner_change_log_sha256")
     for key, expected in source_hashes.items():
-        if not expected or sha256_file(paths[key] if key in paths else change_log_path) != expected:
+        path_key = "judgments" if key == "judgments_current" else key
+        if not expected or sha256_file(paths[path_key]) != expected:
             raise ValueError(f"SHA-256 {key} không khớp manifest.")
+    if change_log_path.is_file():
+        expected_change_hash = review_manifest.get("owner_change_log_sha256")
+        if not expected_change_hash or sha256_file(change_log_path) != expected_change_hash:
+            raise ValueError("SHA-256 change log không khớp manifest.")
+        source_hashes["change_log"] = expected_change_hash
+    source_hashes["judgments_at_audit"] = judgments_at_audit_hash
 
     pool, _ = read_csv(paths["pool"])
     mapping, mapping_fields = read_csv(paths["mapping"])
@@ -121,7 +136,8 @@ def export_qrels(base_dir: Path, output_dir: Path, qrels_version: str) -> dict[s
     expected_count = blind_manifest.get("blind_item_count")
     if expected_count != 585 or any(len(rows) != expected_count for rows in (screen, mapping, judgments, reviews)):
         raise ValueError("Cần đủ 585 dòng nhất quán trong screen, mapping, judgments và review log.")
-    if review_manifest.get("judgment_count_reviewed") != expected_count:
+    reviewed_count = review_manifest.get("judgment_count_reviewed", review_manifest.get("rows_audited"))
+    if reviewed_count != expected_count:
         raise ValueError("Review manifest chưa bao phủ đủ 585 nhãn.")
 
     pool_pairs = {(row["query_id"], row["normalized_doi"]) for row in pool}
