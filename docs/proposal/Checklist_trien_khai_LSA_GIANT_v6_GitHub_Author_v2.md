@@ -459,9 +459,11 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 ## G9 — Test chính E1, pooling, qrels và trạng thái truy vấn (§6.2.2–6.2.3)
 
-- [ ] **TE-01 [P1]** Chạy **đúng 30 test** với `E1_T0/E1_T1` đã khóa, không sửa corpus, tokenizer, IDF, k, seed hay tie-break theo kết quả test.
-- [ ] **TE-02 [P1]** Tạo **Pool A** = union Top-10 của hai hệ thống theo DOI, giữ nguyên thứ hạng từng hệ thống.
-- [ ] **TE-03 [P1]** Gộp DOI trùng khi tạo pool chấm; giữ danh sách nguồn `source_run_id` và `source_rank` để audit.
+**Bằng chứng hiện có:** [Pool A và screen chấm mù](../evidence/G9-test-pool-current-14-q40-v1.md); 585 cặp, chưa có nhãn test. Commit evidence sẽ được ghi vào history sau khi tạo.
+
+- [x] **TE-01 [P1]** Chạy đúng 30 test query với `E1_T0/E1_T1` đã khóa k=50, không đổi corpus, tokenizer, IDF, seed hoặc tie-break. 600 dòng Top-10; cấu hình và hash ở [bằng chứng G9](../evidence/G9-test-pool-current-14-q40-v1.md).
+- [x] **TE-02 [P1]** Tạo Pool A từ union Top-10 của `E1_T0` và `E1_T1_k50` theo DOI; pool có 585 cặp duy nhất, đủ 30 query.
+- [x] **TE-03 [P1]** Gộp DOI trùng trong pool và giữ 600 `source_run_id/source_rank` rows để audit; ranking, DOI và mapping chỉ lưu local, không commit.
 - [ ] **TE-04 [P1]** Theo `QREL-ONE-HUMAN-AUDIT-v1.2`: chủ dự án gán nhãn mù duy nhất, `rel_rater2` để trống; audit read-only ghi log riêng; khóa qrels trước khi tính điểm và công bố giới hạn không có agreement/rationale từng dòng. Bản dịch title tùy chọn không được tính là chứng cứ.
 - [ ] **TE-05 [P1]** Tạo `evaluation_eligibility.csv` cho **mọi test query**: `empty_pool`, `missing_label`, `unresolved_u`, `complete_case`.
 - [ ] **TE-06 [P1]** Xử lý `missing_label` bằng cách hoàn tất chấm trước khi khóa qrels; nếu chưa thể, ghi lỗi và không tự coi là 0.
