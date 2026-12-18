@@ -79,6 +79,7 @@ def build_fingerprints(
     assignment: Path,
     output: Path,
     manifest_output: Path,
+    data_root: Path | None = None,
 ) -> list[dict[str, str | int]]:
     if output.resolve() == manifest_output.resolve():
         raise ValueError("File fingerprints và manifest phải là hai tệp riêng.")
@@ -104,7 +105,11 @@ def build_fingerprints(
             raise ValueError(f"record_scope chưa được hỗ trợ: {row['record_scope']}")
         if not row["relative_path"] or Path(row["relative_path"]).is_absolute():
             raise ValueError(f"relative_path không hợp lệ: {row['relative_path']}")
-        path = (REPO_ROOT / row["relative_path"]).resolve()
+        path = (
+            (data_root / row["file_name"]).resolve()
+            if data_root is not None
+            else (REPO_ROOT / row["relative_path"]).resolve()
+        )
         if not path.is_file() or path.name != row["file_name"]:
             raise FileNotFoundError(f"Không khớp tên/đường dẫn trong danh sách: {row['file_name']}")
 
@@ -131,9 +136,15 @@ def main() -> None:
     parser.add_argument("--assignment", type=Path, default=DEFAULT_ASSIGNMENT)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--manifest-output", type=Path, default=DEFAULT_MANIFEST)
+    parser.add_argument(
+        "--data-root",
+        type=Path,
+        default=None,
+        help="Thư mục chứa các file được giao; nếu bỏ trống dùng relative_path trong assigned_files.csv.",
+    )
     args = parser.parse_args()
 
-    rows = build_fingerprints(args.assignment, args.output, args.manifest_output)
+    rows = build_fingerprints(args.assignment, args.output, args.manifest_output, args.data_root)
     print(json.dumps({"files_fingerprinted": len(rows), "total_file_size_bytes": sum(int(row["file_size_bytes"]) for row in rows), "output": str(args.output), "manifest": str(args.manifest_output)}, ensure_ascii=False, indent=2))
 
 

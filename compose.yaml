@@ -1,0 +1,25 @@
+services:
+  lsa:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    working_dir: /workspace
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - type: bind
+        source: .
+        target: /workspace
+        read_only: true
+      - type: bind
+        source: ../1 Billion Citation Dataset
+        target: /data/giant
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./data_processed
+        target: /data/processed
+    command: ["python", "--version"]

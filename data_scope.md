@@ -12,9 +12,9 @@ Thư mục `1 Billion Citation Dataset/` trong workspace hiện có 14 CSV với
 
 Mẫu ban đầu để kiểm tra cấu trúc lấy từ các bản ghi đủ điều kiện đầu tiên trong `1 Billion Citation Dataset, v1 (17).csv`; tệp (17) thuộc `current_14` theo xác nhận phạm vi mới. Mẫu vẫn chỉ là `sample/pilot`, không phải audit toàn phân vùng; không đưa dữ liệu thô vào Git và không dùng pilot để kết luận chất lượng toàn tập.
 
-## Nguồn dữ liệu trên Google Drive
+## Chạy cục bộ và mount dữ liệu
 
-Chủ dự án cung cấp thư mục Drive `My Drive/Data Mining/1 Billion Citation Dataset`. Đã kiểm tra thấy đủ 14 tên tệp thuộc `current_14`; đây là vị trí dùng để mount trong Colab. Audit CSV toàn bộ đã chạy cục bộ từ thư mục dữ liệu. Chưa chạy train LSA toàn corpus trên Colab; kết nối điều khiển Colab từng trả `Transport closed`, cần xử lý trước bước train.
+Chủ dự án chọn chạy dự án trên máy local bằng Docker thay cho Colab. Compose mount `../1 Billion Citation Dataset/` vào `/data/giant` ở chế độ chỉ đọc; đường dẫn host phải nằm cùng cấp với repo `citation_svd/` và chứa các tên tệp trong `audit/assigned_files.csv`. Không chép dữ liệu vào image hoặc Git. Đầu ra cấp bản ghi ghi trong `/data/processed` (tương ứng `data_processed/` trên host), thư mục này bị Git bỏ qua. Thư mục Google Drive đã cung cấp trước đó là nguồn dự phòng/lưu trữ, không tự đồng bộ với container.
 
 ## Đơn vị và phạm vi phương pháp
 
@@ -26,7 +26,7 @@ Chủ dự án cung cấp thư mục Drive `My Drive/Data Mining/1 Billion Citat
 
 ## Giấy phép và chia sẻ
 
-Chủ dự án xác nhận GIANT là dữ liệu công khai, giảng viên cho phép dùng và chỉ đạo tiếp tục xử lý trên Colab mà không trì hoãn để kiểm tra riêng điều khoản. Tuy vậy, điều khoản riêng của record/tệp Harvard Dataverse theo DOI `10.7910/DVN/LXQXAO` **chưa được xác minh độc lập**. Điều khoản chung của Dataverse cho phép depositor đặt custom terms hoặc hạn chế, nên xác nhận của chủ dự án không được ghi thành “đã xác minh license”. Theo ADR-002, có thể dùng cho nghiên cứu/Colab theo chỉ đạo; không đưa raw GIANT hay bản ghi dẫn xuất vào GitHub hoặc tái phân phối ra ngoài.
+Chủ dự án xác nhận GIANT là dữ liệu công khai, giảng viên cho phép dùng và chỉ đạo tiếp tục xử lý dữ liệu được giao. Điều khoản riêng của record/tệp Harvard Dataverse theo DOI `10.7910/DVN/LXQXAO` **chưa được xác minh độc lập**. Điều khoản chung của Dataverse cho phép depositor đặt custom terms hoặc hạn chế, nên xác nhận của chủ dự án không được ghi thành “đã xác minh license”. ADR-002 lưu quyết định sử dụng trước đây; ADR-003 cập nhật nền tảng thực thi hiện tại sang Docker local. Không đưa raw GIANT hay bản ghi dẫn xuất vào GitHub hoặc tái phân phối ra ngoài.
 
 Nguồn cần kiểm tra trước khi chia sẻ:
 

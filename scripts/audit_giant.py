@@ -18,6 +18,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ASSIGNMENT = REPO_ROOT / "audit" / "assigned_files.csv"
 DEFAULT_DATA_ROOT = REPO_ROOT.parent / "1 Billion Citation Dataset"
 DEFAULT_OUTPUT_DIR = REPO_ROOT / "data_processed" / "g1_audit_current_14"
+DEFAULT_FINGERPRINTS = REPO_ROOT / "audit" / "file_fingerprints.csv"
 REQUIRED_COLUMNS = ("doi", "articleType", "citationStyle", "citationStringAnnotated")
 ASSIGNMENT_COLUMNS = {
     "file_name",
@@ -201,7 +202,13 @@ def audit_file(
     return summary
 
 
-def run_audit(assignment_path: Path, data_root: Path, output_dir: Path, trace_size: int) -> dict[str, Any]:
+def run_audit(
+    assignment_path: Path,
+    data_root: Path,
+    output_dir: Path,
+    trace_size: int,
+    fingerprints_path: Path = DEFAULT_FINGERPRINTS,
+) -> dict[str, Any]:
     assignments = read_assignment(assignment_path)
     output_dir.mkdir(parents=True, exist_ok=True)
     global_dois: dict[str, dict[str, Any]] = {}
@@ -240,12 +247,11 @@ def run_audit(assignment_path: Path, data_root: Path, output_dir: Path, trace_si
         "passed": not errors and not failures and sum(styles.values()) == total_rows and total_valid_rows + total_invalid_rows == total_rows,
     }
 
-    fingerprint_path = REPO_ROOT / "audit" / "file_fingerprints.csv"
-    with fingerprint_path.open("r", encoding="utf-8-sig", newline="") as source:
+    with fingerprints_path.open("r", encoding="utf-8-sig", newline="") as source:
         fingerprints = {row["file_name"]: row for row in csv.DictReader(source, strict=True)}
     assignment_names = {row["file_name"] for row in assignments}
     if set(fingerprints) != assignment_names:
-        raise ValueError("Tệp trong audit/file_fingerprints.csv không khớp danh sách được giao.")
+        raise ValueError("Tệp fingerprints không khớp danh sách tệp được giao.")
     manifest_names = set(fingerprints)
     sha256_values_match = all(
         re.fullmatch(r"[0-9a-f]{64}", row.get("sha256", "")) is not None
@@ -356,7 +362,7 @@ def run_audit(assignment_path: Path, data_root: Path, output_dir: Path, trace_si
         f"- Dòng hợp lệ: `{total_valid_rows:,}`; dòng lỗi cấu trúc/thiếu trường bắt buộc: `{total_invalid_rows:,}`.",
         f"- Lỗi CSV/schema: `{len(errors)}`; kiểm tra tổng style: `{'PASS' if validation['style_counts_reconcile'] else 'FAIL'}`.",
         f"- Đối soát manifest: `Σ(row_count)={manifest_row_sum:,}` / `total_rows={total_rows:,}` — `{'PASS' if validation['manifest_row_count_reconciles'] else 'FAIL'}`.",
-        f"- SHA-256 đã tính bằng `scripts/fingerprint_assigned_files.py`; manifest khớp 14 fingerprint của danh sách được giao: `{'PASS' if validation['manifest_fingerprints_match_assignment'] else 'FAIL'}`.",
+        f"- SHA-256 đã tính bằng `scripts/fingerprint_assigned_files.py`; manifest khớp {len(fingerprints)} fingerprint của danh sách được giao: `{'PASS' if validation['manifest_fingerprints_match_assignment'] else 'FAIL'}`.",
         f"- Kích thước tệp tại lượt audit khớp fingerprint: `{'PASS' if validation['current_file_sizes_match_fingerprints'] else 'FAIL'}`.",
         f"- Kết quả mục audit hiện tại: `{'PASS' if validation['passed'] else 'FAIL'}`.",
         "",
@@ -371,11 +377,12 @@ def main() -> None:
     parser.add_argument("--assignment", type=Path, default=DEFAULT_ASSIGNMENT)
     parser.add_argument("--data-root", type=Path, default=DEFAULT_DATA_ROOT)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
+    parser.add_argument("--fingerprints", type=Path, default=DEFAULT_FINGERPRINTS)
     parser.add_argument("--trace-size", type=int, default=30)
     args = parser.parse_args()
     if args.trace_size < 0:
         parser.error("--trace-size phải >= 0.")
-    result = run_audit(args.assignment, args.data_root, args.output_dir, args.trace_size)
+    result = run_audit(args.assignment, args.data_root, args.output_dir, args.trace_size, args.fingerprints)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if not result["passed"]:
         raise SystemExit(1)

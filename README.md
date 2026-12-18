@@ -21,19 +21,53 @@ Dự án nghiên cứu LSA dùng TF-IDF và Truncated SVD để truy xuất tiê
 | `report/` | Báo cáo và bảng kết quả |
 | `docs/` | Đề cương gốc, quyết định, biên bản và bằng chứng |
 
-## Môi trường
+## Môi trường chạy cục bộ bằng Docker
 
-Thông tin đo được và việc còn thiếu được ghi trong [`environment.md`](environment.md). Máy cục bộ chưa có môi trường Python dự án phù hợp. Pilot trên mẫu 500 dòng đã chạy trên Google Colab; kết quả và giới hạn được ghi trong [`docs/evidence/G1-pilot-sample.md`](docs/evidence/G1-pilot-sample.md).
+Môi trường Python được đóng gói trong Docker; không cần cài NumPy, SciPy hay scikit-learn trực tiếp lên máy. Xem cấu hình và số đo hiện tại trong [`environment.md`](environment.md). Pilot Colab trước đây chỉ là bằng chứng lịch sử, không còn là nơi chạy dự án.
 
-Để tạo lại mẫu nhỏ cục bộ (CSV và manifest sẽ nằm trong `data_raw/`, đã bị Git bỏ qua):
+Yêu cầu: Docker Desktop đang chạy; thư mục repo `citation_svd/` nằm cùng cấp với thư mục dữ liệu `1 Billion Citation Dataset/` và có đủ 14 CSV được ghi trong `audit/assigned_files.csv`. Dữ liệu nguồn được bind mount chỉ đọc; mọi tệp cấp bản ghi và đầu ra được ghi vào `data_processed/` đã bị Git bỏ qua.
+
+Từ thư mục repo, dựng image và xác nhận môi trường:
 
 ```bash
-python3 scripts/prepare_pilot_sample.py
+docker compose build
+docker compose run --rm lsa
 ```
 
-Sau đó tải `data_raw/pilot_sample.csv` lên notebook [`notebooks/colab_lsa_pilot.ipynb`](notebooks/colab_lsa_pilot.ipynb) và chạy lần lượt các ô. Mặc định chỉ lấy 500 bản ghi `citationStyle=0` đầu tiên từ shard `(17)`; mẫu này dùng cho smoke test, không đại diện toàn bộ GIANT và không phải kết quả chính thức.
+Tính lại checksum/manifest vào thư mục local bị Git bỏ qua:
 
-Khi môi trường dự án được chốt, chạy kiểm tra bằng lệnh đã ghi trong tài liệu môi trường và checklist. Không chạy trên toàn bộ dữ liệu trước khi xác nhận `assigned_files.csv`, dung lượng lưu trữ và thiết kế streaming.
+```bash
+docker compose run --rm lsa python scripts/fingerprint_assigned_files.py \
+  --data-root /data/giant \
+  --output /data/processed/g1_audit_current_14/file_fingerprints.csv \
+  --manifest-output /data/processed/g1_audit_current_14/fingerprint_manifest.csv
+```
+
+Audit toàn bộ 14 CSV theo luồng, không nạp cả corpus vào RAM:
+
+```bash
+docker compose run --rm lsa python scripts/audit_giant.py \
+  --data-root /data/giant \
+  --fingerprints /data/processed/g1_audit_current_14/file_fingerprints.csv \
+  --output-dir /data/processed/g1_audit_current_14
+```
+
+Các bước tiếp theo dùng cùng mount và thư mục đầu ra:
+
+```bash
+docker compose run --rm lsa python scripts/audit_titles.py \
+  --data-root /data/giant \
+  --audit-log /data/processed/g1_audit_current_14/audit_log.jsonl \
+  --output-dir /data/processed/g1_audit_current_14
+
+docker compose run --rm lsa python scripts/sample_giant_eda.py \
+  --data-root /data/giant \
+  --manifest /data/processed/g1_audit_current_14/manifest.csv \
+  --output-dir /data/processed/g1_audit_current_14 \
+  --sample-size 100000 --seed 42
+```
+
+Mỗi lệnh có thể chạy lại với `--rm`; dữ liệu nguồn vẫn chỉ đọc và kết quả giữ trên máy host. Không chạy huấn luyện toàn corpus trước khi chốt dtype/cấu hình SVD, ước lượng dung lượng index và hoàn tất nhãn gold/review parser ở các gate tương ứng.
 
 ## Tái lập và quản lý thí nghiệm
 

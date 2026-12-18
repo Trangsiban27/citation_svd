@@ -236,7 +236,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **G0-01 [P0]** Xác nhận bằng văn bản/ảnh chụp quy định phần GIANT do giảng viên giao (tên tệp, khoảng bản ghi, DOI hoặc tiêu chí lọc). **Bằng chứng:** `assigned_files.csv` và ghi chú xác nhận.
 - [x] **G0-02 [P0]** Phân biệt rõ 14 CSV cục bộ đã khảo sát với **phân vùng chính thức** dùng trong báo cáo; không giả định chúng là một. **Bằng chứng:** trang `data_scope.md`.
 - [x] **G0-03 [P0]** Phân công người phụ trách audit, parser/QA, thuật toán, qrels/đánh giá và phản biện báo cáo; xác định người kiểm tra chéo từng giai đoạn. **Bằng chứng:** `responsibilities.md`.
-- [ ] **G0-04 [P0]** Kiểm tra CPU, RAM, dung lượng ổ đĩa, môi trường Python, phiên bản scikit-learn, SciPy, NumPy; ghi hệ điều hành và dtype dự kiến. **Bằng chứng:** `environment.md`.
+- [x] **G0-04 [P0]** Kiểm tra CPU, RAM, dung lượng ổ đĩa, môi trường Python, phiên bản scikit-learn, SciPy, NumPy; ghi hệ điều hành và dtype dự kiến. **Bằng chứng:** `environment.md`, `Dockerfile`, `requirements.txt`.
 - [x] **G0-05 [P1]** Tạo thư mục làm việc và sơ đồ đường dẫn, tối thiểu: `data_raw/`, `data_processed/`, `audit/`, `parser_gold/`, `models/`, `queries/`, `qrels/`, `runs/`, `results/`, `report/`.
 - [x] **G0-06 [P1]** Thiết lập quản lý phiên bản mã nguồn/cấu hình, quy ước seed, thời gian UTC và cách đánh số `run_id`. **Bằng chứng:** `README.md` và `code_commit`.
 - [ ] **G0-07 [P1]** Kiểm tra giấy phép/điều kiện chia sẻ dữ liệu Harvard Dataverse; phân định tệp có thể nộp và tệp không được phát tán.
