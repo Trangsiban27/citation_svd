@@ -23,7 +23,7 @@
 | Dữ liệu và phạm vi | 39.800 title trong corpus `current_14` đã dựng; chỉ title được dùng trong khảo sát này | Không có abstract đã đăng ký; title search không đủ xác nhận semantic relevance của mọi Specialized | Khả năng chấm một số Specialized chưa thể kết luận; không loại query chỉ dựa vào vector hay ranking |
 | Query và split | 40 query, đúng số lượng/category/split; 27 information needs, không qua split | Set hiện vẫn là draft; quan hệ khái niệm giữa ML/NN/DL/CV và solar/renewable energy cần chủ dự án cân nhắc | Chưa được chạy đánh giá hoặc đóng query set |
 | Thuật toán và tham số | Không tạo ranking, không chọn `k` | Chưa có query set khóa, pool hay qrels development | Chưa thể sang bước chọn `k`; điều này phù hợp thứ tự G7→G8 |
-| Nhãn và chứng cứ | Hướng dẫn dự thảo quy định title-only, ranh giới `0/U`, blind fields và audit log | V6 yêu cầu hai người gán độc lập; đề xuất một người chấm + AI audit là thay đổi phương pháp, chưa được chủ dự án duyệt | G7 giữ BLOCK; trước khi gán nhãn phải duyệt phương án A (hai người thật theo v6) hoặc duyệt AMEND phương án B; không tuyên bố agent audit là rater thứ hai |
+| Nhãn và chứng cứ | Hướng dẫn dự thảo quy định title-only, ranh giới `0/U`, blind fields và audit log | V6 yêu cầu hai người gán độc lập; đề xuất một người chấm + audit read-only của `lsa-reviewer-2` là thay đổi phương pháp, chưa được chủ dự án duyệt | G7 giữ BLOCK; trước khi gán nhãn phải duyệt phương án A (hai người thật theo v6) hoặc duyệt AMEND phương án B; không tuyên bố audit là rater thứ hai |
 | Nguồn lực và ngân sách | Chưa có pool nên chưa biết số DOI cần gán nhãn hoặc thời gian | Ngân sách thực tế không thể tính từ số query; cách làm một người gán + agent review khác ngân sách hai annotator độc lập trong v6 | Ước lượng sau khi query được duyệt/khóa và development pool được tạo; không dùng ranking test để chọn query |
 
 ## REV-G7-01 — Đối chiếu đề cương
@@ -44,4 +44,4 @@ Giữ v6 làm tài liệu tham chiếu. Phân bổ query/split khớp dự kiế
 
 Chưa sửa đề cương v6 và chưa tạo changelog vì phương án B chưa được duyệt; quyết định hiện tại vẫn `BLOCK`. Nếu chủ dự án chọn B, cập nhật review thành `AMEND`, ghi các mục ảnh hưởng và phiên bản giao thức trước khi triển khai. G7 chưa đóng.
 
-**Commit bằng chứng:** [e3aad9d](https://github.com/Trangsiban27/citation_svd/commit/e3aad9d45e2488ea400414b0aaf40adc8564c2d2), đã push lên `main`; Author/Committer là `Trangsiban27 <trangsiban4481@gmail.com>`.
+**Commit bằng chứng:** xem commit hiện hành ghi trong lịch sử Git của `main`; bản cập nhật cuối cùng sẽ được ghi sau khi hoàn tất các hồ sơ G7.

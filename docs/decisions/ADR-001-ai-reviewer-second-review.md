@@ -18,3 +18,7 @@ Chủ dự án sẽ tạo nhãn ban đầu cho parser gold và qrels. `lsa-revie
 - Theo xác nhận của chủ dự án ngày 2026-12-18, `lsa-reviewer-2` chỉ review bộ nhãn đã được người khác tạo; không tự tạo nhãn hoặc bộ phán đoán AI riêng.
 - Chủ dự án là người chịu trách nhiệm tạo nhãn ban đầu. Chỉ bắt đầu tạo gold/qrels sau khi chuẩn bị mẫu và biểu mẫu nhãn theo chế độ blind; `lsa-reviewer-2` review sau khi bộ nhãn được lưu.
 - Không dùng nhãn này làm căn cứ tuyên bố đã hoàn thành P-07/P-08 hoặc EV-08/EV-09 theo đúng v6.
+
+## Làm rõ trước khi triển khai qrels G7
+
+Ngày 2026-12-18, chủ dự án yêu cầu phải duyệt giao thức G7 trước khi bắt đầu gán nhãn. Phân công một người tạo nhãn và `lsa-reviewer-2` review-only là lựa chọn nhân sự, **không tự động thay đổi** yêu cầu hai người chấm độc lập của v6. Với qrels G7, giữ v6 làm giao thức hiện hành cho tới khi chủ dự án chọn một người thật thứ hai theo phương án A hoặc duyệt đề xuất `QREL-ONE-HUMAN-AUDIT-v1.0-proposed` và ghi quyết định `AMEND`. Chưa có nhãn qrels nào được tạo. Làm rõ này chỉ cập nhật trạng thái triển khai qrels; không đổi phân công đã ghi cho parser gold G2.

@@ -23,7 +23,7 @@ Phương án A đáp ứng cấu trúc v6; cần lập lịch và dự toán hai
 
 Đây là phương án được đề xuất để chủ dự án cân nhắc theo phân công hiện hành. Nếu được duyệt, giao thức sẽ được đổi thành `QREL-ONE-HUMAN-AUDIT-v1.0`; đây là **một người chấm cộng kiểm toán nhất quán**, không phải hai người chấm độc lập.
 
-1. Chủ dự án tạo `rel_rater1` trên bản chấm mù, chỉ dựa vào `query_text`, `information_need`, `category` và `title_clean`.
+1. Chủ dự án tạo `rel_rater1` trên bản chấm mù, chỉ dựa vào `query_text`, `information_need` và `title_clean`.
 2. Sau khi nhãn được lưu, `lsa-reviewer-2` đọc nhãn và chứng cứ đã dùng, kiểm tra việc áp dụng quy tắc; agent không chấm lại, không sửa CSV, không đưa ra nhãn relevance thứ hai.
 3. Agent gửi nhận xét read-only theo một trong các trạng thái: `no_issue`, `owner_review_needed`, `insufficient_evidence`. Đây là trạng thái kiểm toán, không phải điểm relevance.
 4. Chủ dự án quyết định `rel_final`. Nếu đổi nhãn, ghi old/new value, lý do, nguồn chứng cứ, người sửa, thời điểm và mã sự kiện vào log append-only; giữ nguyên bản qrels cũ để audit.
@@ -46,6 +46,7 @@ Chỉ cập nhật sau khi chủ dự án đồng ý; hiện chưa sửa các t�
 | Đề cương v6 §6.2.2 | Thay hai đánh giá độc lập và phân xử bằng một người tạo nhãn cùng kiểm toán read-only; nêu rõ khác biệt và giới hạn. |
 | Đề cương v6 §6.2.3 | Giữ `rel_rater1/rel_rater2/rel_final`; `rel_rater2` để trống ở chế độ một người; bổ sung review log và change log. |
 | Đề cương v6 §6.5 | Tính lại ngân sách theo một lượt gán nhãn cộng khối lượng kiểm toán dự kiến; hiện chưa có pool để tính số. |
+| Đề cương v6 §6.4 | Giữ nguyên H1 và ngưỡng; ghi rõ kết quả chỉ được so với judgments của một người, không có kiểm định độ đồng thuận độc lập. |
 | Checklist G7/G9 | EV-08/EV-09 và TE-04 phải ghi ngoại lệ rõ; không đánh dấu hoàn thành theo nghĩa hai rater độc lập. |
 | Hướng dẫn, qrels và báo cáo | Gắn `qrels_protocol_version`; lưu riêng nhãn người tạo, ý kiến kiểm toán và mọi lần đổi `rel_final`. |
 
