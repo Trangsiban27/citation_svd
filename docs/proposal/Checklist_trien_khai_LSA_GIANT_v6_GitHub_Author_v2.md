@@ -446,7 +446,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **DEV-06 [P1]** Chọn `k=50`, mean nDCG@10 `0.0975945`, cao nhất trong các LSA candidate; áp dụng tie rule k nhỏ hơn nếu hòa. Chủ dự án đã duyệt.
 - [x] **DEV-07 [P1]** Leave-one-query-out cho kết quả k50 (bỏ S-02) và k25 (bỏ S-03); lựa chọn chỉ ổn định 1/2 fold. Hạn chế do 2 query complete-case được công bố trong evidence G8.
 - [x] **DEV-08 [P0]** Khóa TF-IDF/SVD, corpus DOI, query set, Pool A/U policy, metrics/H1, bootstrap, tie-break, ngưỡng vector và run IDs trước khi test; xem [`experiment_config.lock.json`](../../config/experiment_config.lock.json).
-- [x] **DEV-09 [P0]** Tạo [`experiment_config.lock.json`](../../config/experiment_config.lock.json) với corpus/hash, cấu hình TF-IDF/SVD, query set, development pool/qrels, run IDs và code commit; lock hiện hành `v1_1`, SHA-256 `605bc4329a2d442a995d03330157dabf1adc723f0cfd701fa6be2869a718ca57`.
+- [x] **DEV-09 [P0]** Tạo [`experiment_config.lock.json`](../../config/experiment_config.lock.json) với corpus/hash, cấu hình TF-IDF/SVD, query set, development pool/qrels, run IDs và code commit; lock hiện hành `v1_1`, SHA-256 `605bc4329a2d442a995d03330157dabf1adc723f0cfd701fa6be2869a718ca57`, cập nhật trước test ở commit `b4e19af`.
 - [x] **DEV-10 [P1]** Tạo [`posthoc_changes.md`](../../posthoc_changes.md); tại lúc khóa chưa có post-hoc change sau test. Mọi phân tích sau khi xem test phải được ghi rõ là exploratory.
 
 
@@ -613,7 +613,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 | G5 | `docs/proposal_reviews/G5_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G6 | `docs/proposal_reviews/G6_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G7 | `docs/proposal_reviews/G7_review.md` | AMEND; gate đã PASS, qrels frozen; G8 đang chạy development | v6 + phụ lục `QREL-ONE-HUMAN-AUDIT-v1.2` | `695f0aa`, `da7a772`, `a77471e`, `1afa3da`, `9ee0fe4`, `74da6c9`, `c03fdb1`, `fd39bd6`, `0e620be`, `e004ce8`, `f587b40`, `337233a`, `cd1ed1e`, `9d74ffc`, `528773a`, `516c75a`, `ee86419` (đã push main) | Trangsiban27 |
-| G8 | `docs/proposal_reviews/G8_review.md` | KEEP; gate PASS, khóa k=50 trước test; chỉ 2 dev complete-case, lựa chọn k bất ổn | v6, không đổi giả thuyết/ngưỡng | `6f3ef71` (đã commit local; chờ push) | Trangsiban27 |
+| G8 | `docs/proposal_reviews/G8_review.md` | KEEP; gate PASS, khóa k=50 trước test; chỉ 2 dev complete-case, lựa chọn k bất ổn | v6, không đổi giả thuyết/ngưỡng | `6f3ef71`, `b4e19af` (G8 review/config lock) | Trangsiban27 |
 | G9 | `docs/proposal_reviews/G9_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G10 | `docs/proposal_reviews/G10_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G11 | `docs/proposal_reviews/G11_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
