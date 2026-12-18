@@ -289,6 +289,8 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 ## G2 — Parser trích xuất title/metadata và gold độc lập (§5.2.4)
 
+> **Chỉ đạo chủ dự án ngày 18/12/2026:** Bỏ qua kiểm tra thủ công từng mẫu và tiếp tục dùng phần tử `<title>` có sẵn trong GIANT. Đây là nguồn title cấu trúc, không phải qrels và không thay thế gold độc lập; độ chính xác parser chưa được xác minh. G2 vẫn mở. Xem [DEC-002](../decisions/DEC-002-dung-title-san-co.md).
+
 - [ ] **P-01 [P0]** Xác định parser trích title, author, container-title, publisher; tắt DTD/external entity và giới hạn phục hồi XML để tránh đọc sai.
 - [ ] **P-02 [P0]** Ưu tiên parse XML hợp lệ; khi lỗi chỉ phục hồi cặp `<title>...</title>` theo quy tắc cố định; không chấp nhận mọi chuỗi không rỗng làm title.
 - [ ] **P-03 [P0]** Ghi trạng thái `parse_ok`, `recovered`, `missing_or_failed`, method/version/parser error cho từng record.
@@ -315,17 +317,19 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 ## G3 — Corpus, khử trùng DOI, tiền xử lý (§5.3–5.4)
 
-- [ ] **C-01 [P0]** Chọn **một bản đại diện/DOI**; ưu tiên `citationStyle=0` có title hợp lệ, có quy tắc fallback ổn định khi thiếu.
+- [x] **C-01 [P0]** Chọn **một bản đại diện/DOI**; ưu tiên `citationStyle=0` có title hợp lệ, có quy tắc fallback ổn định khi thiếu.
 - [ ] **C-02 [P0]** Log `title_conflict` khi một DOI có nhiều title; không gộp hai DOI khác nhau chỉ vì title giống nhau.
-- [ ] **C-03 [P0]** Tạo corpus **Title-only** (T) cho E1; lưu `normalized_doi`, `title_raw`, `title_clean`, source file/record/style, extraction_method và exclusion_reason.
+- [x] **C-03 [P0]** Tạo corpus **Title-only** (T) cho E1; lưu `normalized_doi`, `title_raw`, `title_clean`, source file/record/style, extraction_method và exclusion_reason.
 - [ ] **C-04 [P0]** Xác nhận ngôn ngữ, độ dài token, tỷ lệ title rỗng/đa ngôn ngữ; giới hạn truy vấn chính là tiếng Anh theo v6.
 - [ ] **C-05 [P0]** Chốt chuẩn Unicode NFC/NFKC, lowercase, khoảng trắng và dấu câu; kiểm thử ký hiệu `SVD`, `AI`, `R`, `C++`, từ ghép khoa học.
 - [ ] **C-06 [P0]** Chốt tokenizer; ghi rõ việc token một ký tự/ký hiệu có được giữ hay không; minh họa ít nhất 10 bản ghi trước–sau.
 - [ ] **C-07 [P1]** Quy định cách loại URL/DOI/năm/trang và stopwords; ghi lý do giữ từ chuyên môn, không lọc bỏ âm thầm.
 - [ ] **C-08 [P1]** Quy định `min_df`, `max_df`, n-gram, lemmatization (nếu có), giới hạn feature; lựa chọn trên pilot/development **không xem test**.
 - [ ] **C-09 [P0]** Khóa hàm tiền xử lý để tài liệu và truy vấn dùng cùng chuẩn hóa/tokenizer; lưu phiên bản cấu hình.
-- [ ] **C-10 [P0]** Báo cáo số DOI qua mỗi bước lọc, cả lý do loại và ánh xạ DOI ↔ dòng ma trận; không để mất thứ tự sau sort/filter.
+- [x] **C-10 [P0]** Báo cáo số DOI qua mỗi bước lọc, cả lý do loại và ánh xạ DOI ↔ dòng ma trận; không để mất thứ tự sau sort/filter.
 - [ ] **C-11 [P2]** Đối chứng E3: tạo Full-reference cleaned (R) từ cùng bản đại diện, gồm title/author/source/publisher; bỏ DOI/URL/năm/tập/kỳ/trang theo v6.
+
+**Bằng chứng corpus:** [G3–G4 corpus và TF-IDF trên current_14](../evidence/G3-G4-corpus-tfidf-current-14.md). Các mục tiền xử lý/ngôn ngữ còn lại và review G3 vẫn mở; title chưa được kiểm định độc lập.
 
 
 ### Rà soát bắt buộc sau G3 — kiểm soát tính phù hợp của đề cương
@@ -337,20 +341,22 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 ## G4 — Ma trận TF-IDF, tính tay và kiểm tra ma trận thưa (§4.2–4.3, §5.5)
 
-- [ ] **TF-01 [P0]** Ghi cấu hình TF-IDF: đề xuất ban đầu `ngram_range=(1,1)`, `min_df=2`, `max_df=0.95`, `max_features=30000`, `sublinear_tf=True`, `smooth_idf=True`, `norm='l2'`; đây **chưa phải** tham số tối ưu.
-- [ ] **TF-02 [P0]** Định nghĩa `N_fit` (tài liệu học vocabulary/IDF) khác `N_index` (tài liệu vector TF-IDF khác 0 sau lọc).
+- [x] **TF-01 [P0]** Ghi cấu hình TF-IDF: đề xuất ban đầu `ngram_range=(1,1)`, `min_df=2`, `max_df=0.95`, `max_features=30000`, `sublinear_tf=True`, `smooth_idf=True`, `norm='l2'`; đây **chưa phải** tham số tối ưu.
+- [x] **TF-02 [P0]** Định nghĩa `N_fit` (tài liệu học vocabulary/IDF) khác `N_index` (tài liệu vector TF-IDF khác 0 sau lọc).
 - [ ] **TF-03 [P0]** Trình bày TF: `0` nếu count=0, còn lại `1+ln(count)`; IDF: `ln((1+N_fit)/(1+df))+1`.
 - [ ] **TF-04 [P0]** Áp dụng chuẩn L2 theo **tài liệu**; nêu rõ trước/sau chuẩn hóa và hướng ma trận `A = term × document`, `X = A.T` khi dùng scikit-learn.
-- [ ] **TF-05 [P0]** Dựng `TfidfVectorizer` trên corpus đã chốt; lưu vocabulary, IDF, tokenizer/params và mapping hàng–DOI.
-- [ ] **TF-06 [P0]** Đếm số hàng vector 0; nếu loại **sau fit** không tự thay `N_fit` bằng `N_index` hoặc fit lại ngầm.
-- [ ] **TF-07 [P0]** Xuất shape `X = (N_index, m)`, `nnz`, density và số byte `data/indices/indptr`; giữ CSR/CSC, không dense hóa toàn corpus.
+- [x] **TF-05 [P0]** Dựng `TfidfVectorizer` trên corpus đã chốt; lưu vocabulary, IDF, tokenizer/params và mapping hàng–DOI.
+- [x] **TF-06 [P0]** Đếm số hàng vector 0; nếu loại **sau fit** không tự thay `N_fit` bằng `N_index` hoặc fit lại ngầm.
+- [x] **TF-07 [P0]** Xuất shape `X = (N_index, m)`, `nnz`, density và số byte `data/indices/indptr`; giữ CSR/CSC, không dense hóa toàn corpus.
 - [ ] **TF-08 [P0]** Làm ví dụ 3 tài liệu trong v6: `svd matrix retrieval`; `lsa svd retrieval`; `tfidf retrieval matrix`.
 - [ ] **TF-09 [P0]** Đối chiếu IDF toy: từ có `df=2` → khoảng **1,2877**, `df=1` → **1,6931**, `retrieval` có `df=3` → **1,0000**.
 - [ ] **TF-10 [P0]** Viết ma trận từ × tài liệu **5 × 3** trước L2, tính thủ công ít nhất 5 ô, rồi tính cột d1 L2 có `[0,6198; 0,6198; 0,4813; 0; 0]` theo thứ tự từ trong v6.
-- [ ] **TF-11 [P0]** Kiểm tra mô hình không có `NaN/inf`; vector tài liệu không rỗng đạt chuẩn L2 gần 1; mapping DOI không bị đảo.
+- [x] **TF-11 [P0]** Kiểm tra mô hình không có `NaN/inf`; vector tài liệu không rỗng đạt chuẩn L2 gần 1; mapping DOI không bị đảo.
 - [ ] **TF-12 [P0]** Xác minh `vectorizer.transform(query)` dùng vocabulary/IDF **đã fit**, không fit lại trên câu truy vấn.
 - [ ] **TF-13 [P1]** Báo cáo tác động `min_df ∈ {1,2,5}` trên pilot tới vocabulary, số vector rỗng, coverage và ma trận; không chọn vì test được điểm cao hơn.
 - [ ] **TF-14 [P1]** Lưu `tfidf_config.json`, model vectorizer, `tfidf_toy.md`, `tfidf_audit.csv` và checksum corpus/DOI list.
+
+**Bằng chứng TF-IDF:** [G3–G4 corpus và TF-IDF trên current_14](../evidence/G3-G4-corpus-tfidf-current-14.md). Ví dụ tính tay, `transform(query)`, khảo sát tham số và rà soát G4 vẫn mở.
 
 
 ### Rà soát bắt buộc sau G4 — kiểm soát tính phù hợp của đề cương

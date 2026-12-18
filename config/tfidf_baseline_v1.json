@@ -1,0 +1,22 @@
+{
+  "config_id": "title_tfidf_initial_v1",
+  "status": "initial_baseline_not_tuned",
+  "scope": "current_14_files",
+  "corpus": "corpus_title_current_14_v1",
+  "vectorizer": {
+    "ngram_range": [1, 1],
+    "min_df": 2,
+    "max_df": 0.95,
+    "max_features": 30000,
+    "sublinear_tf": true,
+    "smooth_idf": true,
+    "norm": "l2",
+    "lowercase": true,
+    "strip_accents": null,
+    "stop_words": null,
+    "token_pattern": "(?u)\\b\\w\\w+\\b",
+    "dtype": "float32"
+  },
+  "source_title_field": "GIANT citationStringAnnotated <title> element",
+  "parser_accuracy": "not_independently_evaluated"
+}
