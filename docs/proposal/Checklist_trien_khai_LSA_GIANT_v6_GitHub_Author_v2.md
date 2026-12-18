@@ -372,13 +372,15 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [ ] **SV-02 [P0]** Giải thích định lý Eckart–Young–Mirsky cho **truncated SVD chính xác**; không gọi output randomized SVD là nghiệm tối ưu tuyệt đối.
 - [ ] **SV-03 [P0]** Tính SVD **chính xác trên toy** sau L2; đối chiếu các giá trị kỳ dị xấp xỉ `1,3659; 0,9050; 0,5616` của v6.
 - [ ] **SV-04 [P0]** Tái dựng toy ở hạng 1 và 2; đối chiếu `R_2≈0,8949`, `E_2≈0,3242` và `E_2 ≤ E_1`; giải thích giá trị âm trong xấp xỉ hạng thấp.
-- [ ] **SV-05 [P0]** Fit `TruncatedSVD` trên ma trận sparse thực, lưu solver (`randomized`/`arpack`), `n_iter`, `n_oversamples`, dtype, random_state, phiên bản thư viện và thời gian.
+- [x] **SV-05 [P0]** Fit `TruncatedSVD` trên ma trận sparse thực, lưu solver (`randomized`/`arpack`), `n_iter`, `n_oversamples`, dtype, random_state, phiên bản thư viện và thời gian.
 - [ ] **SV-06 [P0]** Thử các `k ∈ {25,50,100,200}` hợp lệ trên **development**, không chọn k bằng test.
 - [ ] **SV-07 [P0]** Dùng `W = components_.T`, tài liệu `XW` và truy vấn `qᵀW`; bảo đảm vector tài liệu/truy vấn ở **cùng** không gian tọa độ.
-- [ ] **SV-08 [P0]** Chuẩn hóa L2 embedding khi tính cosine; ghi trường hợp vector chiếu có norm bằng 0.
-- [ ] **SV-09 [P1]** Tính `R_k^proj = ||XW||²_F / ||X||²_F`, `E_k^proj = sqrt(max(0,1−R_k^proj))`; không nhầm với `explained_variance_ratio_`.
-- [ ] **SV-10 [P0]** Lưu model SVD, `components_`, `singular_values_`, embedding và bảng `(k, R_k, E_k, fit_time)`.
+- [x] **SV-08 [P0]** Chuẩn hóa L2 embedding khi tính cosine; ghi trường hợp vector chiếu có norm bằng 0.
+- [x] **SV-09 [P1]** Tính `R_k^proj = ||XW||²_F / ||X||²_F`, `E_k^proj = sqrt(max(0,1−R_k^proj))`; không nhầm với `explained_variance_ratio_`.
+- [x] **SV-10 [P0]** Lưu model SVD, `components_`, `singular_values_`, embedding và bảng `(k, R_k, E_k, fit_time)`.
 - [ ] **SV-11 [P1]** Phân tích k quá nhỏ mất từ hiếm, k quá lớn tăng chi phí; không mặc định năng lượng giữ lại cao là nDCG cao.
+
+**Bằng chứng SVD:** [G5 embedding thăm dò trên current_14](../evidence/G5-lsa-pilot-current-14.md). `k` chưa được chọn trên development; toy chính xác, phép chiếu query, truy xuất và review G5 vẫn mở.
 
 
 ### Rà soát bắt buộc sau G5 — kiểm soát tính phù hợp của đề cương
