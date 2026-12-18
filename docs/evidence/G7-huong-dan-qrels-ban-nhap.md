@@ -1,52 +1,71 @@
-# G7 — Hướng dẫn gán nhãn qrels (bản nháp)
+# G7 — Hướng dẫn gán nhãn qrels (bản dự thảo)
 
-- **Trạng thái:** bản dự thảo, chờ chủ dự án duyệt; chưa có mẫu pool để gán nhãn.
-- **Căn cứ:** đề cương v6, §6.2.2–§6.2.3; quyết định phân công tại `responsibilities.md` và ADR-001.
-- **Phạm vi:** quy tắc nhãn, nguồn chứng cứ, thiết kế chấm mù và mẫu CSV trống. Ví dụ bên dưới là tình huống giả lập, không trích từ GIANT và không phải qrels.
+- **Trạng thái:** chờ chủ dự án duyệt; chưa có pool hoặc nhãn thật.
+- **Giao thức hiện hành:** v6 yêu cầu hai người chấm độc lập và phân xử. Không triển khai phương án một người chấm cho tới khi chủ dự án duyệt đề xuất điều chỉnh.
+- **Đề xuất thay đổi (chưa áp dụng):** [QREL-ONE-HUMAN-AUDIT-v1.0-proposed](../proposal_reviews/G7_protocol_amendment_proposal.md).
+- **Phạm vi:** ví dụ dưới đây là giả lập, không lấy từ GIANT và không phải nhãn qrels.
 
-## Đơn vị cần đánh giá
+## Đơn vị và mục tiêu đánh giá
 
-Gán nhãn mức độ liên quan giữa **một query đã duyệt** và **một DOI trong pool đã tạo theo đúng split**. Mục tiêu nhãn là nhu cầu thông tin, không phải mức khớp từ với query. Không đánh giá model, cách truy xuất, chất lượng trích parser hay tính đúng của trích dẫn.
+Đơn vị đánh giá là một cặp **query đã được duyệt – DOI trong pool đã tạo theo split tương ứng**. Gán nhãn dựa trên mức title đáp ứng `information_need`; không chấm mức trùng từ giữa query và title, không đánh giá model hay chất lượng parser.
 
 | Nhãn | Quy tắc |
 |---|---|
-| `2` | Chứng cứ được phép cho thấy title đáp ứng trực tiếp nhu cầu thông tin chính. |
-| `1` | Title thể hiện một phần nhu cầu hoặc một khía cạnh hẹp có ích, nhưng không đáp ứng đầy đủ nhu cầu. Ghi phần nào được đáp ứng. |
-| `0` | Title nêu rõ chủ đề khác và có đủ thông tin để bác bỏ liên quan tới nhu cầu. Không dùng `0` chỉ vì thiếu từ khóa hoặc title quá ngắn/mơ hồ. |
-| `U` | Chứng cứ hiện có không đủ để phân biệt `0`, `1`, `2`; giữ nguyên `U`, ghi rõ còn thiếu thông tin gì. |
+| `2` | Title cung cấp bằng chứng trực tiếp cho nhu cầu thông tin chính. |
+| `1` | Title liên quan rõ tới một phần hoặc khía cạnh hẹp của nhu cầu, nhưng không đáp ứng đầy đủ phạm vi nhu cầu. Ghi rõ phần được đáp ứng. |
+| `0` | Title có nội dung đủ cụ thể để kết luận chủ đề không liên quan tới nhu cầu. Cần có bằng chứng dương cho một chủ đề khác; không gán `0` chỉ vì thiếu từ khóa query. |
+| `U` | Title thiếu hoặc quá mơ hồ để xác nhận `0`, `1` hay `2`. Ghi rõ thiếu thông tin nào; không suy đoán. |
 
-`U` không đồng nghĩa với không liên quan. Không ép `U` thành `0` để hoàn tất bảng. Không dùng vector TF-IDF/LSA, feature coverage, OOV, thứ hạng, cosine, tên model hoặc nguồn pool để suy ra nhãn.
+### Ranh giới `0` và `U`
 
-## Ví dụ giả lập để thống nhất cách hiểu
+- Dùng `0` khi title nói rõ một chủ đề khác, nên có căn cứ để bác bỏ liên quan. Ví dụ: nhu cầu về chất lượng nước; title “Neural networks for protein sequence classification” mô tả một bài toán khác rõ ràng.
+- Dùng `U` khi title không đủ thông tin để xác nhận hoặc bác bỏ liên quan. Ví dụ: cùng nhu cầu chất lượng nước; title “Environmental monitoring in lake systems” không nói rõ có đo/đánh giá chất lượng nước hay không.
+- Không đồng nhất “không thấy từ query” với “không liên quan”. Title ngắn, khái quát hoặc thiếu khía cạnh cần thiết thường là `U`, không phải `0`.
+- Không dùng `U` nếu title đã đủ cụ thể để kết luận `0`, `1` hoặc `2`; ghi lý do ngắn để người review kiểm tra được.
 
-Các title dưới đây được đặt ra chỉ để minh họa quy tắc; chúng không phải bài báo hay DOI trong corpus.
+## Ví dụ ranh giới (tất cả đều giả lập)
 
-| Nhu cầu thông tin giả lập | Title giả lập | Nhãn minh họa | Lý do |
-|---|---|---:|---|
-| Nghiên cứu năng lượng mặt trời cho phát điện hoặc nhiệt | “Thermal performance of solar collectors for water heating” | `2` | Title nêu trực tiếp ứng dụng thu năng lượng mặt trời cho mục đích nhiệt. |
-| Chỉ số hóa học và sinh học của chất lượng nước | “Lead concentrations in a river after industrial discharge” | `1` | Có chỉ số hóa học của nước, nhưng không thể hiện đánh giá rộng hơn hoặc chỉ số sinh học. |
-| Nghiên cứu độ bền của mô hình ngôn ngữ trước tấn công đối kháng | “Neural networks for classifying protein sequences” | `0` | Title nêu rõ bài toán khác; không có chủ đề về mô hình ngôn ngữ hay tấn công đối kháng. |
-| Giải trình tự RNA đơn bào để phân tích biểu hiện gene khác biệt | “A framework for analyzing cell-level measurements” | `U` | Title quá chung; không xác nhận RNA-seq, biểu hiện gene hay nội dung trái với nhu cầu. |
+Nhu cầu thông tin giả lập cho các dòng dưới đây: **nghiên cứu đánh giá chất lượng nước bằng các chỉ số hóa học và sinh học**.
 
-Không sao chép các ví dụ vào tệp qrels. Khi chấm thật, lưu căn cứ từ title đã hiển thị và lý do ngắn cho `0`, `1`, `U`.
+| Title giả lập | Nhãn minh họa | Vì sao |
+|---|---:|---|
+| “Chemical and microbial indicators of lake water quality” | `2` | Có cả chỉ số hóa học và sinh học gắn trực tiếp với chất lượng nước. |
+| “Lead levels in river water following industrial discharge” | `1` | Có một chỉ số hóa học liên quan, nhưng title không cho thấy phạm vi đánh giá đủ rộng hoặc khía cạnh sinh học. |
+| “Neural networks for protein sequence classification” | `0` | Title mô tả rõ chủ đề khác, đủ căn cứ để bác bỏ liên quan. |
+| “Environmental monitoring in lake systems” | `U` | Chỉ nêu giám sát môi trường hồ; chưa cho biết có đo chất lượng nước hay các chỉ số liên quan. |
 
-## Chứng cứ được phép và cách chấm mù
+Không sao chép ví dụ vào bất kỳ tệp nhãn nào. Đây chỉ là ví dụ quy tắc, không đại diện cho tài liệu trong corpus.
 
-1. Mặc định chỉ hiển thị `query_text`, `information_need`, `category` và title sạch `title_clean`. Title là trường corpus được chọn trước khi retrieval; hiện chưa có abstract đã đăng ký làm nguồn đánh giá.
-2. Ẩn `normalized_doi`, `source_file`, `record_number`, trạng thái/kết quả parser, tên hệ thống, `run_id`, pool source, model, rank, score/cosine và mọi nhãn của người khác trong màn hình chấm ban đầu. Dùng `blind_item_id` để ghép kết quả với DOI sau khi chấm.
-3. Không mở raw citation hoặc tra cứu web tùy ý trong lúc chấm. Nếu chủ dự án sau này cho phép abstract hay nguồn ngoài, cần chốt nguồn, trường, phiên bản/ngày truy cập và quy tắc dùng thống nhất trước khi bắt đầu; phải lưu nguồn cụ thể cho từng nhãn.
-4. Nếu title thiếu thông tin cần thiết, gán `U` theo quy tắc; không đoán dựa trên tác giả, venue, năm, từ khóa query, feature coverage hay các title khác của cùng DOI.
-5. Giữ tách biệt bản chấm và bảng ánh xạ `blind_item_id → pool_id, query_id, normalized_doi`. Chỉ người quản lý qrels mở bảng ánh xạ sau khi đợt chấm được lưu.
+## Nguồn chứng cứ và chấm mù
 
-## Vai trò đã được chủ dự án xác nhận
+1. Bản chấm chỉ hiển thị `query_text`, `information_need` và `title_clean`. Không hiển thị category/split nếu không cần cho người chấm.
+2. Giữ DOI chuẩn hóa và bảng nối `blind_item_id → pool_id, query_id, normalized_doi` tách riêng; mở bảng nối sau khi lượt chấm đã lưu.
+3. Ẩn hệ thống/model, `run_id`, nguồn pool, rank, score/cosine, thứ tự retrieval, trạng thái parser và nhãn của người chấm khác. Xáo thứ tự các hàng và dùng mã mù.
+4. Mặc định chỉ dùng title sạch từ corpus GIANT. Không tra cứu web tùy ý, không mở raw citation trong lúc chấm. Tác giả, venue, năm, DOI và mức phủ từ vựng không phải căn cứ nhãn trong giao thức title-only này.
+5. Nếu chủ dự án muốn dùng abstract hoặc nguồn ngoài, phải duyệt và khóa nguồn, phiên bản/ngày truy cập, trường hiển thị và cách lưu chứng cứ trước khi chấm; dùng cùng quy tắc cho mọi ứng viên. Khi chứng cứ title-only không đủ, dùng `U`.
+6. Không dùng feature coverage, OOV, vector TF-IDF/LSA, rank, score hay kết quả của bất kỳ model nào để gán hoặc sửa nhãn.
 
-- Chủ dự án tạo nhãn ban đầu và chịu trách nhiệm quyết định nhãn cuối.
-- `lsa-reviewer-2` chỉ đọc các nhãn đã có, kiểm tra quy tắc/chứng cứ, rồi gửi review read-only với một trong các kết luận `không thấy vấn đề`, `cần chủ dự án xem lại` hoặc `không đủ chứng cứ để kiểm tra`. Agent không sửa CSV, không gán `rel_rater2`, không thay `rel_final`, không tạo bộ nhãn riêng; chủ dự án ghi nhận kết quả review vào audit trail nếu cần.
-- Nếu dùng các cột review trong mẫu, `reviewer2_status` lưu `no_issue`, `owner_review_needed` hoặc `insufficient_evidence`; đây là trạng thái kiểm tra, không phải mức relevance. Chủ dự án nhập các trường này sau khi nhận review read-only.
-- Đây là sai khác đã xác nhận so với v6, vốn yêu cầu hai người gán nhãn độc lập và phân xử. Vì vậy không được báo inter-annotator agreement hoặc tuyên bố EV-08/EV-09 đạt đầy đủ theo v6. Cần công khai giới hạn này khi review G7 và trong báo cáo.
+## Gán nhãn, review và audit trail
 
-## Mẫu và trạng thái
+### Theo v6 — hai người chấm độc lập
 
-`qrels/qrels_template_draft.csv` hiện chỉ có dòng header theo các trường tối thiểu v6 cùng các trường lưu review read-only; không có query, DOI hoặc nhãn. Sau khi bắt đầu, `rel_rater1` là nhãn ban đầu của chủ dự án; `rel_rater2` sẽ để trống theo quyết định không có annotator thứ hai; `rel_final` do chủ dự án quyết định sau khi xem review. `reviewer2_status`, `reviewer2_comment`, `reviewed_by`, `reviewed_at` ghi lại trạng thái và nội dung review mà chủ dự án nhận được, không phải nhãn agent tạo. Hiện tất cả trường đều trống. Mẫu chưa sẵn sàng sử dụng trước khi query được duyệt/khóa, pool hợp lệ được tạo, và chủ dự án xác nhận quy trình blind.
+Hai người thật nhận cùng bản chấm mù nhưng không xem nhãn/ghi chú của nhau, tự gán `0/1/2/U`, rồi mới so sánh. Giữ cả hai nhãn; bất đồng do người có trách nhiệm phân xử và ghi `adjudication_reason`. `lsa-reviewer-2` không thay một người chấm.
 
-Sau khi có qrels thật, mỗi dòng phải là duy nhất theo `pool_id–query_id–normalized_doi`; lưu phiên bản, lý do nếu nhãn đổi sau review và provenance chứng cứ. Không ghi đè bản đã lưu; mọi sửa đổi cần log/audit trail.
+### Nếu chủ dự án duyệt phương án một người chấm
+
+Phương án này chưa được duyệt và chưa áp dụng. Nếu được chấp thuận theo đề xuất `QREL-ONE-HUMAN-AUDIT-v1.0`:
+
+- Chủ dự án tạo `rel_rater1`; `rel_rater2` để trống cho mọi dòng. Nhận xét kiểm toán không được chép vào trường nhãn này.
+- `lsa-reviewer-2` chỉ đọc nhãn đã lưu cùng title/chứng cứ, rồi gửi kết quả kiểm toán read-only: `no_issue`, `owner_review_needed` hoặc `insufficient_evidence`. Agent không sửa CSV và không đưa ra mức relevance thứ hai.
+- Chủ dự án quyết định `rel_final`. Nếu đổi nhãn sau review, ghi old/new, lý do, chứng cứ, người đổi, thời gian và mã sự kiện vào change log append-only. Bản qrels đang dùng có thể phản ánh giá trị mới nhất nhưng không được xóa lịch sử.
+- `review_outcome` và nhận xét là metadata kiểm toán, không phải nhãn hay phân xử độc lập. Không tuyên bố hai rater độc lập hoặc agreement.
+
+Mọi thay đổi phương pháp phải chờ chủ dự án duyệt đề xuất; khi được duyệt mới cập nhật phiên bản giao thức và changelog. Trước đó, v6 là tham chiếu và G7 tiếp tục `BLOCK`.
+
+## Tệp mẫu (đều rỗng dữ liệu)
+
+- [`qrels_template_draft.csv`](../../qrels/qrels_template_draft.csv): chỉ header v6 và `blind_item_id`; chưa có query, DOI hay nhãn. `adjudication_reason` chỉ dùng nếu có phân xử giữa hai nhãn độc lập.
+- [`qrels_review_log_template_draft.csv`](../../qrels/qrels_review_log_template_draft.csv): lưu kết quả kiểm toán read-only và phản hồi của chủ dự án; không chứa mức relevance do agent tạo.
+- [`qrels_change_log_template_draft.csv`](../../qrels/qrels_change_log_template_draft.csv): lưu từng lần thay đổi trường, gồm `rel_final`, với giá trị cũ/mới và lý do.
+
+Tất cả tệp trên hiện chỉ có header. Chưa tạo pool, chưa có qrels thật và chưa bắt đầu gán nhãn.

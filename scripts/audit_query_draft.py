@@ -70,7 +70,7 @@ def audit(draft_path: Path, vectorizer_path: Path, lsa_model_path: Path, output_
         or row["editor"] not in {"Codex (AI-assisted draft)", "Codex (AI-assisted revision)"}
         or row["reviewed_by"] != "Trangsiban27"
         or row["review_status"] != "changes_requested"
-        or row["approval_status"] != "not_approved"
+        or row["approval_status"] != "awaiting_owner_approval"
         or row["approved_by"].strip()
         or row["approved_at"].strip()
         for row in rows
@@ -144,7 +144,7 @@ def audit(draft_path: Path, vectorizer_path: Path, lsa_model_path: Path, output_
         "information_need_count": len(need_splits),
         "owner_reviewed_by": "Trangsiban27",
         "review_status": "changes_requested",
-        "approval_status": "not_approved",
+        "approval_status": "awaiting_owner_approval",
         "tfidf_query_zero_count": tfidf_zero_count,
         "lsa_query_zero_count_among_nonzero_tfidf": lsa_zero_count,
         "feature_coverage_min": min(coverage_values) if coverage_values else None,
