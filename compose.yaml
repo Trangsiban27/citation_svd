@@ -40,3 +40,19 @@ services:
         source: ./data_processed
         target: /data/processed
     command: ["python", "scripts/label_parser_gold.py"]
+
+  gan_qrels:
+    image: citation_svd-lsa
+    init: true
+    working_dir: /workspace
+    ports:
+      - "127.0.0.1:8766:8766"
+    volumes:
+      - type: bind
+        source: .
+        target: /workspace
+        read_only: true
+      - type: bind
+        source: ./data_processed/g7_dev_pool_current_14_q40_v1/owner_annotation
+        target: /data/annotation
+    command: ["python", "scripts/label_qrels.py", "--data-dir", "/data/annotation", "--host", "0.0.0.0", "--port", "8766"]
