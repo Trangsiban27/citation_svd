@@ -403,7 +403,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [ ] **Q-09 [P1]** Kiểm thử OOV: unigram coverage, feature coverage, query zero-vector, latent zero-vector theo cả L/P/S trên **mọi truy vấn**.
 - [ ] **Q-10 [P1]** Ghi chẩn đoán tại `query_diagnostics.csv` và lưu đầu ra tại `runs.csv`/tệp ranking theo `run_id`.
 
-**Tiến độ hiện tại:** `scripts/retrieve_query.py` đã triển khai đường truy vấn TF-IDF/LSA, OOV, zero-vector và tie-break DOI. `queries/` và `qrels/` hiện chưa có dữ liệu; chưa chạy truy vấn thực, chưa tạo nhãn, và chưa đánh dấu các mục Q-01–Q-10 hoàn thành.
+**Tiến độ hiện tại:** `scripts/retrieve_query.py` đã triển khai đường truy vấn TF-IDF/LSA, OOV, zero-vector và tie-break DOI. `queries/` hiện có bản nháp chưa duyệt/chưa khóa; `qrels/` chưa có nhãn. Chưa chạy ranking thực và Q-01–Q-10 vẫn mở.
 
 
 ### Rà soát bắt buộc sau G6 — kiểm soát tính phù hợp của đề cương
@@ -415,16 +415,18 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 ## G7 — Thiết kế query set, gán nhãn và khóa split (§6.2.1–6.2.3)
 
-- [ ] **EV-01 [P1]** Soạn **40 truy vấn** và `information_need`: 10 development (4 L, 3 P, 3 S), 30 test (10 L, 10 P, 10 S).
-- [ ] **EV-02 [P1]** Định nghĩa L = lexical, P = paraphrase, S = specialized; bảo đảm P thực sự đổi cách diễn đạt, không chỉ đảo vị trí từ.
+- [x] **EV-01 [P1]** Soạn **40 truy vấn** và `information_need`: 10 development (4 L, 3 P, 3 S), 30 test (10 L, 10 P, 10 S).
+- [x] **EV-02 [P1]** Định nghĩa L = lexical, P = paraphrase, S = specialized; bảo đảm P thực sự đổi cách diễn đạt, không chỉ đảo vị trí từ.
 - [ ] **EV-03 [P1]** Khóa `information_need_id`, `query_id`, `query_text`, `category`, `split`, người soạn, thời điểm và quy tắc lựa chọn trước khi xem thứ hạng.
-- [ ] **EV-04 [P1]** Đưa các paraphrase của cùng một information need vào **cùng split**, không cho chủ đề gần trùng rò rỉ giữa dev/test.
-- [ ] **EV-05 [P1]** Khảo sát độ phủ chủ đề trong corpus nhằm chọn truy vấn có thể đánh giá; không loại truy vấn chỉ vì LSA đạt điểm thấp.
+- [x] **EV-04 [P1]** Đưa các paraphrase của cùng một information need vào **cùng split**, không cho chủ đề gần trùng rò rỉ giữa dev/test.
+- [x] **EV-05 [P1]** Khảo sát độ phủ chủ đề trong corpus nhằm chọn truy vấn có thể đánh giá; không loại truy vấn chỉ vì LSA đạt điểm thấp.
 - [ ] **EV-06 [P1]** Viết sổ tay gán nhãn: `0` không liên quan, `1` liên quan một phần, `2` liên quan rõ, `U` thiếu chứng cứ; có ví dụ minh họa.
 - [ ] **EV-07 [P1]** Quy định trường chứng cứ được phép nhìn khi đánh giá (title/metadata) và cách xử lý `U` trước khi gán nhãn.
 - [ ] **EV-08 [P1]** Thiết kế màn hình/tệp chấm **ẩn model, điểm similarity, vị trí xếp hạng**; hai người đánh giá độc lập và phân xử.
 - [ ] **EV-09 [P1]** Lưu qrels theo `query_id–normalized_doi`, nhãn từng người, nhãn cuối, lý do phân xử và nguồn bằng chứng.
 - [ ] **EV-10 [P1]** Xuất `queries.csv`, sổ tay annotation, `query_set_id`, seed và `frozen_at`.
+
+**Bằng chứng query draft:** [G7 query nháp trên current_14](../evidence/G7-query-draft-current-14.md). EV-03 và EV-06–EV-10 còn mở; chưa duyệt/khóa query, chưa có qrels và chưa xem rankings.
 
 
 ### Rà soát bắt buộc sau G7 — kiểm soát tính phù hợp của đề cương
