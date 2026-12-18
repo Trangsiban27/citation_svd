@@ -438,7 +438,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 ## G8 — Development, chọn k và khóa test (§6.2.2, §6.4)
 
-- [x] **DEV-01 [P1]** Với **10 dev**, chạy `E1_T0` và `E1_T1` tại mọi k đã chốt; hợp **Top-10 theo DOI** của tất cả cấu hình tạo pool development. Pool 393 cặp; xem [bằng chứng](../evidence/G7-dev-pool-current-14-q40-v1.md).
+- [x] **DEV-01 [P1]** Với **10 dev**, chạy `E1_T0` và `E1_T1` tại mọi k đã chốt; hợp **Top-10 theo DOI** của tất cả cấu hình tạo pool development. Pool 393 cặp; xem [bằng chứng](../evidence/G7-dev-pool-current-14-q40-v1.md), commit evidence `74da6c9`.
 - [ ] **DEV-02 [P1]** Che nguồn pool; chủ dự án chấm mù theo giao thức AMEND; `rel_rater2` để trống; sau khi lưu nhãn, `lsa-reviewer-2` audit read-only; không coi đây là hai rater và không tính agreement.
 - [ ] **DEV-03 [P1]** Kiểm tra mọi DOI trong Top-10 ứng viên có nhãn cuối hợp lệ hoặc trạng thái `U` được ghi rõ.
 - [ ] **DEV-04 [P1]** Dùng cùng tập dev `complete_case` cho T0 và mọi k T1; báo chính xác số truy vấn dev còn lại.
@@ -612,7 +612,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 | G4 | `docs/proposal_reviews/G4_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G5 | `docs/proposal_reviews/G5_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G6 | `docs/proposal_reviews/G6_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
-| G7 | `docs/proposal_reviews/G7_review.md` | AMEND; gate còn mở chờ owner qrels/audit | v6 + phụ lục `QREL-ONE-HUMAN-AUDIT-v1.0` | `695f0aa`, `da7a772`, `a77471e`, `1afa3da`, `9ee0fe4` (đã push main) | Trangsiban27 |
+| G7 | `docs/proposal_reviews/G7_review.md` | AMEND; gate còn mở chờ owner qrels/audit | v6 + phụ lục `QREL-ONE-HUMAN-AUDIT-v1.0` | `695f0aa`, `da7a772`, `a77471e`, `1afa3da`, `9ee0fe4`, `74da6c9` (đã push main) | Trangsiban27 |
 | G8 | `docs/proposal_reviews/G8_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G9 | `docs/proposal_reviews/G9_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G10 | `docs/proposal_reviews/G10_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |

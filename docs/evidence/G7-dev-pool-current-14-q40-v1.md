@@ -7,7 +7,7 @@
 - **Split đã chạy:** chỉ 10 development query; không đọc hoặc xếp hạng 30 query test.
 - **Thời điểm chạy pool (UTC):** `2026-12-18T12:31:35.623589+00:00`.
 - **Mã nguồn chạy pool:** commit `a77471e076e0b9261e3bfcc8beae1d66538d9b6b`.
-- **Các commit liên quan đã push lên `main`:** `695f0aa` (khóa query và AMEND), `da7a772` (cấu hình/script pool), `a77471e` (sửa schema diagnostics), `1afa3da` (UI), `9ee0fe4` (giới hạn mount để UI không đọc mapping). Author/Committer đều là `Trangsiban27 <trangsiban4481@gmail.com>`.
+- **Các commit liên quan đã push lên `main`:** `695f0aa` (khóa query và AMEND), `da7a772` (cấu hình/script pool), `a77471e` (sửa schema diagnostics), `1afa3da` (UI), `9ee0fe4` (giới hạn mount để UI không đọc mapping), `74da6c9` (bằng chứng pool và ngân sách). Author/Committer đều là `Trangsiban27 <trangsiban4481@gmail.com>`.
 
 ## Ranking và gộp DOI
 
