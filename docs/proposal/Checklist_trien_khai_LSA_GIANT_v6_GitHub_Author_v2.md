@@ -422,7 +422,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **EV-05 [P1]** Khảo sát độ phủ chủ đề trong corpus nhằm chọn truy vấn có thể đánh giá; không loại truy vấn chỉ vì LSA đạt điểm thấp.
 - [x] **EV-06 [P1]** Viết sổ tay gán nhãn: `0` không liên quan, `1` liên quan một phần, `2` liên quan rõ, `U` thiếu chứng cứ; có ví dụ minh họa.
 - [x] **EV-07 [P1]** Quy định trường chứng cứ được phép nhìn (chỉ title) và cách xử lý `U` trước khi gán nhãn.
-- [x] **EV-08 [P1]** Thiết kế màn hình/tệp chấm mù, ẩn model/điểm similarity/rank; chủ dự án là người gán nhãn duy nhất, `lsa-reviewer-2` chỉ audit read-only sau khi lưu nhãn. Form không có ô nhập rationale; lý do sửa `rel_final` vẫn bắt buộc. Bằng chứng: 393 dòng screen, mapping tách biệt và giao diện local đã kiểm tra API.
+- [x] **EV-08 [P1]** Thiết kế màn hình/tệp chấm mù v1.1, ẩn model/điểm similarity/rank; chủ dự án là người gán nhãn duy nhất, `lsa-reviewer-2` chỉ audit read-only sau khi lưu nhãn. Form không có ô nhập rationale; lý do sửa `rel_final` vẫn bắt buộc. Bằng chứng: 393 dòng screen, mapping tách biệt và giao diện local đã kiểm tra API.
 - [ ] **EV-09 [P1]** Lưu qrels theo `query_id–normalized_doi` với `rel_rater2` để trống; `evidence_source=title_clean`; lưu review log riêng và change log append-only cho mọi lần sửa `rel_final`.
 - [x] **EV-10 [P1]** Xuất `queries.csv`, sổ tay annotation, `query_set_id`, seed và `frozen_at`; seed ghi `null` kèm lý do vì bộ query được biên tập thủ công.
 
@@ -612,7 +612,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 | G4 | `docs/proposal_reviews/G4_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G5 | `docs/proposal_reviews/G5_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G6 | `docs/proposal_reviews/G6_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
-| G7 | `docs/proposal_reviews/G7_review.md` | AMEND; gate còn mở chờ owner qrels/audit | v6 + phụ lục `QREL-ONE-HUMAN-AUDIT-v1.1` | `695f0aa`, `da7a772`, `a77471e`, `1afa3da`, `9ee0fe4`, `74da6c9`, `9784971` (đã push main) | Trangsiban27 |
+| G7 | `docs/proposal_reviews/G7_review.md` | AMEND; gate còn mở chờ owner qrels/audit | v6 + phụ lục `QREL-ONE-HUMAN-AUDIT-v1.1` | `695f0aa`, `da7a772`, `a77471e`, `1afa3da`, `9ee0fe4`, `74da6c9`, `9784971`, `c03fdb1` (đã push main) | Trangsiban27 |
 | G8 | `docs/proposal_reviews/G8_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G9 | `docs/proposal_reviews/G9_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G10 | `docs/proposal_reviews/G10_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
