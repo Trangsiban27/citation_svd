@@ -403,6 +403,8 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [ ] **Q-09 [P1]** Kiểm thử OOV: unigram coverage, feature coverage, query zero-vector, latent zero-vector theo cả L/P/S trên **mọi truy vấn**.
 - [ ] **Q-10 [P1]** Ghi chẩn đoán tại `query_diagnostics.csv` và lưu đầu ra tại `runs.csv`/tệp ranking theo `run_id`.
 
+**Tiến độ hiện tại:** `scripts/retrieve_query.py` đã triển khai đường truy vấn TF-IDF/LSA, OOV, zero-vector và tie-break DOI. `queries/` và `qrels/` hiện chưa có dữ liệu; chưa chạy truy vấn thực, chưa tạo nhãn, và chưa đánh dấu các mục Q-01–Q-10 hoàn thành.
+
 
 ### Rà soát bắt buộc sau G6 — kiểm soát tính phù hợp của đề cương
 
