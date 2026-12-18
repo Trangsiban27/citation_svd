@@ -1,7 +1,10 @@
 {
-  "lock_id": "E1_current_14_q40_v1_k50_lock_v1",
+  "lock_id": "E1_current_14_q40_v1_k50_lock_v1_1",
+  "lock_revision": 2,
+  "supersedes_lock_sha256": "76562a29513da3d87b4a23e8c6013f9f3ff7eea1acc1efbb3da02b581be3afd5",
+  "lock_change_reason": "Before the first successful test ranking, fixed a path conversion error in the Pool A runner. The prior attempt stopped before writing ranking rows; research parameters and k remain unchanged.",
   "status": "locked_before_test",
-  "locked_at_utc": "2026-12-18T15:13:50Z",
+  "locked_at_utc": "2026-12-18T15:16:05Z",
   "locked_by": "Codex at project owner's direction",
   "experiment_id": "E1",
   "scope": "current_14_files",
@@ -111,7 +114,7 @@
   },
   "retrieval": {
     "retrieval_algorithm_commit": "8ea7576",
-    "test_pool_pipeline_commit": "7bb59fd",
+    "test_pool_pipeline_commit": "3590d92",
     "tie_break": "descending score, then ascending normalized DOI",
     "zero_vector_tolerance_l2": 1e-12,
     "normalization": "L2-normalize document embeddings and projected nonzero query vector"

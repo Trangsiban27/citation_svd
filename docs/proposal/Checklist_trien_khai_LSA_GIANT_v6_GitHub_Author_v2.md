@@ -446,7 +446,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **DEV-06 [P1]** Chọn `k=50`, mean nDCG@10 `0.0975945`, cao nhất trong các LSA candidate; áp dụng tie rule k nhỏ hơn nếu hòa. Chủ dự án đã duyệt.
 - [x] **DEV-07 [P1]** Leave-one-query-out cho kết quả k50 (bỏ S-02) và k25 (bỏ S-03); lựa chọn chỉ ổn định 1/2 fold. Hạn chế do 2 query complete-case được công bố trong evidence G8.
 - [x] **DEV-08 [P0]** Khóa TF-IDF/SVD, corpus DOI, query set, Pool A/U policy, metrics/H1, bootstrap, tie-break, ngưỡng vector và run IDs trước khi test; xem [`experiment_config.lock.json`](../../config/experiment_config.lock.json).
-- [x] **DEV-09 [P0]** Tạo [`experiment_config.lock.json`](../../config/experiment_config.lock.json) với corpus/hash, cấu hình TF-IDF/SVD, query set, development pool/qrels, run IDs và code commit; SHA-256 `76562a29513da3d87b4a23e8c6013f9f3ff7eea1acc1efbb3da02b581be3afd5`.
+- [x] **DEV-09 [P0]** Tạo [`experiment_config.lock.json`](../../config/experiment_config.lock.json) với corpus/hash, cấu hình TF-IDF/SVD, query set, development pool/qrels, run IDs và code commit; lock hiện hành `v1_1`, SHA-256 `605bc4329a2d442a995d03330157dabf1adc723f0cfd701fa6be2869a718ca57`.
 - [x] **DEV-10 [P1]** Tạo [`posthoc_changes.md`](../../posthoc_changes.md); tại lúc khóa chưa có post-hoc change sau test. Mọi phân tích sau khi xem test phải được ghi rõ là exploratory.
 
 
@@ -455,7 +455,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **REV-G8-01 [P0]** Đối chiếu v6 với kết quả development: chỉ 2/10 complete-case; k50 được chọn nhưng LOO đổi sang k25 khi bỏ S-03; test chưa chạy. Rủi ro và giới hạn ghi tại [G8 review](../proposal_reviews/G8_review.md).
 - [x] **REV-G8-02 [P0]** Lập [G8 review](../proposal_reviews/G8_review.md), quyết định `KEEP`; giữ nguyên H1, metrics và ngưỡng v6; khóa corpus, query set, Pool A/U, run IDs trước khi mở G9. Chưa có ranking test.
 
-**Gate G8:** PASS — `k=50` đã khóa cho E1 test, có qrels development và biên bản lựa chọn. Config lock SHA-256 `76562a29513da3d87b4a23e8c6013f9f3ff7eea1acc1efbb3da02b581be3afd5`; commit `6f3ef71`.
+**Gate G8:** PASS — `k=50` đã khóa cho E1 test, có qrels development và biên bản lựa chọn. Config lock hiện hành `v1_1`, SHA-256 `605bc4329a2d442a995d03330157dabf1adc723f0cfd701fa6be2869a718ca57`; commit ghi trong history.
 
 ## G9 — Test chính E1, pooling, qrels và trạng thái truy vấn (§6.2.2–6.2.3)
 

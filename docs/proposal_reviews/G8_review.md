@@ -24,6 +24,7 @@ Pool B/C không được đăng ký cho lần này; chưa chọn 9 query pooling
 
 - Chi tiết lựa chọn và giới hạn: [`G8-development-selection-current-14-q40-v1.md`](../evidence/G8-development-selection-current-14-q40-v1.md).
 - Config lock: [`config/experiment_config.lock.json`](../../config/experiment_config.lock.json).
+- Bản lock đầu được supersede trước test sau khi pipeline dừng ở kiểm tra đường dẫn, không ghi ranking; lock hiện hành `v1_1` khóa cùng k/phương pháp và ghi đúng commit sửa lỗi `3590d92`.
 - Development summary local (không commit DOI/qrels): `data_processed/g7_dev_pool_current_14_q40_v1/development_metrics_v1/development_metrics_summary.json`, SHA-256 `e97e1df89daab9c47cb2942256660ccaf18011ae59ba0ab55cab11b2f4b9a56f`.
 - Test ranking/metrics: chưa chạy khi lập biên bản.
 

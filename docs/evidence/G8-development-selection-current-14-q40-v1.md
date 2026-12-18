@@ -5,8 +5,9 @@
 - **Qrels development:** `qrels_dev_current_14_q40_v1_2026-12-18`, SHA-256 `f9baf838c2b025103f492ee5a2ed69f283bb0c73d8a4b16e270c02e6e5360720`.
 - **Pool:** `POOL_DEV_current_14_q40_v1_tfidf_lsa_k25_50_100_200_top10`, 393 query–DOI pairs.
 - **Kết quả máy:** `data_processed/g7_dev_pool_current_14_q40_v1/development_metrics_v1/` (bị Git bỏ qua). Summary SHA-256 `e97e1df89daab9c47cb2942256660ccaf18011ae59ba0ab55cab11b2f4b9a56f`; manifest xác nhận `test_used=false`.
-- **Cấu hình khóa:** [`config/experiment_config.lock.json`](../../config/experiment_config.lock.json), SHA-256 `76562a29513da3d87b4a23e8c6013f9f3ff7eea1acc1efbb3da02b581be3afd5`; model SVD [`config/svd_e1_test_k50_locked.json`](../../config/svd_e1_test_k50_locked.json), SHA-256 `1cf4df03797ace9e846d4b93f9617feec1a6ed3be25b37d01fa4527157bcbddc`.
-- **Mã nguồn đã khóa:** phần truy xuất `8ea7576`; pipeline chuẩn bị test/pool mù `7bb59fd` (Author/Committer đúng danh tính dự án).
+- **Cấu hình khóa hiện hành:** [`config/experiment_config.lock.json`](../../config/experiment_config.lock.json), lock `E1_current_14_q40_v1_k50_lock_v1_1`, SHA-256 `605bc4329a2d442a995d03330157dabf1adc723f0cfd701fa6be2869a718ca57`; model SVD [`config/svd_e1_test_k50_locked.json`](../../config/svd_e1_test_k50_locked.json), SHA-256 `1cf4df03797ace9e846d4b93f9617feec1a6ed3be25b37d01fa4527157bcbddc`.
+- **Mã nguồn đã khóa:** phần truy xuất `8ea7576`; pipeline chuẩn bị test/pool mù `3590d92` (Author/Committer đúng danh tính dự án).
+- Bản khóa đầu `76562a29` được supersede trước lần xếp hạng test thành công: lần gọi đầu dừng ở kiểm tra đường dẫn cấu hình và không ghi ranking; bản hiện hành chỉ cập nhật lý do/commit sửa lỗi, không đổi k hay phương pháp.
 
 ## Kết quả chọn k
 
