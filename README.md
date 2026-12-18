@@ -71,6 +71,8 @@ Mỗi lệnh có thể chạy lại với `--rm`; dữ liệu nguồn vẫn ch�
 
 Mẫu tập chỉnh để chủ dự án gán nhãn tiêu đề được chuẩn bị trong `data_processed/parser_gold_style0_v1/nhan_tap_chinh.csv`. Chạy `docker compose up -d gan_nhan`, rồi mở [trang gán nhãn](http://127.0.0.1:8765) trên máy; xem [hướng dẫn](docs/evidence/G2-huong-dan-nhan-style0.md). Tập holdout được giữ riêng theo DOI và chưa xuất nội dung để gán nhãn.
 
+Pool gán relevance development hiện có 393 ứng viên đã gộp theo query–DOI. Mở giao diện chấm mù bằng `docker compose up -d gan_qrels`, rồi vào `http://127.0.0.1:8766`; dừng bằng `docker compose stop gan_qrels`. Giao diện không nhận mapping DOI, thứ hạng hay điểm mô hình; xem [hướng dẫn qrels G7](docs/evidence/G7-huong-dan-qrels-v1.0.md). Chưa có nhãn relevance nào được tạo.
+
 ## Tái lập và quản lý thí nghiệm
 
 - Mọi lựa chọn ngẫu nhiên phải có seed tường minh trong cấu hình; seed và cấu hình phải được khóa trước khi xem kết quả test.

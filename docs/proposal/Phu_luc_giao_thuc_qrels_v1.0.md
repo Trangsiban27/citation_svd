@@ -53,6 +53,8 @@ Mỗi cặp query–DOI duy nhất trong pool cần **một lượt gán nhãn c
 
 Ngân sách thực tế được tính từ số cặp DOI duy nhất trong pool đã dựng. Thời lượng được báo bằng công thức `N_pool × thời gian trung vị mỗi cặp`; đo thời gian trên một lô đầu tiên do chủ dự án tự chấm, không gán trước thời lượng giả định. Báo riêng số cặp trong pool, số lượt audit read-only, tổng thời gian đo/ước lượng, và số nhãn `U`/cần owner review. Không bắt đầu gán nhãn trước khi giao diện, mapping, hướng dẫn và số cặp được kiểm tra.
 
+Với pool development `POOL_DEV_current_14_q40_v1_tfidf_lsa_k25_50_100_200_top10`, số thực tế trước khi chấm là **393 cặp query–DOI duy nhất**; do đó cần 393 judgment của chủ dự án và tối đa 393 lượt audit read-only khi giao audit toàn bộ. Thời gian chưa đo vì chủ dự án chưa bắt đầu gán nhãn. Các mốc 30/60/120 giây mỗi cặp tương ứng khoảng 3 giờ 17 phút / 6 giờ 33 phút / 13 giờ 6 phút, chỉ là phép tính kịch bản để dự trù, không phải thời lượng đo hoặc nhãn đã tạo. Sau lô đầu tiên do chủ dự án tự chấm, thay kịch bản bằng thời gian trung vị thực tế.
+
 ## Giữ nguyên và giới hạn
 
 - Giữ nguyên RQ2, H1, metric, ngưỡng kết luận, tiêu chí complete-case, k ứng viên, quy tắc hòa k nhỏ hơn, lựa chọn k chỉ trên development và quy tắc khóa test.

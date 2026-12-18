@@ -49,10 +49,22 @@ Ví dụ giả lập với nhu cầu “đánh giá chất lượng nước bằ
 
 Kết quả phản ánh judgments của một người. Kiểm toán agent kiểm tra quy trình/chứng cứ và không phải rater độc lập. Báo cáo phải công khai việc không có agreement và giới hạn khái quát hóa từ nhãn này. Metrics, H1, ngưỡng, quy tắc chọn k trên development và khóa test không đổi.
 
+## Mở giao diện gán nhãn development
+
+Pool development hiện có 393 cặp query–DOI và đã được xuất thành 393 `blind_item_id`. Để mở giao diện trên máy local:
+
+```bash
+docker compose up -d gan_qrels
+```
+
+Mở `http://127.0.0.1:8766`. Dịch vụ chỉ bind trên loopback máy local, chỉ mount file chạy giao diện và thư mục `owner_annotation`; thư mục `restricted_mapping` không được mount vào container hoặc phục vụ qua API. Màn hình chỉ trả về `blind_item_id`, query, nhu cầu thông tin và title. Nút lưu ghi judgments mù vào `data_processed/g7_dev_pool_current_14_q40_v1/owner_annotation/owner_judgments.csv`; đổi nhãn đã lưu yêu cầu lý do và ghi `owner_change_log_blinded.csv`.
+
+Khi hoàn tất hoặc muốn dừng, chạy `docker compose stop gan_qrels`. Chưa có judgment ban đầu trong các tệp hiện tại. Không sửa tay mapping; chỉ mở mapping sau khi owner đã lưu các lượt chấm để ghép vào qrels và audit.
+
 ## Biểu mẫu chính thức
 
 - [`qrels_template_qrel_one_human_audit_v1.csv`](../../qrels/qrels_template_qrel_one_human_audit_v1.csv) — chỉ header, không có nhãn.
 - [`qrels_review_log_template_qrel_one_human_audit_v1.csv`](../../qrels/qrels_review_log_template_qrel_one_human_audit_v1.csv) — ý kiến audit tách khỏi qrels.
 - [`qrels_change_log_template_qrel_one_human_audit_v1.csv`](../../qrels/qrels_change_log_template_qrel_one_human_audit_v1.csv) — lịch sử append-only cho mọi lần sửa.
 
-Chưa có nhãn thật trong các biểu mẫu. Chỉ mở gán nhãn sau khi pool development, mapping mù và giao diện được chuẩn bị, kiểm tra, và số cặp/budget được ghi nhận.
+Chưa có nhãn thật trong các biểu mẫu. Pool, mapping mù và giao diện đã được chuẩn bị; xem [bằng chứng pool development](G7-dev-pool-current-14-q40-v1.md) để biết số cặp và ngân sách kế hoạch.

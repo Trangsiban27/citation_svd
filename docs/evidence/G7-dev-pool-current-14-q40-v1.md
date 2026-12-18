@@ -1,0 +1,56 @@
+# G7 — Pool development `current_14_q40_v1`
+
+- **Trạng thái:** Pool chung và giao diện mù đã được chuẩn bị; chưa tạo qrels hoặc nhãn.
+- **Query set:** `current_14_q40_v1`, SHA-256 `5f284ac6bb81370b1b4766c75384903b8f0660a64cc35b2f849622d37714d7e5`.
+- **Pool ID:** `POOL_DEV_current_14_q40_v1_tfidf_lsa_k25_50_100_200_top10`.
+- **Phạm vi dữ liệu:** `current_14_files`, gồm 14 CSV; corpus có 39.021 DOI được index trong TF-IDF.
+- **Split đã chạy:** chỉ 10 development query; không đọc hoặc xếp hạng 30 query test.
+- **Thời điểm chạy pool (UTC):** `2026-12-18T12:31:35.623589+00:00`.
+- **Mã nguồn chạy pool:** commit `a77471e076e0b9261e3bfcc8beae1d66538d9b6b`.
+- **Các commit liên quan đã push lên `main`:** `695f0aa` (khóa query và AMEND), `da7a772` (cấu hình/script pool), `a77471e` (sửa schema diagnostics), `1afa3da` (UI), `9ee0fe4` (giới hạn mount để UI không đọc mapping). Author/Committer đều là `Trangsiban27 <trangsiban4481@gmail.com>`.
+
+## Ranking và gộp DOI
+
+Đã fit các ứng viên LSA `k={25,50,100,200}` trên cùng ma trận TF-IDF CSR (`39021 × 21559`, float32; SHA-256 `6ab744b253e12df631b75afd75c658d93dc7f59fe01dd6005a4b36ddf0aebf63`), cùng random seed 42, randomized solver, 7 iterations và 10 oversamples. Các giá trị k đều hợp lệ và vẫn ở trạng thái **chưa chọn**.
+
+Với 10 development query, mỗi hệ thống trả Top-10: baseline TF-IDF `E1_T0` và bốn candidate `E1_T1_k25/k50/k100/k200`. Có 500 dòng ranking/source (100 mỗi hệ thống), hợp DOI trong từng query tạo thành **393 cặp query–DOI duy nhất**; 107 dòng nguồn là các DOI lặp giữa các run đã được gộp vào pool. Pool có ứng viên cho cả 10 query.
+
+| Query | Cặp query–DOI cần owner chấm |
+|---|---:|
+| `DEV-L-01` | 49 |
+| `DEV-L-02` | 23 |
+| `DEV-L-03` | 30 |
+| `DEV-L-04` | 41 |
+| `DEV-P-01` | 39 |
+| `DEV-P-02` | 45 |
+| `DEV-P-03` | 40 |
+| `DEV-S-01` | 45 |
+| `DEV-S-02` | 40 |
+| `DEV-S-03` | 41 |
+| **Tổng** | **393** |
+
+Các điểm số/rank được lưu cục bộ để truy vết nguồn pool, không dùng để quyết định nhãn. Không tính metrics vì chưa có qrels. Không chọn k.
+
+## Bảng chấm mù và mapping
+
+- Bản chấm mù có 393 dòng, trường hiển thị gồm `blind_item_id`, `query_text`, `information_need`, `title_clean`.
+- Mapping riêng gồm `blind_item_id`, `pool_id`, `query_id`, `information_need_id`, `normalized_doi`; SHA-256 `37e26c3e334d4214d46e192ed4d65a8066bf81e8944da663351f507add6dfdaa`.
+- Bản chấm mù SHA-256: `37b5471961be38252b35231b9875db826a54784f19fd1feee0f93ce0caff0ccb`.
+- Hai file cùng có đúng 393 `blind_item_id` duy nhất và tập ID khớp nhau. Mapping nằm trong `data_processed/g7_dev_pool_current_14_q40_v1/restricted_mapping/`; Docker service chỉ mount thư mục `owner_annotation`, không mount mapping.
+- API giao diện được kiểm tra: trả 393 mục; không có DOI, `query_id`, rank, score, tên run/model. Container chỉ mount file UI và thư mục annotation; đường dẫn mapping không tồn tại trong container. Trạng thái ban đầu `0/393` nhãn. Thử lưu/chỉnh sửa bằng dữ liệu giả trong thư mục tạm xác nhận `rel_rater2` rỗng và log old/new/reason hoạt động; không ghi dữ liệu giả vào pool thật.
+
+## Ngân sách owner và audit
+
+- Cần **393 lượt gán nhãn của chủ dự án** cho development. Theo giao thức audit toàn bộ, `lsa-reviewer-2` sẽ thực hiện tối đa **393 lượt kiểm tra read-only** sau khi judgments được lưu; đây không phải nhãn thứ hai.
+- Chưa đo thời gian gán nhãn. Kịch bản dự trù: 30 giây/cặp = 3 giờ 17 phút; 60 giây/cặp = 6 giờ 33 phút; 120 giây/cặp = 13 giờ 6 phút. Đây chỉ là phép tính theo thời lượng giả định, không phải cam kết hoặc số đo. Thay bằng trung vị thực tế sau lô đầu tiên chủ dự án tự chấm.
+- Chưa có file `owner_judgments.csv`; chưa điền `rel_rater1`, `rel_final` hay `rel_rater2`; chưa có audit log/relevance label.
+
+## Vị trí dữ liệu và thao tác
+
+Toàn bộ ranking, pool, mapping và bảng chấm được giữ trong `data_processed/g7_dev_pool_current_14_q40_v1/` (bị Git bỏ qua), không commit DOI/title hoặc artifact cấp bản ghi. Manifest/hashes đầy đủ nằm ở `pool_manifest.json` và `owner_annotation/blind_manifest.json` trong thư mục đó.
+
+Giao diện local đã được kiểm tra và hiện chạy ở `http://127.0.0.1:8766`; nếu đã dừng, khởi động bằng `docker compose up -d gan_qrels`. Lưu ý: không cung cấp mapping cho tới khi chủ dự án hoàn tất và lưu lượt chấm. Dừng giao diện bằng `docker compose stop gan_qrels`.
+
+## Giới hạn và trạng thái tiếp
+
+Pool chỉ bao phủ Top-10 của năm hệ thống development đã đăng ký; không khẳng định là toàn bộ tài liệu liên quan của corpus. Không suy ra độ liên quan từ việc một DOI xuất hiện trong pool. Chờ chủ dự án gán nhãn mù, sau đó `lsa-reviewer-2` chỉ audit nhãn đã lưu. G7 còn mở. Chưa chạy test ranking, chưa chọn k, chưa tính metrics, chưa khóa cấu hình test.
