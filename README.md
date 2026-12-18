@@ -6,7 +6,7 @@ Dự án nghiên cứu LSA dùng TF-IDF và Truncated SVD để truy xuất tiê
 
 - Đề cương tham chiếu: [`docs/proposal/De_cuong_de_xuat_nghien_cuu_LSA_GIANT_v6.md`](docs/proposal/De_cuong_de_xuat_nghien_cuu_LSA_GIANT_v6.md).
 - Checklist triển khai: [`docs/proposal/Checklist_trien_khai_LSA_GIANT_v6_GitHub_Author_v2.md`](docs/proposal/Checklist_trien_khai_LSA_GIANT_v6_GitHub_Author_v2.md).
-- Phạm vi hiện tại theo xác nhận của chủ dự án: đủ 14 CSV đang có trong `1 Billion Citation Dataset/` (`scope_version=current_14`); xem [`audit/assigned_files.csv`](audit/assigned_files.csv). Audit G1, checksum và manifest đầy đủ vẫn đang chờ thực hiện. Dữ liệu bổ sung về sau cần đăng ký phiên bản phạm vi mới.
+- Phạm vi hiện tại theo xác nhận của chủ dự án: đủ 14 CSV đang có trong `1 Billion Citation Dataset/` (`scope_version=current_14`); xem [`audit/assigned_files.csv`](audit/assigned_files.csv). Audit CSV, checksum và manifest đã có; G1 còn mở theo [`biên bản rà soát`](docs/proposal_reviews/G1_review.md). Dữ liệu bổ sung về sau cần đăng ký phiên bản phạm vi mới.
 - Mô hình bắt buộc: baseline `E1_T0` (TF-IDF + cosine) và `E1_T1` (TF-IDF + Truncated SVD/LSA + cosine). E3/E4/BM25 và Pool B/C là mở rộng tùy nguồn lực.
 
 ## Cấu trúc

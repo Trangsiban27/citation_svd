@@ -8,7 +8,7 @@ Xác nhận phạm vi hiện có là câu trả lời bằng văn bản của ch
 
 ## Dữ liệu khảo sát cục bộ
 
-Thư mục `1 Billion Citation Dataset/` trong workspace hiện có 14 CSV với hậu tố: `17, 124, 125, 126, 127, 168, 169, 170, 171, 211, 212, 213, 214, 215`. Chủ dự án xác nhận cả 14 tệp là phần được giao hiện tại; tổng dung lượng quan sát 28.104.963.125 byte. Dữ liệu bổ sung trong tương lai sẽ được quản lý thành phần mở rộng phạm vi riêng. Manifest có row count, checksum và kết quả audit riêng cho `current_14` đã được tạo. Số row count và DOI unique khảo sát trong v6 trùng audit; lỗi strict XML là 2.454; parser hiện có 39.816 title ứng viên so với 39.765 title sơ bộ v6. Title ứng viên chưa được xác nhận đúng do chưa có gold.
+Thư mục `1 Billion Citation Dataset/` trong workspace hiện có 14 CSV với hậu tố: `17, 124, 125, 126, 127, 168, 169, 170, 171, 211, 212, 213, 214, 215`. Chủ dự án xác nhận cả 14 tệp là phần được giao hiện tại; tổng dung lượng quan sát 28.104.963.125 byte. Dữ liệu bổ sung trong tương lai sẽ được quản lý thành phần mở rộng phạm vi riêng. Manifest có row count, checksum và kết quả audit riêng cho `current_14` đã được tạo. Số row count và DOI unique khảo sát trong v6 trùng audit; lỗi strict XML là 2.454; parser hiện có 39.816 bản ghi title ứng viên ứng với 39.800 DOI khác nhau, so với 39.765 DOI có title sơ bộ trong v6. Title ứng viên chưa được xác nhận đúng do chưa có gold; các quy tắc khảo sát chưa được đối chiếu đầy đủ.
 
 Mẫu ban đầu để kiểm tra cấu trúc lấy từ các bản ghi đủ điều kiện đầu tiên trong `1 Billion Citation Dataset, v1 (17).csv`; tệp (17) thuộc `current_14` theo xác nhận phạm vi mới. Mẫu vẫn chỉ là `sample/pilot`, không phải audit toàn phân vùng; không đưa dữ liệu thô vào Git và không dùng pilot để kết luận chất lượng toàn tập.
 

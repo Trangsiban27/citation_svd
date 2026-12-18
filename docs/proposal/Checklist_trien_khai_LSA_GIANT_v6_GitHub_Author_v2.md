@@ -273,7 +273,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **D-10 [P0]** Kiểm tra có khối style `0` và thứ tự style như mô tả v6 **trên phần dữ liệu thật được giao** trước khi dùng tối ưu chọn khối đầu.
 - [ ] **D-11 [P0]** Lưu số liệu DOI/title dạng funnel: bản ghi đầu vào → DOI hợp lệ → DOI unique → có title → title hợp lệ → vector khác 0 → `N_index`.
 - [x] **D-12 [P0]** Đối soát `total_rows = Σ(manifest.row_count)`; tổng style, số DOI và số dòng loại phải nhất quán theo đúng mẫu số.
-- [x] **D-13 [P0]** Chọn ngẫu nhiên DOI từ danh sách cuối để truy vết `DOI → file → record_number → citationStringAnnotated → title`.
+- [ ] **D-13 [P0]** Chọn ngẫu nhiên DOI từ danh sách cuối để truy vết `DOI → file → record_number → citationStringAnnotated → title`. Mẫu 30 DOI hiện tại lấy trước khi có index cuối; xem `docs/proposal_reviews/G1_review.md`.
 - [x] **D-14 [P1]** Lấy mẫu EDA theo bản ghi CSV hợp lệ/seed cố định; nếu phân tầng, ghi `N_h`, `n_h` và trọng số khi ước lượng tổng thể.
 - [x] **D-15 [P0]** Xuất `manifest.csv`, `doi_audit.csv`, `style_counts.csv`, `audit_log.jsonl`, `audit_validation.md`; ghi rõ phép kiểm tra pass/fail.
 - [x] **D-16 [P1]** Đối chiếu các số khảo sát **14 CSV cục bộ** trong v6 (63.364.642 bản ghi, 40.505 DOI, 39.765 tiêu đề sơ bộ) nhưng **không lấy chúng làm kết quả của phân vùng được giao** nếu phạm vi khác.
@@ -282,8 +282,8 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 ### Rà soát bắt buộc sau G1 — kiểm soát tính phù hợp của đề cương
 
-- [ ] **REV-G1-01 [P0]** Đối chiếu đề cương hiện hành (§3, §5.2) với kết quả **đã có bằng chứng**: DOI duy nhất, số bản ghi, schema/CSV, citationStyle, lỗi XML, ước lượng tài nguyên và sự khác biệt giữa khảo sát 14 CSV với phân vùng chính thức. Ghi sai khác, rủi ro và ảnh hưởng tới giai đoạn kế tiếp.
-- [ ] **REV-G1-02 [P0]** Lập `docs/proposal_reviews/G1_review.md`, chọn `KEEP / AMEND / BLOCK`; Nếu số liệu/giả định thay đổi, cập nhật phương án audit, khối lượng parser, phân vùng và tiến độ trước G2. Nếu cần sửa, tạo phiên bản đề cương mới và cập nhật changelog; commit/push task rà soát như mọi task khác.
+- [x] **REV-G1-01 [P0]** Đối chiếu đề cương hiện hành (§3, §5.2) với kết quả **đã có bằng chứng**: DOI duy nhất, số bản ghi, schema/CSV, citationStyle, lỗi XML, ước lượng tài nguyên và sự khác biệt giữa khảo sát 14 CSV với phân vùng chính thức. Ghi sai khác, rủi ro và ảnh hưởng tới giai đoạn kế tiếp.
+- [x] **REV-G1-02 [P0]** Lập `docs/proposal_reviews/G1_review.md`, chọn `KEEP / AMEND / BLOCK`; Nếu số liệu/giả định thay đổi, cập nhật phương án audit, khối lượng parser, phân vùng và tiến độ trước G2. Nếu cần sửa, tạo phiên bản đề cương mới và cập nhật changelog; commit/push task rà soát như mọi task khác. **Quyết định: BLOCK; gate G1 còn mở.**
 
 **Gate G1:** Có dữ liệu chính thức, checksum, số đếm audit đáng tin cậy và log truy vết. Nếu dữ liệu chưa được xác nhận, dừng kết luận thực nghiệm chính. Ngoài đầu ra chuyên môn, bắt buộc hoàn thành review đề cương và đồng bộ commit của giai đoạn.
 

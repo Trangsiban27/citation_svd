@@ -11,7 +11,7 @@
 - Trạng thái parser trên 40.521 dòng: `37,385` `parse_ok`, `2,431` `recovered`, `705` `missing_or_failed`.
 - Parse thành công nhưng không có `<title>`: `682`; `<title>` rỗng: `0`; có title ứng viên: `39,816`.
 - **Độ chính xác/trích title sai:** `chưa đo`, vì chưa có nhãn gold của người. Script không tạo nhãn gold; kết quả parser không được dùng làm nhãn tham chiếu.
-- So với khảo sát v6: số bản ghi `63.364.642` và DOI `40.505` trùng; lỗi strict XML `2.454` cũng trùng; title ứng viên hiện tại `39.816`, cao hơn số title sơ bộ `39.765` là 51. Đây chỉ là ứng viên từ parser, chưa xác nhận title đúng và chưa được coi là kết quả chất lượng.
+- So với khảo sát v6: số bản ghi `63.364.642` và DOI `40.505` trùng; lỗi strict XML `2.454` cũng trùng. Có `39.816` bản ghi title ứng viên tương ứng `39.800` DOI khác nhau; khảo sát v6 ghi `39.765` DOI có title sơ bộ. Hai cách trích chưa được đối chiếu đầy đủ, title ứng viên chưa được xác nhận đúng và không được coi là kết quả chất lượng.
 
 ## Truy vết DOI mẫu
 
@@ -38,4 +38,4 @@
 | `1 Billion Citation Dataset, v1 (214).csv` | 2,884 | 168 | 2,674 | 166 | 44 | 2,840 |
 | `1 Billion Citation Dataset, v1 (215).csv` | 2,902 | 161 | 2,697 | 160 | 45 | 2,857 |
 
-D-13 và D-16 có bằng chứng; D-09 vẫn để mở cho tới khi có nhãn gold để đo số trích sai. D-11 và rà soát G1 còn mở; D-14 có bằng chứng riêng tại `G1-eda-sample.md`.
+D-16 có bằng chứng; D-09 vẫn mở cho tới khi có nhãn gold để đo số trích sai. Mẫu truy vết D-13 được lấy từ DOI hợp lệ trước khi có index cuối, nên D-13 vẫn mở; D-11 cũng chưa hoàn thành. Biên bản và quyết định BLOCK ở `docs/proposal_reviews/G1_review.md`; D-14 có bằng chứng riêng tại `G1-eda-sample.md`.
