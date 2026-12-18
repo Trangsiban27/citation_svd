@@ -187,7 +187,7 @@ def prepare_pool(
     write_csv(output_dir / "pool_sources.csv", source_rows,
               ["pool_id", "query_id", "normalized_doi", "source_run_id", "source_rank"])
     write_csv(output_dir / "query_diagnostics.csv", query_diag_rows,
-              ["run_id", "query_id", "status", "unigram_count", "unigram_oov_count", "unigram_coverage", "unique_unigram_coverage", "feature_count", "feature_oov_count", "feature_coverage", "tfidf_query_zero", "lsa_query_zero"])
+              ["run_id", "query_id", "status", "unigram_count", "unigram_oov_count", "unigram_oov_terms", "unigram_coverage", "unique_unigram_count", "unique_unigram_oov_count", "unique_unigram_oov_terms", "unique_unigram_coverage", "feature_count", "feature_oov_count", "feature_oov_terms", "feature_coverage", "tfidf_query_zero", "lsa_query_zero"])
     manifest = {
         "pool_id": pool_id,
         "query_set_id": query_set_id,
