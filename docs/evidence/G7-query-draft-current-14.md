@@ -5,6 +5,7 @@
 - **Tệp query:** `queries/queries_draft_current_14.csv`.
 - **ID hiện tại:** `current_14_queries_draft_v1` chỉ là định danh bản nháp; `frozen_at` để trống, không dùng như `query_set_id` đã khóa.
 - **Không thực hiện:** không tạo qrels/nhãn relevance, không chạy retrieval ranking trên test, không chọn `k`, không tạo kết quả đánh giá cuối.
+- **Tài liệu quy trình:** [Hướng dẫn qrels/chứng cứ (bản nháp)](G7-huong-dan-qrels-ban-nhap.md); [mẫu qrels chỉ có header](../../qrels/qrels_template_draft.csv). Ví dụ trong hướng dẫn là giả lập, không phải nhãn GIANT.
 
 ## Sửa theo góp ý
 
@@ -86,5 +87,7 @@ Không có DOI nào chứa đồng thời hai cụm trong danh sách; điều n�
 ## Trạng thái tiếp theo
 
 - Giữ nguyên phân bổ L/P/S và development/test theo v6; giữ `query_set_id` ở dạng draft và `frozen_at` trống.
-- EV-03 (khóa), EV-06–EV-10 (quy trình nhãn, qrels và xuất bộ khóa) vẫn mở. G7 chưa đóng.
+- EV-06/EV-07 đã có hướng dẫn và quy tắc chứng cứ. EV-03, EV-08–EV-10 vẫn mở; mẫu qrels chưa có dữ liệu nhãn. G7 chưa đóng.
+- Do chủ dự án chọn một người tạo nhãn và `lsa-reviewer-2` chỉ review nhãn đã có, không thể tuyên bố đáp ứng hai annotator độc lập hoặc hoàn tất EV-08/EV-09 theo v6; xem [hướng dẫn và giới hạn này](G7-huong-dan-qrels-ban-nhap.md#vai-trò-đã-được-chủ-dự-án-xác-nhận).
+- Rà soát REV-G7-01/02 ghi quyết định `BLOCK`; xem [biên bản review G7](../proposal_reviews/G7_review.md).
 - Chờ chủ dự án review lại CSV đã sửa. Chỉ sau khi query set được duyệt và khóa mới chọn `k` trên development; test ranking và đánh giá cuối vẫn chưa chạy.

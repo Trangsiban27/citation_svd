@@ -420,19 +420,19 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [ ] **EV-03 [P1]** Khóa `information_need_id`, `query_id`, `query_text`, `category`, `split`, người soạn, thời điểm và quy tắc lựa chọn trước khi xem thứ hạng.
 - [x] **EV-04 [P1]** Đưa các paraphrase của cùng một information need vào **cùng split**, không cho chủ đề gần trùng rò rỉ giữa dev/test.
 - [x] **EV-05 [P1]** Khảo sát độ phủ chủ đề trong corpus nhằm chọn truy vấn có thể đánh giá; không loại truy vấn chỉ vì LSA đạt điểm thấp.
-- [ ] **EV-06 [P1]** Viết sổ tay gán nhãn: `0` không liên quan, `1` liên quan một phần, `2` liên quan rõ, `U` thiếu chứng cứ; có ví dụ minh họa.
-- [ ] **EV-07 [P1]** Quy định trường chứng cứ được phép nhìn khi đánh giá (title/metadata) và cách xử lý `U` trước khi gán nhãn.
+- [x] **EV-06 [P1]** Viết sổ tay gán nhãn: `0` không liên quan, `1` liên quan một phần, `2` liên quan rõ, `U` thiếu chứng cứ; có ví dụ minh họa.
+- [x] **EV-07 [P1]** Quy định trường chứng cứ được phép nhìn khi đánh giá (title/metadata) và cách xử lý `U` trước khi gán nhãn.
 - [ ] **EV-08 [P1]** Thiết kế màn hình/tệp chấm **ẩn model, điểm similarity, vị trí xếp hạng**; hai người đánh giá độc lập và phân xử.
 - [ ] **EV-09 [P1]** Lưu qrels theo `query_id–normalized_doi`, nhãn từng người, nhãn cuối, lý do phân xử và nguồn bằng chứng.
 - [ ] **EV-10 [P1]** Xuất `queries.csv`, sổ tay annotation, `query_set_id`, seed và `frozen_at`.
 
-**Bằng chứng query draft:** [G7 query nháp trên current_14](../evidence/G7-query-draft-current-14.md). Chủ dự án đã yêu cầu sửa query; bản sửa đang chờ review lại, chưa duyệt/khóa. EV-03 và EV-06–EV-10 còn mở; chưa có qrels, chưa chạy ranking test. EV-05 ghi nhận khảo sát title phrase, nhưng không xem phrase match, feature coverage hay vector khác 0 là nhãn relevance.
+**Bằng chứng G7:** [Query nháp trên current_14](../evidence/G7-query-draft-current-14.md), [hướng dẫn qrels và chứng cứ (bản nháp)](../evidence/G7-huong-dan-qrels-ban-nhap.md), [mẫu qrels chỉ có header](../../qrels/qrels_template_draft.csv), [review G7 — BLOCK](../proposal_reviews/G7_review.md). Chủ dự án đã yêu cầu sửa query; bản sửa đang chờ review lại, chưa duyệt/khóa. EV-03 và EV-08–EV-10 còn mở; chưa có nhãn/qrels, chưa chạy ranking test. EV-06/07 đã có hướng dẫn và quy tắc chứng cứ; ví dụ trong hướng dẫn là giả lập, không phải nhãn dữ liệu. EV-05 ghi nhận khảo sát title phrase, nhưng không xem phrase match, feature coverage hay vector khác 0 là nhãn relevance. Sai khác một người tạo nhãn, reviewer agent chỉ review nhãn đã có, không đáp ứng yêu cầu hai annotator độc lập của v6. REV-G7-01/02 đã rà soát và ghi quyết định BLOCK; G7 vẫn chưa đóng.
 
 
 ### Rà soát bắt buộc sau G7 — kiểm soát tính phù hợp của đề cương
 
-- [ ] **REV-G7-01 [P0]** Đối chiếu đề cương hiện hành (§6.2.1–6.2.3) với kết quả **đã có bằng chứng**: Số lượng query L/P/S, sự độc lập của các information needs, bộ nhãn 0/1/2/U, nguồn chứng cứ và ngân sách gán nhãn. Ghi sai khác, rủi ro và ảnh hưởng tới giai đoạn kế tiếp.
-- [ ] **REV-G7-02 [P0]** Lập `docs/proposal_reviews/G7_review.md`, chọn `KEEP / AMEND / BLOCK`; Nếu qrels/test chưa khả thi, cập nhật kế hoạch đánh giá và khóa lại trước G8; ghi mọi ngoại lệ. Nếu cần sửa, tạo phiên bản đề cương mới và cập nhật changelog; commit/push task rà soát như mọi task khác.
+- [x] **REV-G7-01 [P0]** Đối chiếu đề cương hiện hành (§6.2.1–6.2.3) với kết quả **đã có bằng chứng**: Số lượng query L/P/S, sự độc lập của các information needs, bộ nhãn 0/1/2/U, nguồn chứng cứ và ngân sách gán nhãn. Ghi sai khác, rủi ro và ảnh hưởng tới giai đoạn kế tiếp.
+- [x] **REV-G7-02 [P0]** Lập `docs/proposal_reviews/G7_review.md`, chọn `KEEP / AMEND / BLOCK`; Nếu qrels/test chưa khả thi, cập nhật kế hoạch đánh giá và khóa lại trước G8; ghi mọi ngoại lệ. Nếu cần sửa, tạo phiên bản đề cương mới và cập nhật changelog; commit/push task rà soát như mọi task khác.
 
 **Gate G7:** Bộ truy vấn được khóa trước khi xem test; mọi nhãn có nguyên tắc và có thể audit. Ngoài đầu ra chuyên môn, bắt buộc hoàn thành review đề cương và đồng bộ commit của giai đoạn.
 
