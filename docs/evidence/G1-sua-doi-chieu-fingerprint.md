@@ -18,4 +18,20 @@ Chạy qua `docker compose run --rm lsa` với CSV giả lập chứa trường 
 
 Trong lượt kiểm tra đầu tiên, lỗi trùng tên biến khiến audit mẫu dừng `UnboundLocalError`. Đã sửa tên tham chiếu module và chạy lại các kiểm tra trên thành công. Mẫu kiểm tra nằm trong thư mục tạm của container, không chứa dữ liệu GIANT.
 
-Chưa chạy lại audit toàn bộ 14 tệp bằng phiên bản script mới; kết quả audit cũ và các giới hạn của nó được giữ nguyên. Thay đổi không hoàn thành D-09, D-11, D-13 hay đóng G1. Khi chạy toàn bộ, mỗi CSV được đọc một lượt để tính hash và thêm một lượt để audit; cần tính thêm thời gian I/O.
+## Chạy lại toàn bộ 14 tệp
+
+Sau kiểm tra mẫu, đã chạy phiên bản mã commit `2f93658` trên Docker với fingerprint đã lưu, ghi kết quả mới vào `data_processed/g1_audit_xac_minh_sha_20261218/`:
+
+```bash
+docker compose run --rm lsa python scripts/audit_giant.py \
+  --data-root /data/giant \
+  --fingerprints /workspace/audit/file_fingerprints.csv \
+  --output-dir /data/processed/g1_audit_xac_minh_sha_20261218
+```
+
+- Thời điểm manifest: `2026-12-18T09:55:46+00:00`; đọc đủ `14/14` tệp; `current_sha256_matches_fingerprints=true` và `passed=true`.
+- `63.364.642` bản ghi hợp lệ, `0` bản ghi invalid, `0` lỗi CSV/schema, `40.505` DOI hợp lệ duy nhất; tổng tần suất style và tổng manifest đều khớp số bản ghi.
+- Đối chiếu với lượt audit cũ: các trường nội dung chính trong 14 hàng manifest và toàn bộ `file_audit.csv`, `doi_audit.csv`, `style_counts.csv`, `sample_trace.csv` khớp; thời điểm và hash mã trong manifest mới khác do lần chạy và phiên bản mã khác.
+- Hash mã fingerprint được ghi trong log mới: `b901b1c04ab49cf853eb253222489b6d6b26b678840e77484aefa1aeb5aa9176`. Đầu ra cấp bản ghi được giữ cục bộ trong `data_processed/`, không commit.
+
+Kiểm tra này không đánh giá tính đúng của title bằng nhãn, không hoàn thành D-09, D-11 hay D-13, và chưa thay kiểm định độc lập `lsa-tester`. G1 vẫn mở.

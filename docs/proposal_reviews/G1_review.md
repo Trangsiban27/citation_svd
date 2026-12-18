@@ -41,4 +41,4 @@
 
 Ngày 2026-12-18 đã tính lại SHA-256 dữ liệu nguồn bằng Docker: 14/14 tệp khớp manifest và fingerprint trước đó. Đã đối soát các bảng tổng hợp và truy xuất lại 30/30 bản ghi mẫu, không có sai khác; xem `docs/evidence/G1-doi-soat-lai.md`. Đây là đối soát bổ sung, không thay kiểm định độc lập `lsa-tester` và không thay yêu cầu truy vết từ index cuối. Quyết định BLOCK và các mục D-09, D-11, D-13 vẫn giữ nguyên.
 
-Audit code sau đó được sửa để tự tính lại SHA-256 trước khi đọc từng CSV và không ghi đè báo cáo cũ; bằng chứng kiểm tra bằng mẫu nhỏ ở `docs/evidence/G1-sua-doi-chieu-fingerprint.md`. Chưa audit lại toàn bộ 14 tệp bằng phiên bản mới.
+Audit code sau đó được sửa để tự tính lại SHA-256 trước khi đọc từng CSV và không ghi đè báo cáo cũ. Đã chạy lại đủ 14 tệp bằng mã commit `2f93658`, `PASS` và các bảng DOI/style/theo tệp khớp lượt trước; xem `docs/evidence/G1-sua-doi-chieu-fingerprint.md`. G1 vẫn BLOCK vì các điều kiện khác trong quyết định chưa hoàn tất.
