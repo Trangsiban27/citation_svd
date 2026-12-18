@@ -1,5 +1,7 @@
 # Phụ lục giao thức qrels v1.1 — bỏ trường ghi chứng cứ từng nhãn
 
+> **Phiên bản hiện hành:** v1.2 bổ sung nút dịch title tùy chọn, giữ title gốc làm căn cứ; xem [Phụ lục v1.2](Phu_luc_giao_thuc_qrels_v1.2.md).
+
 - **Mã giao thức:** `QREL-ONE-HUMAN-AUDIT-v1.1`
 - **Trạng thái:** Áp dụng theo yêu cầu chủ dự án ngày 2026-12-18, 12:54:59 UTC.
 - **Quyết định:** AMEND phiên bản `QREL-ONE-HUMAN-AUDIT-v1.0` về biểu mẫu và cách ghi nhận căn cứ nhãn.

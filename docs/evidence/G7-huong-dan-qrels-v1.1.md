@@ -1,6 +1,8 @@
 # G7 — Hướng dẫn qrels `QREL-ONE-HUMAN-AUDIT-v1.1`
 
-- **Trạng thái:** Hướng dẫn hiện hành; cập nhật theo yêu cầu bỏ ô nhập chứng cứ.
+> **Đã cập nhật:** dùng [hướng dẫn v1.2](G7-huong-dan-qrels-v1.2.md) cho nút dịch title tùy chọn; title gốc vẫn là căn cứ.
+
+- **Trạng thái:** Phiên bản trước; xem [hướng dẫn v1.2](G7-huong-dan-qrels-v1.2.md) để biết về nút dịch title.
 - **Người gán nhãn duy nhất:** `Trangsiban27`.
 - **Kiểm toán:** `lsa-reviewer-2`, read-only sau khi judgments đã lưu.
 - **Phụ lục:** [QREL-ONE-HUMAN-AUDIT-v1.1](../proposal/Phu_luc_giao_thuc_qrels_v1.1.md). Các quy tắc không bị sửa trong v1.1 tiếp tục theo [v1.0](G7-huong-dan-qrels-v1.0.md).

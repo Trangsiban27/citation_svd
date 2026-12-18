@@ -30,3 +30,7 @@ Ngày 2026-12-18, chủ dự án duyệt phương án B và ban hành `QREL-ONE-
 ### Cập nhật biểu mẫu v1.1
 
 Ngày 2026-12-18, theo yêu cầu chủ dự án, ban hành `QREL-ONE-HUMAN-AUDIT-v1.1` tại [`docs/proposal/Phu_luc_giao_thuc_qrels_v1.1.md`](../proposal/Phu_luc_giao_thuc_qrels_v1.1.md): bỏ trường rationale/chứng cứ tự do cho nhãn ban đầu và bỏ `label_note` khỏi schema. `evidence_source` cố định là `title_clean`; mọi lần sửa `rel_final` vẫn phải ghi old/new/reason/person/time. Báo cáo nêu giới hạn không lưu lời giải thích từng nhãn. Vai trò, không agreement, metrics, RQ2/H1 và khóa test không đổi.
+
+### Hỗ trợ dịch title v1.2
+
+Ngày 2026-12-18, theo lựa chọn của chủ dự án, giao diện bổ sung dịch title sang tiếng Việt qua MyMemory. Chỉ title đang hiển thị được gửi khi chủ dự án bấm nút; dịch vụ có thể lưu nội dung theo điều khoản riêng. Bản dịch chỉ hỗ trợ đọc, không phải nguồn chứng cứ, không được ghi vào qrels và không thay title gốc. Không thay vai trò, nhãn, metrics, RQ2/H1 hay quy tắc khóa test; G7 vẫn mở. Chi tiết tại [phụ lục giao thức v1.2](../proposal/Phu_luc_giao_thuc_qrels_v1.2.md) và [hướng dẫn vận hành](../evidence/G7-huong-dan-qrels-v1.2.md).

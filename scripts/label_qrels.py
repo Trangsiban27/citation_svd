@@ -17,7 +17,7 @@ from urllib.parse import urlparse
 
 LABELS = {"0", "1", "2", "U"}
 ANNOTATOR = "Trangsiban27"
-PROTOCOL = "QREL-ONE-HUMAN-AUDIT-v1.1"
+PROTOCOL = "QREL-ONE-HUMAN-AUDIT-v1.2"
 JUDGMENT_FIELDS = [
     "blind_item_id", "rel_rater1", "rel_rater2", "rel_final", "annotated_by",
     "annotated_at", "qrels_protocol_version", "evidence_source",
@@ -150,6 +150,9 @@ class QrelsHandler(BaseHTTPRequestHandler):
                 }
             else:
                 old_value = existing["rel_final"]
+                if label == old_value:
+                    self.send_json(200, {"saved": True, "blind_item_id": blind_id, "rel_final": label, "rel_rater2": ""})
+                    return
                 if label != old_value:
                     if not reason:
                         raise ValueError("Khi sửa rel_final, cần ghi lý do thay đổi.")
@@ -199,8 +202,9 @@ textarea{width:100%;min-height:70px;box-sizing:border-box}button{padding:.6rem 1
 </style></head>
 <body><main><h1>Chấm mù — development</h1>
 <p>Chỉ dựa vào query, nhu cầu thông tin và title. Không tìm DOI hoặc nguồn ngoài; không có thứ hạng hay tên hệ thống trong màn hình.</p>
+<p>Dịch title là tùy chọn. Khi bấm nút, chỉ title đang xem được gửi tới MyMemory. MyMemory cho biết họ lưu segment đã gửi dài hạn và có thể chia sẻ dữ liệu với đối tác dịch máy theo <a href="https://mymemory.translated.net/terms-and-conditions" target="_blank" rel="noopener noreferrer">điều khoản dịch vụ</a>. Hạn mức ẩn danh hiện tại là 5.000 ký tự/ngày; tối đa 500 byte/title. Bản dịch chỉ hỗ trợ đọc; title gốc vẫn là căn cứ.</p>
 <div class="bar"><button id="prev">Trước</button><span id="progress"></span><button id="next">Tiếp</button></div>
-<section><p class="meta" id="blind"></p><h2>Nhu cầu thông tin</h2><div id="need" class="need"></div><h2>Query</h2><div id="query" class="need"></div><h2>Title</h2><div id="title" class="title"></div>
+<section><p class="meta" id="blind"></p><h2>Nhu cầu thông tin</h2><div id="need" class="need"></div><h2>Query</h2><div id="query" class="need"></div><h2>Title gốc</h2><div id="title" class="title"></div><button id="translate-title" type="button">Dịch title sang tiếng Việt</button><p id="translated-title" class="need" aria-live="polite"></p><p id="translation-message" role="status"></p>
 <h2>Nhãn relevance</h2><div class="choices" id="choices"></div>
 <div id="change-wrap" hidden><label for="change"><strong>Lý do đổi rel_final</strong> (bắt buộc nếu đổi nhãn đã lưu)</label><textarea id="change"></textarea></div>
 <button id="save">Lưu nhãn</button><button id="save-next">Lưu và sang dòng tiếp</button><p id="message" role="status"></p></section>
@@ -209,11 +213,14 @@ let items=[],index=0; const ids=['0','1','2','U'];
 const $=id=>document.getElementById(id);
 function selected(){const x=document.querySelector('input[name="label"]:checked');return x?x.value:''}
 function clearMessage(){ $('message').textContent=''; }
-function render(){if(!items.length)return; const x=items[index]; $('progress').textContent=`${index+1} / ${items.length}`; $('blind').textContent=x.blind_item_id; $('need').textContent=x.information_need; $('query').textContent=x.query_text; $('title').textContent=x.title_clean; $('change').value=''; $('change-wrap').hidden=true;
+function render(){if(!items.length)return; const x=items[index]; $('progress').textContent=`${index+1} / ${items.length}`; $('blind').textContent=x.blind_item_id; $('need').textContent=x.information_need; $('query').textContent=x.query_text; $('title').textContent=x.title_clean; $('change').value=''; $('change-wrap').hidden=true;$('translation-message').textContent='';
+let savedTranslation='';try{savedTranslation=localStorage.getItem('g7-title-vi:'+x.blind_item_id)||''}catch{} $('translated-title').textContent=savedTranslation?'Bản dịch tham khảo: '+savedTranslation:'';
 const root=$('choices');root.replaceChildren(); for(const value of ids){const label=document.createElement('label');const radio=document.createElement('input');radio.type='radio';radio.name='label';radio.value=value;radio.checked=x.rel_final===value;radio.addEventListener('change',()=>{ $('change-wrap').hidden=!(x.rel_final&&x.rel_final!==selected());});label.append(radio,document.createTextNode(' '+value));root.append(label)} clearMessage(); }
 async function save(){const x=items[index],label=selected();if(!label){$('message').textContent='Chọn một nhãn 0, 1, 2 hoặc U.';return false}const changed=x.rel_final&&x.rel_final!==label,reason=$('change').value.trim();if(changed&&!reason){$('message').textContent='Ghi lý do đổi rel_final.';return false}
 const response=await fetch('/api/label',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({blind_item_id:x.blind_item_id,label,change_reason:reason})});const result=await response.json();if(!response.ok){$('message').textContent=result.error||'Không lưu được.';return false}x.rel_final=label;$('message').textContent='Đã lưu nhãn.';return true}
+async function translateTitle(){const x=items[index],button=$('translate-title'),cacheKey='g7-title-vi:'+x.blind_item_id,bytes=new TextEncoder().encode(x.title_clean).length;let cached='';try{cached=localStorage.getItem(cacheKey)||''}catch{}if(cached){$('translated-title').textContent='Bản dịch tham khảo: '+cached;$('translation-message').textContent='Bản dịch chỉ hỗ trợ đọc; title gốc vẫn là căn cứ.';return}if(bytes>500){$('translation-message').textContent='Title dài hơn giới hạn của dịch vụ.';return}button.disabled=true;$('translation-message').textContent='Đang dịch…';try{const params=new URLSearchParams({q:x.title_clean,langpair:'en|vi',mt:'1'});const response=await fetch('https://api.mymemory.translated.net/get?'+params.toString());const data=await response.json();if(!response.ok||Number(data.responseStatus)!==200)throw new Error(data.responseDetails||'Dịch vụ không trả được bản dịch.');const raw=String(data.responseData.translatedText||'').trim();const translated=new DOMParser().parseFromString(raw,'text/html').documentElement.textContent.trim();if(!translated)throw new Error('Bản dịch trống.');$('translated-title').textContent='Bản dịch tham khảo: '+translated;try{localStorage.setItem(cacheKey,translated)}catch{}$('translation-message').textContent='Bản dịch chỉ hỗ trợ đọc; title gốc vẫn là căn cứ.'}catch(e){$('translation-message').textContent='Không dịch được: '+(e.message||'lỗi dịch vụ')}finally{button.disabled=false}}
 $('prev').onclick=()=>{index=Math.max(0,index-1);render()};$('next').onclick=()=>{index=Math.min(items.length-1,index+1);render()};$('save').onclick=()=>save();$('save-next').onclick=async()=>{if(await save()){index=Math.min(items.length-1,index+1);render()}};
+$('translate-title').onclick=translateTitle;
 fetch('/api/items').then(r=>r.json()).then(data=>{items=data.items;render()}).catch(()=>{$('message').textContent='Không tải được biểu mẫu.'});
 </script></body></html>"""
 

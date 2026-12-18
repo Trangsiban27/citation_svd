@@ -15,3 +15,10 @@
 - `evidence_source` ghi cố định `title_clean`; không còn cột `label_note`. Lý do, old/new, thời điểm và người thực hiện cho mọi lần sửa `rel_final` vẫn bắt buộc trong change log append-only.
 - Giữ nguyên vai trò một người gán nhãn, audit read-only, `rel_rater2` trống, không agreement, RQ2/H1/metrics/ngưỡng/test lock. Nêu rõ hạn chế không lưu rationale từng nhãn ban đầu.
 - Xem [phụ lục v1.1](Phu_luc_giao_thuc_qrels_v1.1.md) và [hướng dẫn v1.1](../evidence/G7-huong-dan-qrels-v1.1.md). G7 vẫn mở, chưa có nhãn thật.
+
+## 2026-12-18 — Giao thức qrels v1.2 (dịch title tùy chọn)
+
+- Theo yêu cầu chủ dự án, thêm nút dịch từng title sang tiếng Việt bằng MyMemory; chỉ gửi title đang xem khi người dùng chủ động bấm.
+- Giữ title tiếng Anh gốc là căn cứ duy nhất cho relevance. Bản dịch là trợ giúp đọc, không lưu vào qrels; nêu rõ MyMemory lưu segment dài hạn, có thể chia sẻ với đối tác dịch máy và giới hạn quota hiện hành.
+- Không đổi role gán nhãn/audit, schema qrels, RQ2, H1, metrics, ngưỡng hoặc test lock. Công khai khả năng bản dịch sai thuật ngữ.
+- Xem [phụ lục v1.2](Phu_luc_giao_thuc_qrels_v1.2.md) và [hướng dẫn v1.2](../evidence/G7-huong-dan-qrels-v1.2.md). G7 vẫn mở; hiện có 9 nhãn local được ghi theo v1.1, chưa audit. Task này không tạo/sửa nhãn.

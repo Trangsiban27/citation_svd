@@ -422,11 +422,11 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **EV-05 [P1]** Khảo sát độ phủ chủ đề trong corpus nhằm chọn truy vấn có thể đánh giá; không loại truy vấn chỉ vì LSA đạt điểm thấp.
 - [x] **EV-06 [P1]** Viết sổ tay gán nhãn: `0` không liên quan, `1` liên quan một phần, `2` liên quan rõ, `U` thiếu chứng cứ; có ví dụ minh họa.
 - [x] **EV-07 [P1]** Quy định trường chứng cứ được phép nhìn (chỉ title) và cách xử lý `U` trước khi gán nhãn.
-- [x] **EV-08 [P1]** Thiết kế màn hình/tệp chấm mù v1.1, ẩn model/điểm similarity/rank; chủ dự án là người gán nhãn duy nhất, `lsa-reviewer-2` chỉ audit read-only sau khi lưu nhãn. Form không có ô nhập rationale; lý do sửa `rel_final` vẫn bắt buộc. Bằng chứng: 393 dòng screen, mapping tách biệt và giao diện local đã kiểm tra API.
+- [x] **EV-08 [P1]** Thiết kế màn hình/tệp chấm mù v1.2, ẩn model/điểm similarity/rank; chủ dự án là người gán nhãn duy nhất, `lsa-reviewer-2` chỉ audit read-only sau khi lưu nhãn. Form không có ô nhập rationale; lý do sửa `rel_final` vẫn bắt buộc. Có nút dịch title tùy chọn qua MyMemory, chỉ gửi title hiện tại khi bấm; bản dịch không phải chứng cứ, title gốc vẫn là căn cứ. Bằng chứng: 393 dòng screen, mapping tách biệt, 393 title dưới giới hạn 500 byte và giao diện local/API đã kiểm tra.
 - [ ] **EV-09 [P1]** Lưu qrels theo `query_id–normalized_doi` với `rel_rater2` để trống; `evidence_source=title_clean`; lưu review log riêng và change log append-only cho mọi lần sửa `rel_final`.
 - [x] **EV-10 [P1]** Xuất `queries.csv`, sổ tay annotation, `query_set_id`, seed và `frozen_at`; seed ghi `null` kèm lý do vì bộ query được biên tập thủ công.
 
-**Bằng chứng G7:** query set đã được chủ dự án duyệt/khóa và có [manifest/checksum](../../queries/query_set_current_14_v1_manifest.json); giao thức AMEND [`QREL-ONE-HUMAN-AUDIT-v1.1`](Phu_luc_giao_thuc_qrels_v1.1.md), [hướng dẫn](../evidence/G7-huong-dan-qrels-v1.1.md), [review](../proposal_reviews/G7_review.md) và [báo cáo pool development](../evidence/G7-dev-pool-current-14-q40-v1.md). Pool 393 cặp, screen/mapping 393 mã mù, UI local đã chạy kiểm tra; container không đọc được mapping. Chưa có qrels/nhãn/audit; chưa chạy test hoặc chọn k cuối. EV-09 còn mở; G7 chưa đóng. Query thủ công nên seed `null` có lý do. Công bố giới hạn một người gán nhãn và việc không lưu rationale từng nhãn; không xem agent là rater thứ hai.
+**Bằng chứng G7:** query set đã được chủ dự án duyệt/khóa và có [manifest/checksum](../../queries/query_set_current_14_v1_manifest.json); giao thức AMEND [`QREL-ONE-HUMAN-AUDIT-v1.2`](Phu_luc_giao_thuc_qrels_v1.2.md), [hướng dẫn](../evidence/G7-huong-dan-qrels-v1.2.md), [review](../proposal_reviews/G7_review.md) và [báo cáo pool development](../evidence/G7-dev-pool-current-14-q40-v1.md). Pool 393 cặp, screen/mapping 393 mã mù, UI local đã chạy kiểm tra; container không đọc được mapping. Bản dịch title là tùy chọn, chỉ gửi title đang xem khi bấm; title gốc vẫn là căn cứ. Tại cập nhật này có 9 nhãn local được ghi theo v1.1; chưa có audit/ nghiệm thu, chưa chạy test hoặc chọn k cuối. EV-09 còn mở; G7 chưa đóng. Query thủ công nên seed `null` có lý do. Công bố giới hạn một người gán nhãn và việc không lưu rationale từng nhãn; không xem agent là rater thứ hai.
 
 
 ### Rà soát bắt buộc sau G7 — kiểm soát tính phù hợp của đề cương
@@ -439,7 +439,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 ## G8 — Development, chọn k và khóa test (§6.2.2, §6.4)
 
 - [x] **DEV-01 [P1]** Với **10 dev**, chạy `E1_T0` và `E1_T1` tại mọi k đã chốt; hợp **Top-10 theo DOI** của tất cả cấu hình tạo pool development. Pool 393 cặp; xem [bằng chứng](../evidence/G7-dev-pool-current-14-q40-v1.md), commit evidence `74da6c9`.
-- [ ] **DEV-02 [P1]** Che nguồn pool; chủ dự án chấm mù theo `QREL-ONE-HUMAN-AUDIT-v1.1`; `rel_rater2` để trống; sau khi lưu nhãn, `lsa-reviewer-2` audit read-only; không coi đây là hai rater và không tính agreement.
+- [ ] **DEV-02 [P1]** Che nguồn pool; chủ dự án chấm mù theo `QREL-ONE-HUMAN-AUDIT-v1.2`; `rel_rater2` để trống; sau khi lưu nhãn, `lsa-reviewer-2` audit read-only; không coi đây là hai rater và không tính agreement. Dịch title là tùy chọn, không thay thế title gốc làm căn cứ.
 - [ ] **DEV-03 [P1]** Kiểm tra mọi DOI trong Top-10 ứng viên có nhãn cuối hợp lệ hoặc trạng thái `U` được ghi rõ.
 - [ ] **DEV-04 [P1]** Dùng cùng tập dev `complete_case` cho T0 và mọi k T1; báo chính xác số truy vấn dev còn lại.
 - [ ] **DEV-05 [P1]** Tính pooled nDCG@10 cho từng k với IDCG từ **toàn bộ pool đã chốt**, không chỉ ứng viên của riêng mô hình.
@@ -462,7 +462,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [ ] **TE-01 [P1]** Chạy **đúng 30 test** với `E1_T0/E1_T1` đã khóa, không sửa corpus, tokenizer, IDF, k, seed hay tie-break theo kết quả test.
 - [ ] **TE-02 [P1]** Tạo **Pool A** = union Top-10 của hai hệ thống theo DOI, giữ nguyên thứ hạng từng hệ thống.
 - [ ] **TE-03 [P1]** Gộp DOI trùng khi tạo pool chấm; giữ danh sách nguồn `source_run_id` và `source_rank` để audit.
-- [ ] **TE-04 [P1]** Theo `QREL-ONE-HUMAN-AUDIT-v1.1`: chủ dự án gán nhãn mù duy nhất, `rel_rater2` để trống; audit read-only ghi log riêng; khóa qrels trước khi tính điểm và công bố giới hạn không có agreement/rationale từng dòng.
+- [ ] **TE-04 [P1]** Theo `QREL-ONE-HUMAN-AUDIT-v1.2`: chủ dự án gán nhãn mù duy nhất, `rel_rater2` để trống; audit read-only ghi log riêng; khóa qrels trước khi tính điểm và công bố giới hạn không có agreement/rationale từng dòng. Bản dịch title tùy chọn không được tính là chứng cứ.
 - [ ] **TE-05 [P1]** Tạo `evaluation_eligibility.csv` cho **mọi test query**: `empty_pool`, `missing_label`, `unresolved_u`, `complete_case`.
 - [ ] **TE-06 [P1]** Xử lý `missing_label` bằng cách hoàn tất chấm trước khi khóa qrels; nếu chưa thể, ghi lỗi và không tự coi là 0.
 - [ ] **TE-07 [P1]** Trên pool có nhãn đủ và IDCG=0, quy ước nDCG=0 và báo riêng số query như vậy.
@@ -612,7 +612,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 | G4 | `docs/proposal_reviews/G4_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G5 | `docs/proposal_reviews/G5_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G6 | `docs/proposal_reviews/G6_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
-| G7 | `docs/proposal_reviews/G7_review.md` | AMEND; gate còn mở chờ owner qrels/audit | v6 + phụ lục `QREL-ONE-HUMAN-AUDIT-v1.1` | `695f0aa`, `da7a772`, `a77471e`, `1afa3da`, `9ee0fe4`, `74da6c9`, `9784971`, `c03fdb1` (đã push main) | Trangsiban27 |
+| G7 | `docs/proposal_reviews/G7_review.md` | AMEND; gate còn mở chờ owner qrels/audit | v6 + phụ lục `QREL-ONE-HUMAN-AUDIT-v1.2` | `695f0aa`, `da7a772`, `a77471e`, `1afa3da`, `9ee0fe4`, `74da6c9`, `9784971`, `c03fdb1` (đã push main); commit cập nhật bản dịch sẽ được ghi sau khi tạo | Trangsiban27 |
 | G8 | `docs/proposal_reviews/G8_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G9 | `docs/proposal_reviews/G9_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G10 | `docs/proposal_reviews/G10_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |

@@ -7,7 +7,7 @@
 - **Split đã chạy:** chỉ 10 development query; không đọc hoặc xếp hạng 30 query test.
 - **Thời điểm chạy pool (UTC):** `2026-12-18T12:31:35.623589+00:00`.
 - **Mã nguồn chạy pool:** commit `a77471e076e0b9261e3bfcc8beae1d66538d9b6b`.
-- **Các commit liên quan đã push lên `main`:** `695f0aa` (khóa query và AMEND), `da7a772` (cấu hình/script pool), `a77471e` (sửa schema diagnostics), `1afa3da` (UI), `9ee0fe4` (giới hạn mount để UI không đọc mapping), `74da6c9` (bằng chứng pool và ngân sách), `c03fdb1` (bỏ rationale input, giao thức v1.1). Author/Committer đều là `Trangsiban27 <trangsiban4481@gmail.com>`.
+- **Các commit liên quan đã push lên `main`:** `695f0aa` (khóa query và AMEND), `da7a772` (cấu hình/script pool), `a77471e` (sửa schema diagnostics), `1afa3da` (UI), `9ee0fe4` (giới hạn mount để UI không đọc mapping), `74da6c9` (bằng chứng pool và ngân sách), `c03fdb1` (bỏ rationale input, giao thức v1.1); commit thêm dịch title v1.2 sẽ được ghi sau khi tạo. Author/Committer của các commit đã có đều là `Trangsiban27 <trangsiban4481@gmail.com>`.
 
 ## Ranking và gộp DOI
 
@@ -29,7 +29,7 @@ Với 10 development query, mỗi hệ thống trả Top-10: baseline TF-IDF `E1
 | `DEV-S-03` | 41 |
 | **Tổng** | **393** |
 
-Các điểm số/rank được lưu cục bộ để truy vết nguồn pool, không dùng để quyết định nhãn. Không tính metrics vì chưa có qrels. Không chọn k.
+Các điểm số/rank được lưu cục bộ để truy vết nguồn pool, không dùng để quyết định nhãn. Chưa khóa qrels nên chưa tính metrics. Không chọn k.
 
 ## Bảng chấm mù và mapping
 
@@ -37,13 +37,13 @@ Các điểm số/rank được lưu cục bộ để truy vết nguồn pool, k
 - Mapping riêng gồm `blind_item_id`, `pool_id`, `query_id`, `information_need_id`, `normalized_doi`; SHA-256 `37e26c3e334d4214d46e192ed4d65a8066bf81e8944da663351f507add6dfdaa`.
 - Bản chấm mù SHA-256: `37b5471961be38252b35231b9875db826a54784f19fd1feee0f93ce0caff0ccb`.
 - Hai file cùng có đúng 393 `blind_item_id` duy nhất và tập ID khớp nhau. Mapping nằm trong `data_processed/g7_dev_pool_current_14_q40_v1/restricted_mapping/`; Docker service chỉ mount thư mục `owner_annotation`, không mount mapping.
-- API giao diện v1.1 được kiểm tra: trả 393 mục; không có DOI, `query_id`, rank, score, tên run/model hoặc rationale input. Container chỉ mount file UI và thư mục annotation; đường dẫn mapping không tồn tại trong container. Trạng thái ban đầu `0/393` nhãn. Thử lưu/chỉnh sửa bằng dữ liệu giả trong thư mục tạm xác nhận không cần rationale cho nhãn đầu, `rel_rater2` rỗng và log old/new/reason hoạt động; không ghi dữ liệu giả vào pool thật.
+- **Cập nhật UI v1.2 (2026-12-18):** sau khi khởi động lại container, `/api/items` trả 393 mục với protocol `QREL-ONE-HUMAN-AUDIT-v1.2`, không có DOI, `query_id`, rank, score hoặc model; trang HTML có nút dịch MyMemory và cảnh báo title gốc là căn cứ. Cả 393 title đều dưới giới hạn API 500 byte (dài nhất 252 byte). API status ghi 9/393 nhãn; đọc `owner_judgments.csv` xác nhận 9 dòng có protocol v1.1, `rel_rater2` trống, chưa có review/change log. Task cập nhật UI không tạo hoặc sửa các dòng đó. Thử API MyMemory bằng title giả lập nhận HTTP/API 200, có bản dịch và CORS `*`; không gửi title pool thật trong thử nghiệm. Container chỉ mount file UI và thư mục annotation; mapping không truy cập được.
 
 ## Ngân sách owner và audit
 
 - Cần **393 lượt gán nhãn của chủ dự án** cho development. Theo giao thức audit toàn bộ, `lsa-reviewer-2` sẽ thực hiện tối đa **393 lượt kiểm tra read-only** sau khi judgments được lưu; đây không phải nhãn thứ hai.
 - Chưa đo thời gian gán nhãn. Kịch bản dự trù: 30 giây/cặp = 3 giờ 17 phút; 60 giây/cặp = 6 giờ 33 phút; 120 giây/cặp = 13 giờ 6 phút. Đây chỉ là phép tính theo thời lượng giả định, không phải cam kết hoặc số đo. Thay bằng trung vị thực tế sau lô đầu tiên chủ dự án tự chấm.
-- Chưa có file `owner_judgments.csv`; chưa điền `rel_rater1`, `rel_final` hay `rel_rater2`; chưa có audit log/relevance label.
+- **Tại thời điểm dựng pool:** chưa có file `owner_judgments.csv`, audit log hoặc nhãn. Trạng thái cập nhật về sau được ghi tại mục “Cập nhật UI v1.2” phía trên.
 
 ## Vị trí dữ liệu và thao tác
 
