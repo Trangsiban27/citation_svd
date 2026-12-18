@@ -263,21 +263,22 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 - [x] **D-01 [P0]** Liệt kê chính xác các file được giao và ghi `file_name`, `relative_path`, `file_version`, `file_size_bytes` vào `manifest.csv`.
 - [x] **D-02 [P0]** Tính SHA-256 cho từng tệp và lưu kết quả để phát hiện thay đổi dữ liệu giữa các lượt chạy.
-- [ ] **D-03 [P0]** Dùng CSV parser hỗ trợ dấu phẩy trong field, dấu nháy kép escape và xuống dòng trong field; **không** dùng `split(',')` hoặc mặc định một newline = một bản ghi.
-- [ ] **D-04 [P0]** Xác minh schema: `doi`, `articleType`, `citationStyle`, `citationStringAnnotated`; kiểm tra cột trống cuối do dấu phẩy thừa và chỉ loại khi đã xác minh.
-- [ ] **D-05 [P0]** Đếm `row_count` hợp lệ, lỗi CSV, dòng/bản ghi bị loại và nguyên nhân **theo từng tệp**; không bỏ qua lỗi âm thầm.
-- [ ] **D-06 [P0]** Chuẩn hóa khóa DOI (trim, xử lý tiền tố `doi:` và DOI URL, lowercase ASCII cho khóa); luôn lưu `doi_raw`.
-- [ ] **D-07 [P0]** Đếm DOI duy nhất **toàn phân vùng**, phân biệt số DOI unique từng file với phép hợp DOI toàn cục; ghi DOI thiếu/sai định dạng.
-- [ ] **D-08 [P0]** Đếm số mã và tần suất `citationStyle`, `articleType`; đối soát tổng tần suất với tổng bản ghi có mã hợp lệ.
+- [x] **D-03 [P0]** Dùng CSV parser hỗ trợ dấu phẩy trong field, dấu nháy kép escape và xuống dòng trong field; **không** dùng `split(',')` hoặc mặc định một newline = một bản ghi.
+- [x] **D-04 [P0]** Xác minh schema: `doi`, `articleType`, `citationStyle`, `citationStringAnnotated`; kiểm tra cột trống cuối do dấu phẩy thừa và chỉ loại khi đã xác minh.
+- [x] **D-05 [P0]** Đếm `row_count` hợp lệ, lỗi CSV, dòng/bản ghi bị loại và nguyên nhân **theo từng tệp**; không bỏ qua lỗi âm thầm.
+- [x] **D-06 [P0]** Chuẩn hóa khóa DOI (trim, xử lý tiền tố `doi:` và DOI URL, lowercase ASCII cho khóa); luôn lưu `doi_raw`.
+- [x] **D-07 [P0]** Đếm DOI duy nhất **toàn phân vùng**, phân biệt số DOI unique từng file với phép hợp DOI toàn cục; ghi DOI thiếu/sai định dạng.
+- [x] **D-08 [P0]** Đếm số mã và tần suất `citationStyle`, `articleType`; đối soát tổng tần suất với tổng bản ghi có mã hợp lệ.
 - [ ] **D-09 [P0]** Kiểm kê tình trạng `<title>` và lỗi XML nghiêm ngặt, tách số **parse lỗi** khỏi số **trích tiêu đề sai**.
-- [ ] **D-10 [P0]** Kiểm tra có khối style `0` và thứ tự style như mô tả v6 **trên phần dữ liệu thật được giao** trước khi dùng tối ưu chọn khối đầu.
+- [x] **D-10 [P0]** Kiểm tra có khối style `0` và thứ tự style như mô tả v6 **trên phần dữ liệu thật được giao** trước khi dùng tối ưu chọn khối đầu.
 - [ ] **D-11 [P0]** Lưu số liệu DOI/title dạng funnel: bản ghi đầu vào → DOI hợp lệ → DOI unique → có title → title hợp lệ → vector khác 0 → `N_index`.
-- [ ] **D-12 [P0]** Đối soát `total_rows = Σ(manifest.row_count)`; tổng style, số DOI và số dòng loại phải nhất quán theo đúng mẫu số.
+- [x] **D-12 [P0]** Đối soát `total_rows = Σ(manifest.row_count)`; tổng style, số DOI và số dòng loại phải nhất quán theo đúng mẫu số.
 - [ ] **D-13 [P0]** Chọn ngẫu nhiên DOI từ danh sách cuối để truy vết `DOI → file → record_number → citationStringAnnotated → title`.
 - [ ] **D-14 [P1]** Lấy mẫu EDA theo bản ghi CSV hợp lệ/seed cố định; nếu phân tầng, ghi `N_h`, `n_h` và trọng số khi ước lượng tổng thể.
-- [ ] **D-15 [P0]** Xuất `manifest.csv`, `doi_audit.csv`, `style_counts.csv`, `audit_log.jsonl`, `audit_validation.md`; ghi rõ phép kiểm tra pass/fail.
+- [x] **D-15 [P0]** Xuất `manifest.csv`, `doi_audit.csv`, `style_counts.csv`, `audit_log.jsonl`, `audit_validation.md`; ghi rõ phép kiểm tra pass/fail.
 - [ ] **D-16 [P1]** Đối chiếu các số khảo sát **14 CSV cục bộ** trong v6 (63.364.642 bản ghi, 40.505 DOI, 39.765 tiêu đề sơ bộ) nhưng **không lấy chúng làm kết quả của phân vùng được giao** nếu phạm vi khác.
 
+**Bằng chứng cho các mục audit CSV đã hoàn thành:** [Bằng chứng audit CSV](../evidence/G1-csv-audit.md).
 
 ### Rà soát bắt buộc sau G1 — kiểm soát tính phù hợp của đề cương
 
