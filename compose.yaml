@@ -1,5 +1,6 @@
 services:
   lsa:
+    image: citation_svd-lsa
     build:
       context: .
       dockerfile: Dockerfile
@@ -23,3 +24,19 @@ services:
         source: ./data_processed
         target: /data/processed
     command: ["python", "--version"]
+
+  gan_nhan:
+    image: citation_svd-lsa
+    init: true
+    working_dir: /workspace
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - type: bind
+        source: .
+        target: /workspace
+        read_only: true
+      - type: bind
+        source: ./data_processed
+        target: /data/processed
+    command: ["python", "scripts/label_parser_gold.py"]

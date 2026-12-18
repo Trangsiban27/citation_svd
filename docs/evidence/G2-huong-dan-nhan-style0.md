@@ -2,7 +2,15 @@
 
 ## Việc bạn cần làm
 
-Mở tệp `data_processed/parser_gold_style0_v1/nhan_tap_chinh.csv` trên máy và điền ba cột `loai_nhan`, `tieu_de`, `ghi_chu` cho từng dòng. Tệp chứa dữ liệu nguồn và đã được Git bỏ qua. Có thể lưu dần theo nhiều đợt; giữ nguyên tên cột, mã mẫu, chuỗi trích dẫn và định dạng CSV UTF-8.
+Bạn có thể gán nhãn trên trang chạy ngay trên máy, mỗi lần một mẫu:
+
+1. Mở Docker Desktop, vào thư mục `citation_svd` và chạy `docker compose up -d gan_nhan`. Nếu máy chưa có image dự án, chạy `docker compose build lsa` trước.
+2. Mở [trang gán nhãn trên máy](http://127.0.0.1:8765). Đọc trích dẫn và chọn một câu trả lời.
+3. Nếu tìm thấy tên bài viết, nhập tên vào ô bên dưới. Sau đó bấm **Lưu câu trả lời**; trang sẽ chuyển sang mẫu tiếp theo. Có thể dừng và tiếp tục sau.
+
+Trang chỉ hiện một mẫu tập chỉnh và lưu câu trả lời bạn chọn vào tệp CSV cục bộ. Trang không tạo nhãn. Để dừng trang, chạy `docker compose stop gan_nhan`.
+
+Bạn cũng có thể mở trực tiếp `data_processed/parser_gold_style0_v1/nhan_tap_chinh.csv` và điền ba cột `loai_nhan`, `tieu_de`, `ghi_chu`. Tệp chứa dữ liệu nguồn và đã được Git bỏ qua. Có thể lưu dần theo nhiều đợt; giữ nguyên tên cột, mã mẫu, chuỗi trích dẫn và định dạng CSV UTF-8. Nếu sửa tệp CSV trong khi trang đang mở, hãy tải lại trang trước khi lưu tiếp.
 
 Đọc `chuoi_trich_dan` và xác định tiêu đề dựa trên thông tin có trong chuỗi, không xem kết quả trích của parser. Điền đúng một trong các giá trị sau:
 
