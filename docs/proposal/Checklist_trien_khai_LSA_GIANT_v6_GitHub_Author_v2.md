@@ -343,20 +343,20 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 - [x] **TF-01 [P0]** Ghi cấu hình TF-IDF: đề xuất ban đầu `ngram_range=(1,1)`, `min_df=2`, `max_df=0.95`, `max_features=30000`, `sublinear_tf=True`, `smooth_idf=True`, `norm='l2'`; đây **chưa phải** tham số tối ưu.
 - [x] **TF-02 [P0]** Định nghĩa `N_fit` (tài liệu học vocabulary/IDF) khác `N_index` (tài liệu vector TF-IDF khác 0 sau lọc).
-- [ ] **TF-03 [P0]** Trình bày TF: `0` nếu count=0, còn lại `1+ln(count)`; IDF: `ln((1+N_fit)/(1+df))+1`.
-- [ ] **TF-04 [P0]** Áp dụng chuẩn L2 theo **tài liệu**; nêu rõ trước/sau chuẩn hóa và hướng ma trận `A = term × document`, `X = A.T` khi dùng scikit-learn.
+- [x] **TF-03 [P0]** Trình bày TF: `0` nếu count=0, còn lại `1+ln(count)`; IDF: `ln((1+N_fit)/(1+df))+1`.
+- [x] **TF-04 [P0]** Áp dụng chuẩn L2 theo **tài liệu**; nêu rõ trước/sau chuẩn hóa và hướng ma trận `A = term × document`, `X = A.T` khi dùng scikit-learn.
 - [x] **TF-05 [P0]** Dựng `TfidfVectorizer` trên corpus đã chốt; lưu vocabulary, IDF, tokenizer/params và mapping hàng–DOI.
 - [x] **TF-06 [P0]** Đếm số hàng vector 0; nếu loại **sau fit** không tự thay `N_fit` bằng `N_index` hoặc fit lại ngầm.
 - [x] **TF-07 [P0]** Xuất shape `X = (N_index, m)`, `nnz`, density và số byte `data/indices/indptr`; giữ CSR/CSC, không dense hóa toàn corpus.
-- [ ] **TF-08 [P0]** Làm ví dụ 3 tài liệu trong v6: `svd matrix retrieval`; `lsa svd retrieval`; `tfidf retrieval matrix`.
-- [ ] **TF-09 [P0]** Đối chiếu IDF toy: từ có `df=2` → khoảng **1,2877**, `df=1` → **1,6931**, `retrieval` có `df=3` → **1,0000**.
-- [ ] **TF-10 [P0]** Viết ma trận từ × tài liệu **5 × 3** trước L2, tính thủ công ít nhất 5 ô, rồi tính cột d1 L2 có `[0,6198; 0,6198; 0,4813; 0; 0]` theo thứ tự từ trong v6.
+- [x] **TF-08 [P0]** Làm ví dụ 3 tài liệu trong v6: `svd matrix retrieval`; `lsa svd retrieval`; `tfidf retrieval matrix`.
+- [x] **TF-09 [P0]** Đối chiếu IDF toy: từ có `df=2` → khoảng **1,2877**, `df=1` → **1,6931**, `retrieval` có `df=3` → **1,0000**.
+- [x] **TF-10 [P0]** Viết ma trận từ × tài liệu **5 × 3** trước L2, tính thủ công ít nhất 5 ô, rồi tính cột d1 L2 có `[0,6198; 0,6198; 0,4813; 0; 0]` theo thứ tự từ trong v6.
 - [x] **TF-11 [P0]** Kiểm tra mô hình không có `NaN/inf`; vector tài liệu không rỗng đạt chuẩn L2 gần 1; mapping DOI không bị đảo.
 - [ ] **TF-12 [P0]** Xác minh `vectorizer.transform(query)` dùng vocabulary/IDF **đã fit**, không fit lại trên câu truy vấn.
 - [ ] **TF-13 [P1]** Báo cáo tác động `min_df ∈ {1,2,5}` trên pilot tới vocabulary, số vector rỗng, coverage và ma trận; không chọn vì test được điểm cao hơn.
 - [ ] **TF-14 [P1]** Lưu `tfidf_config.json`, model vectorizer, `tfidf_toy.md`, `tfidf_audit.csv` và checksum corpus/DOI list.
 
-**Bằng chứng TF-IDF:** [G3–G4 corpus và TF-IDF trên current_14](../evidence/G3-G4-corpus-tfidf-current-14.md). Ví dụ tính tay, `transform(query)`, khảo sát tham số và rà soát G4 vẫn mở.
+**Bằng chứng TF-IDF:** [G3–G4 corpus và TF-IDF trên current_14](../evidence/G3-G4-corpus-tfidf-current-14.md), [đối chiếu toy TF-IDF/SVD](../evidence/G4-G5-toy-math.md). `transform(query)`, khảo sát tham số và rà soát G4 vẫn mở.
 
 
 ### Rà soát bắt buộc sau G4 — kiểm soát tính phù hợp của đề cương
@@ -370,8 +370,8 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 - [ ] **SV-01 [P0]** Nêu rõ SVD `A = U Σ Vᵀ`, `A_k = U_k Σ_k V_kᵀ` và kích thước: `U_k(m,k)`, `Σ_k(k,k)`, `V_kᵀ(k,n)`.
 - [ ] **SV-02 [P0]** Giải thích định lý Eckart–Young–Mirsky cho **truncated SVD chính xác**; không gọi output randomized SVD là nghiệm tối ưu tuyệt đối.
-- [ ] **SV-03 [P0]** Tính SVD **chính xác trên toy** sau L2; đối chiếu các giá trị kỳ dị xấp xỉ `1,3659; 0,9050; 0,5616` của v6.
-- [ ] **SV-04 [P0]** Tái dựng toy ở hạng 1 và 2; đối chiếu `R_2≈0,8949`, `E_2≈0,3242` và `E_2 ≤ E_1`; giải thích giá trị âm trong xấp xỉ hạng thấp.
+- [x] **SV-03 [P0]** Tính SVD **chính xác trên toy** sau L2; đối chiếu các giá trị kỳ dị xấp xỉ `1,3659; 0,9050; 0,5616` của v6.
+- [x] **SV-04 [P0]** Tái dựng toy ở hạng 1 và 2; đối chiếu `R_2≈0,8949`, `E_2≈0,3242` và `E_2 ≤ E_1`; giải thích giá trị âm trong xấp xỉ hạng thấp.
 - [x] **SV-05 [P0]** Fit `TruncatedSVD` trên ma trận sparse thực, lưu solver (`randomized`/`arpack`), `n_iter`, `n_oversamples`, dtype, random_state, phiên bản thư viện và thời gian.
 - [ ] **SV-06 [P0]** Thử các `k ∈ {25,50,100,200}` hợp lệ trên **development**, không chọn k bằng test.
 - [ ] **SV-07 [P0]** Dùng `W = components_.T`, tài liệu `XW` và truy vấn `qᵀW`; bảo đảm vector tài liệu/truy vấn ở **cùng** không gian tọa độ.
@@ -380,7 +380,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **SV-10 [P0]** Lưu model SVD, `components_`, `singular_values_`, embedding và bảng `(k, R_k, E_k, fit_time)`.
 - [ ] **SV-11 [P1]** Phân tích k quá nhỏ mất từ hiếm, k quá lớn tăng chi phí; không mặc định năng lượng giữ lại cao là nDCG cao.
 
-**Bằng chứng SVD:** [G5 embedding thăm dò trên current_14](../evidence/G5-lsa-pilot-current-14.md). `k` chưa được chọn trên development; toy chính xác, phép chiếu query, truy xuất và review G5 vẫn mở.
+**Bằng chứng SVD:** [G5 embedding thăm dò trên current_14](../evidence/G5-lsa-pilot-current-14.md), [đối chiếu toy TF-IDF/SVD](../evidence/G4-G5-toy-math.md). `k` chưa được chọn trên development; phép chiếu query, truy xuất và review G5 vẫn mở.
 
 
 ### Rà soát bắt buộc sau G5 — kiểm soát tính phù hợp của đề cương
