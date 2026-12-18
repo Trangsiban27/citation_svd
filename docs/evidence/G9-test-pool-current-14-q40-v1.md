@@ -24,3 +24,5 @@
 - Giao diện chấm mù được khởi chạy ở `http://127.0.0.1:8767/` bằng Docker service `gan_qrels_test`, chỉ mount script UI và thư mục `owner_annotation`; mapping không được mount. Người gán nhãn duy nhất là chủ dự án; `lsa-reviewer-2` chỉ được audit read-only sau khi nhãn được lưu.
 
 Ranking/pool/title/DOI/mapping và dữ liệu annotation giữ local dưới `data_processed/g9_test_pool_current_14_q40_v1/` (Git bỏ qua). Khối lượng cần chủ dự án gán nhãn là 585 cặp query–DOI.
+
+Các commit evidence/checklist `c7b5c75` và `2ba4e7f` đã được push lên `main`; Author/Committer đúng `Trangsiban27 <trangsiban4481@gmail.com>`.
