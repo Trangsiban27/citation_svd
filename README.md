@@ -1,1 +1,59 @@
-# citation_svd
+# LSA trên GIANT — citation_svd
+
+Dự án nghiên cứu LSA dùng TF-IDF và Truncated SVD để truy xuất tiêu đề tài liệu tương tự trên phạm vi GIANT được giảng viên xác nhận.
+
+## Trạng thái
+
+- Đề cương tham chiếu: [`docs/proposal/De_cuong_de_xuat_nghien_cuu_LSA_GIANT_v6.md`](docs/proposal/De_cuong_de_xuat_nghien_cuu_LSA_GIANT_v6.md).
+- Checklist triển khai: [`docs/proposal/Checklist_trien_khai_LSA_GIANT_v6_GitHub_Author_v2.md`](docs/proposal/Checklist_trien_khai_LSA_GIANT_v6_GitHub_Author_v2.md).
+- Phạm vi hiện tại theo xác nhận của chủ dự án: đủ 14 CSV đang có trong `1 Billion Citation Dataset/` (`scope_version=current_14`); xem [`audit/assigned_files.csv`](audit/assigned_files.csv). Audit G1, checksum và manifest đầy đủ vẫn đang chờ thực hiện. Dữ liệu bổ sung về sau cần đăng ký phiên bản phạm vi mới.
+- Mô hình bắt buộc: baseline `E1_T0` (TF-IDF + cosine) và `E1_T1` (TF-IDF + Truncated SVD/LSA + cosine). E3/E4/BM25 và Pool B/C là mở rộng tùy nguồn lực.
+
+## Cấu trúc
+
+| Đường dẫn | Mục đích |
+|---|---|
+| `data_raw/`, `data_processed/` | Dữ liệu cục bộ; bị loại khỏi Git |
+| `audit/`, `parser_gold/` | Audit GIANT và bằng chứng kiểm định parser |
+| `src/`, `scripts/`, `tests/`, `config/` | Mã, lệnh tái lập, kiểm tra và cấu hình |
+| `models/`, `runs/`, `results/` | Mô hình và kết quả thực nghiệm; không lưu embedding lớn trong Git |
+| `queries/`, `qrels/` | Query set và nhãn đánh giá có kiểm soát |
+| `report/` | Báo cáo và bảng kết quả |
+| `docs/` | Đề cương gốc, quyết định, biên bản và bằng chứng |
+
+## Môi trường
+
+Thông tin đo được và việc còn thiếu được ghi trong [`environment.md`](environment.md). Máy cục bộ chưa có môi trường Python dự án phù hợp. Pilot trên mẫu 500 dòng đã chạy trên Google Colab; kết quả và giới hạn được ghi trong [`docs/evidence/G1-pilot-sample.md`](docs/evidence/G1-pilot-sample.md).
+
+Để tạo lại mẫu nhỏ cục bộ (CSV và manifest sẽ nằm trong `data_raw/`, đã bị Git bỏ qua):
+
+```bash
+python3 scripts/prepare_pilot_sample.py
+```
+
+Sau đó tải `data_raw/pilot_sample.csv` lên notebook [`notebooks/colab_lsa_pilot.ipynb`](notebooks/colab_lsa_pilot.ipynb) và chạy lần lượt các ô. Mặc định chỉ lấy 500 bản ghi `citationStyle=0` đầu tiên từ shard `(17)`; mẫu này dùng cho smoke test, không đại diện toàn bộ GIANT và không phải kết quả chính thức.
+
+Khi môi trường dự án được chốt, chạy kiểm tra bằng lệnh đã ghi trong tài liệu môi trường và checklist. Không chạy trên toàn bộ dữ liệu trước khi xác nhận `assigned_files.csv`, dung lượng lưu trữ và thiết kế streaming.
+
+## Tái lập và quản lý thí nghiệm
+
+- Mọi lựa chọn ngẫu nhiên phải có seed tường minh trong cấu hình; seed và cấu hình phải được khóa trước khi xem kết quả test.
+- Ghi thời điểm `run_utc` theo ISO 8601 UTC. `run_id` phải mã hóa experiment/model và các tham số cần phân biệt, ví dụ `E1_T1_k100_seed42`.
+- Gắn mỗi kết quả với `code_commit`, `corpus_id`, hash danh sách DOI, hash cấu hình TF-IDF/SVD, `query_set_id`, `pool_id` và `qrels_version` theo schema v6.
+- Không sửa giao thức test sau G8 để cải thiện kết quả. Mọi chạy thêm sau khóa phải được ghi là exploratory trong `posthoc_changes.md`.
+
+## Kiểm tra trước khi đóng task
+
+1. Ghi mã checklist trong tài liệu theo dõi công việc; không đưa mã task vào tiêu đề commit.
+2. Chạy kiểm tra liên quan đến task; ghi lệnh, ngưỡng kỳ vọng và kết quả thực tế.
+3. Chạy `git diff --cached --check`; rà staged diff thủ công và kiểm tra `.gitignore`.
+4. Chỉ đánh dấu checklist hoàn thành khi có bằng chứng thật, review chéo và commit/push hợp lệ. Nếu chưa push, ghi `pending_push`.
+5. Definition of Done: đầu ra đúng phạm vi; kiểm tra đạt hoặc có trạng thái BLOCKED/SKIPPED trung thực; bằng chứng và lịch sử được lưu; review giai đoạn có quyết định; Git Author đã được chủ repo xác nhận trước commit.
+
+## Quy ước Git
+
+- Làm việc và đẩy commit trực tiếp lên nhánh `main`; không tạo PR.
+- Mỗi commit ghi ngắn gọn bằng tiếng Việt việc đã làm; không đưa mã task checklist vào tiêu đề commit.
+- Không tạo empty commit và không dùng `git add .` trước khi kiểm tra staged diff.
+- Không commit dữ liệu thô/dẫn xuất, `.env`, token, khóa riêng hoặc file `.npy`/`.npz` trong `models/` và `runs/`.
+- Chưa xác nhận danh tính GitHub của chủ repo thì không commit.
