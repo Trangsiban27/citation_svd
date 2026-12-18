@@ -1,0 +1,28 @@
+# Dữ liệu GIANT và dẫn xuất cục bộ: không đưa vào Git.
+/data_raw/**
+!/data_raw/.gitkeep
+/data_processed/**
+!/data_processed/.gitkeep
+
+# Môi trường, thông tin xác thực và hệ điều hành.
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Mô hình và embedding lớn.
+/models/**/*.npy
+/models/**/*.npz
+/runs/**/*.npy
+/runs/**/*.npz
+
+# Tệp tạm và log cục bộ.
+*.tmp
+*.log
