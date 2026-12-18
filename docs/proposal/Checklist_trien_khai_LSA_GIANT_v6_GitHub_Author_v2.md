@@ -455,7 +455,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **REV-G8-01 [P0]** Đối chiếu v6 với kết quả development: chỉ 2/10 complete-case; k50 được chọn nhưng LOO đổi sang k25 khi bỏ S-03; test chưa chạy. Rủi ro và giới hạn ghi tại [G8 review](../proposal_reviews/G8_review.md).
 - [x] **REV-G8-02 [P0]** Lập [G8 review](../proposal_reviews/G8_review.md), quyết định `KEEP`; giữ nguyên H1, metrics và ngưỡng v6; khóa corpus, query set, Pool A/U, run IDs trước khi mở G9. Chưa có ranking test.
 
-**Gate G8:** PASS — `k=50` đã khóa cho E1 test, có qrels development và biên bản lựa chọn. Config lock SHA-256 `76562a29513da3d87b4a23e8c6013f9f3ff7eea1acc1efbb3da02b581be3afd5`; commit ghi trong history sau khi đẩy lên `main`.
+**Gate G8:** PASS — `k=50` đã khóa cho E1 test, có qrels development và biên bản lựa chọn. Config lock SHA-256 `76562a29513da3d87b4a23e8c6013f9f3ff7eea1acc1efbb3da02b581be3afd5`; commit `6f3ef71`.
 
 ## G9 — Test chính E1, pooling, qrels và trạng thái truy vấn (§6.2.2–6.2.3)
 
@@ -613,7 +613,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 | G5 | `docs/proposal_reviews/G5_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G6 | `docs/proposal_reviews/G6_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G7 | `docs/proposal_reviews/G7_review.md` | AMEND; gate đã PASS, qrels frozen; G8 đang chạy development | v6 + phụ lục `QREL-ONE-HUMAN-AUDIT-v1.2` | `695f0aa`, `da7a772`, `a77471e`, `1afa3da`, `9ee0fe4`, `74da6c9`, `c03fdb1`, `fd39bd6`, `0e620be`, `e004ce8`, `f587b40`, `337233a`, `cd1ed1e`, `9d74ffc`, `528773a`, `516c75a`, `ee86419` (đã push main) | Trangsiban27 |
-| G8 | `docs/proposal_reviews/G8_review.md` | KEEP; gate PASS, khóa k=50 trước test; chỉ 2 dev complete-case, lựa chọn k bất ổn | v6, không đổi giả thuyết/ngưỡng | Ghi sau khi commit | Trangsiban27 |
+| G8 | `docs/proposal_reviews/G8_review.md` | KEEP; gate PASS, khóa k=50 trước test; chỉ 2 dev complete-case, lựa chọn k bất ổn | v6, không đổi giả thuyết/ngưỡng | `6f3ef71` (đã commit local; chờ push) | Trangsiban27 |
 | G9 | `docs/proposal_reviews/G9_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G10 | `docs/proposal_reviews/G10_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G11 | `docs/proposal_reviews/G11_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
