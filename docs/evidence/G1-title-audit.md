@@ -38,4 +38,4 @@
 | `1 Billion Citation Dataset, v1 (214).csv` | 2,884 | 168 | 2,674 | 166 | 44 | 2,840 |
 | `1 Billion Citation Dataset, v1 (215).csv` | 2,902 | 161 | 2,697 | 160 | 45 | 2,857 |
 
-D-13 và D-16 có bằng chứng; D-09 vẫn để mở cho tới khi có nhãn gold để đo số trích sai. D-11, D-14 và rà soát G1 cũng còn mở.
+D-13 và D-16 có bằng chứng; D-09 vẫn để mở cho tới khi có nhãn gold để đo số trích sai. D-11 và rà soát G1 còn mở; D-14 có bằng chứng riêng tại `G1-eda-sample.md`.

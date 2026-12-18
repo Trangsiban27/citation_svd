@@ -1,0 +1,16 @@
+{
+  "files_expected": 14,
+  "files_read": 14,
+  "population_valid_records": 63364642,
+  "manifest_total_rows": 63364642,
+  "sample_size_requested": 100000,
+  "sample_size_actual": 100000,
+  "seed": 42,
+  "sampling_method": "single-pass reservoir; uniform without replacement over valid CSV records",
+  "stratified": false,
+  "invalid_records_skipped": 0,
+  "row_counts_match_manifest": true,
+  "sample_sha256": "c9e41ff9691fe3b546a993421aa0968e21c825abedd9a25e17f41d5b80524eb6",
+  "created_utc": "2026-12-18T09:07:04+00:00",
+  "passed": true
+}
