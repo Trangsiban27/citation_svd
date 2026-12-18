@@ -26,3 +26,7 @@ Ngày 2026-12-18, chủ dự án yêu cầu phải duyệt giao thức G7 trư�
 ## Quyết định AMEND chính thức cho qrels G7
 
 Ngày 2026-12-18, chủ dự án duyệt phương án B và ban hành `QREL-ONE-HUMAN-AUDIT-v1.0` tại [`docs/proposal/Phu_luc_giao_thuc_qrels_v1.0.md`](../proposal/Phu_luc_giao_thuc_qrels_v1.0.md). Với qrels G7, `Trangsiban27` là người gán nhãn duy nhất; `lsa-reviewer-2` chỉ audit read-only sau khi nhãn được lưu; `rel_rater2` luôn trống; không tính/tuyên bố agreement; review log tách riêng; mọi sửa `rel_final` có change log append-only. Đây là AMEND có chủ ý với v6 §§6.2.2, 6.2.3 và ngân sách qrels §6.5. RQ2, H1, metrics, ngưỡng kết luận và khóa test giữ nguyên. G7 vẫn mở cho đến khi có pool, giao diện/mapping, nhãn do chủ dự án tạo, audit và bằng chứng nghiệm thu. Quyết định AMEND chỉ áp dụng cho qrels G7; không thay quy trình parser gold G2 đã nêu ở trên.
+
+### Cập nhật biểu mẫu v1.1
+
+Ngày 2026-12-18, theo yêu cầu chủ dự án, ban hành `QREL-ONE-HUMAN-AUDIT-v1.1` tại [`docs/proposal/Phu_luc_giao_thuc_qrels_v1.1.md`](../proposal/Phu_luc_giao_thuc_qrels_v1.1.md): bỏ trường rationale/chứng cứ tự do cho nhãn ban đầu và bỏ `label_note` khỏi schema. `evidence_source` cố định là `title_clean`; mọi lần sửa `rel_final` vẫn phải ghi old/new/reason/person/time. Báo cáo nêu giới hạn không lưu lời giải thích từng nhãn. Vai trò, không agreement, metrics, RQ2/H1 và khóa test không đổi.

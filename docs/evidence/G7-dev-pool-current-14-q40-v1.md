@@ -37,7 +37,7 @@ Các điểm số/rank được lưu cục bộ để truy vết nguồn pool, k
 - Mapping riêng gồm `blind_item_id`, `pool_id`, `query_id`, `information_need_id`, `normalized_doi`; SHA-256 `37e26c3e334d4214d46e192ed4d65a8066bf81e8944da663351f507add6dfdaa`.
 - Bản chấm mù SHA-256: `37b5471961be38252b35231b9875db826a54784f19fd1feee0f93ce0caff0ccb`.
 - Hai file cùng có đúng 393 `blind_item_id` duy nhất và tập ID khớp nhau. Mapping nằm trong `data_processed/g7_dev_pool_current_14_q40_v1/restricted_mapping/`; Docker service chỉ mount thư mục `owner_annotation`, không mount mapping.
-- API giao diện được kiểm tra: trả 393 mục; không có DOI, `query_id`, rank, score, tên run/model. Container chỉ mount file UI và thư mục annotation; đường dẫn mapping không tồn tại trong container. Trạng thái ban đầu `0/393` nhãn. Thử lưu/chỉnh sửa bằng dữ liệu giả trong thư mục tạm xác nhận `rel_rater2` rỗng và log old/new/reason hoạt động; không ghi dữ liệu giả vào pool thật.
+- API giao diện v1.1 được kiểm tra: trả 393 mục; không có DOI, `query_id`, rank, score, tên run/model hoặc rationale input. Container chỉ mount file UI và thư mục annotation; đường dẫn mapping không tồn tại trong container. Trạng thái ban đầu `0/393` nhãn. Thử lưu/chỉnh sửa bằng dữ liệu giả trong thư mục tạm xác nhận không cần rationale cho nhãn đầu, `rel_rater2` rỗng và log old/new/reason hoạt động; không ghi dữ liệu giả vào pool thật.
 
 ## Ngân sách owner và audit
 

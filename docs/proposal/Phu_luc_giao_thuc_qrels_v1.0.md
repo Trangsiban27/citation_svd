@@ -1,5 +1,7 @@
 # Phụ lục giao thức qrels v1.0 — một người gán nhãn, kiểm toán read-only
 
+> **Phiên bản hiện hành:** v1.1 sửa riêng biểu mẫu ghi nhãn, bỏ `label_note` tự do và giữ lý do change log khi sửa `rel_final`. Xem [Phụ lục v1.1](Phu_luc_giao_thuc_qrels_v1.1.md). Các quy tắc khác tại v1.0 vẫn áp dụng.
+
 - **Mã giao thức:** `QREL-ONE-HUMAN-AUDIT-v1.0`
 - **Trạng thái:** Đã được chủ dự án duyệt ngày 2026-12-18; áp dụng cho qrels G7 từ thời điểm ban hành.
 - **Quyết định rà soát:** `AMEND` so với đề cương v6.

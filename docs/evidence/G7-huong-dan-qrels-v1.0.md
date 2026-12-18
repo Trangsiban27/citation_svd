@@ -1,5 +1,7 @@
 # G7 — Hướng dẫn qrels `QREL-ONE-HUMAN-AUDIT-v1.0`
 
+> **Đã cập nhật:** dùng [hướng dẫn v1.1](G7-huong-dan-qrels-v1.1.md) cho form hiện hành; v1.1 bỏ ô nhập `label_note`. Quy tắc còn lại của v1.0 tiếp tục áp dụng.
+
 - **Trạng thái:** Giao thức được chủ dự án duyệt ngày 2026-12-18; hướng dẫn vận hành chính thức.
 - **Người gán nhãn duy nhất:** `Trangsiban27`.
 - **Kiểm toán:** `lsa-reviewer-2`, chỉ read-only sau khi qrels đã được lưu.

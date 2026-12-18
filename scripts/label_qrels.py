@@ -17,10 +17,10 @@ from urllib.parse import urlparse
 
 LABELS = {"0", "1", "2", "U"}
 ANNOTATOR = "Trangsiban27"
-PROTOCOL = "QREL-ONE-HUMAN-AUDIT-v1.0"
+PROTOCOL = "QREL-ONE-HUMAN-AUDIT-v1.1"
 JUDGMENT_FIELDS = [
-    "blind_item_id", "rel_rater1", "rel_rater2", "rel_final", "label_note",
-    "annotated_by", "annotated_at", "qrels_protocol_version",
+    "blind_item_id", "rel_rater1", "rel_rater2", "rel_final", "annotated_by",
+    "annotated_at", "qrels_protocol_version", "evidence_source",
 ]
 CHANGE_FIELDS = [
     "change_event_id", "blind_item_id", "field_changed", "old_value", "new_value",
@@ -102,7 +102,6 @@ class QrelsHandler(BaseHTTPRequestHandler):
                         "information_need": item["information_need"],
                         "title_clean": item["title_clean"],
                         "rel_final": judgment.get("rel_final", ""),
-                        "label_note": judgment.get("label_note", ""),
                     }
                 )
             self.send_json(200, {"items": items, "protocol": PROTOCOL})
@@ -126,15 +125,12 @@ class QrelsHandler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length))
             blind_id = str(payload.get("blind_item_id", ""))
             label = str(payload.get("label", ""))
-            note = str(payload.get("label_note", "")).strip()
             reason = str(payload.get("change_reason", "")).strip()
             screen = read_csv(self.data_dir / "blind_screen_development.csv")
             if blind_id not in {row["blind_item_id"] for row in screen}:
                 raise ValueError("blind_item_id không tồn tại.")
             if label not in LABELS:
                 raise ValueError("Nhãn phải là 0, 1, 2 hoặc U.")
-            if not note:
-                raise ValueError("Hãy ghi ngắn gọn chứng cứ/lý do cho nhãn.")
 
             judgments_path = self.data_dir / "owner_judgments.csv"
             judgments = read_csv(judgments_path)
@@ -147,10 +143,10 @@ class QrelsHandler(BaseHTTPRequestHandler):
                     "rel_rater1": label,
                     "rel_rater2": "",
                     "rel_final": label,
-                    "label_note": note,
                     "annotated_by": ANNOTATOR,
                     "annotated_at": now,
                     "qrels_protocol_version": PROTOCOL,
+                    "evidence_source": "title_clean",
                 }
             else:
                 old_value = existing["rel_final"]
@@ -177,10 +173,10 @@ class QrelsHandler(BaseHTTPRequestHandler):
                     "rel_rater1": existing["rel_rater1"],
                     "rel_rater2": "",
                     "rel_final": label,
-                    "label_note": note,
                     "annotated_by": ANNOTATOR,
                     "annotated_at": now,
                     "qrels_protocol_version": PROTOCOL,
+                    "evidence_source": "title_clean",
                 }
             by_id[blind_id] = current
             write_csv_atomic(judgments_path, list(by_id.values()), JUDGMENT_FIELDS)
@@ -206,7 +202,6 @@ textarea{width:100%;min-height:70px;box-sizing:border-box}button{padding:.6rem 1
 <div class="bar"><button id="prev">Trước</button><span id="progress"></span><button id="next">Tiếp</button></div>
 <section><p class="meta" id="blind"></p><h2>Nhu cầu thông tin</h2><div id="need" class="need"></div><h2>Query</h2><div id="query" class="need"></div><h2>Title</h2><div id="title" class="title"></div>
 <h2>Nhãn relevance</h2><div class="choices" id="choices"></div>
-<label for="note"><strong>Chứng cứ/lý do ngắn</strong> (bắt buộc)</label><textarea id="note"></textarea>
 <div id="change-wrap" hidden><label for="change"><strong>Lý do đổi rel_final</strong> (bắt buộc nếu đổi nhãn đã lưu)</label><textarea id="change"></textarea></div>
 <button id="save">Lưu nhãn</button><button id="save-next">Lưu và sang dòng tiếp</button><p id="message" role="status"></p></section>
 </main><script>
@@ -214,10 +209,10 @@ let items=[],index=0; const ids=['0','1','2','U'];
 const $=id=>document.getElementById(id);
 function selected(){const x=document.querySelector('input[name="label"]:checked');return x?x.value:''}
 function clearMessage(){ $('message').textContent=''; }
-function render(){if(!items.length)return; const x=items[index]; $('progress').textContent=`${index+1} / ${items.length}`; $('blind').textContent=x.blind_item_id; $('need').textContent=x.information_need; $('query').textContent=x.query_text; $('title').textContent=x.title_clean; $('note').value=x.label_note||''; $('change').value=''; $('change-wrap').hidden=true;
+function render(){if(!items.length)return; const x=items[index]; $('progress').textContent=`${index+1} / ${items.length}`; $('blind').textContent=x.blind_item_id; $('need').textContent=x.information_need; $('query').textContent=x.query_text; $('title').textContent=x.title_clean; $('change').value=''; $('change-wrap').hidden=true;
 const root=$('choices');root.replaceChildren(); for(const value of ids){const label=document.createElement('label');const radio=document.createElement('input');radio.type='radio';radio.name='label';radio.value=value;radio.checked=x.rel_final===value;radio.addEventListener('change',()=>{ $('change-wrap').hidden=!(x.rel_final&&x.rel_final!==selected());});label.append(radio,document.createTextNode(' '+value));root.append(label)} clearMessage(); }
-async function save(){const x=items[index],label=selected(),note=$('note').value.trim();if(!label){$('message').textContent='Chọn một nhãn 0, 1, 2 hoặc U.';return false}if(!note){$('message').textContent='Ghi ngắn gọn chứng cứ/lý do trước khi lưu.';return false}const changed=x.rel_final&&x.rel_final!==label,reason=$('change').value.trim();if(changed&&!reason){$('message').textContent='Ghi lý do đổi rel_final.';return false}
-const response=await fetch('/api/label',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({blind_item_id:x.blind_item_id,label,label_note:note,change_reason:reason})});const result=await response.json();if(!response.ok){$('message').textContent=result.error||'Không lưu được.';return false}x.rel_final=label;x.label_note=note;$('message').textContent='Đã lưu nhãn.';return true}
+async function save(){const x=items[index],label=selected();if(!label){$('message').textContent='Chọn một nhãn 0, 1, 2 hoặc U.';return false}const changed=x.rel_final&&x.rel_final!==label,reason=$('change').value.trim();if(changed&&!reason){$('message').textContent='Ghi lý do đổi rel_final.';return false}
+const response=await fetch('/api/label',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({blind_item_id:x.blind_item_id,label,change_reason:reason})});const result=await response.json();if(!response.ok){$('message').textContent=result.error||'Không lưu được.';return false}x.rel_final=label;$('message').textContent='Đã lưu nhãn.';return true}
 $('prev').onclick=()=>{index=Math.max(0,index-1);render()};$('next').onclick=()=>{index=Math.min(items.length-1,index+1);render()};$('save').onclick=()=>save();$('save-next').onclick=async()=>{if(await save()){index=Math.min(items.length-1,index+1);render()}};
 fetch('/api/items').then(r=>r.json()).then(data=>{items=data.items;render()}).catch(()=>{$('message').textContent='Không tải được biểu mẫu.'});
 </script></body></html>"""

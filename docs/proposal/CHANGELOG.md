@@ -8,3 +8,10 @@
 - Giữ nguyên file đề cương v6 để bảo toàn nguồn; phụ lục là văn bản sửa đổi có hiệu lực trong phạm vi trên.
 - Trạng thái G7: giao thức được AMEND và query set được chủ dự án duyệt. Pool và giao diện chấm mù đã được chuẩn bị; G7 **chưa đóng** vì còn owner annotation, audit và nghiệm thu.
 - Pool development hiện có 393 cặp query–DOI duy nhất; ngân sách thực tế theo số cặp và các kịch bản thời gian được ghi tại [bằng chứng pool](../evidence/G7-dev-pool-current-14-q40-v1.md). Chưa có nhãn nào được tạo.
+
+## 2026-12-18 — Giao thức qrels v1.1 (AMEND biểu mẫu)
+
+- Theo yêu cầu chủ dự án, bỏ ô nhập chứng cứ/lý do tự do cho từng nhãn ban đầu; cập nhật giao thức thành `QREL-ONE-HUMAN-AUDIT-v1.1`, schema qrels và giao diện local.
+- `evidence_source` ghi cố định `title_clean`; không còn cột `label_note`. Lý do, old/new, thời điểm và người thực hiện cho mọi lần sửa `rel_final` vẫn bắt buộc trong change log append-only.
+- Giữ nguyên vai trò một người gán nhãn, audit read-only, `rel_rater2` trống, không agreement, RQ2/H1/metrics/ngưỡng/test lock. Nêu rõ hạn chế không lưu rationale từng nhãn ban đầu.
+- Xem [phụ lục v1.1](Phu_luc_giao_thuc_qrels_v1.1.md) và [hướng dẫn v1.1](../evidence/G7-huong-dan-qrels-v1.1.md). G7 vẫn mở, chưa có nhãn thật.
