@@ -69,6 +69,8 @@ docker compose run --rm lsa python scripts/sample_giant_eda.py \
 
 Mỗi lệnh có thể chạy lại với `--rm`; dữ liệu nguồn vẫn chỉ đọc và kết quả giữ trên máy host. Không chạy huấn luyện toàn corpus trước khi chốt dtype/cấu hình SVD, ước lượng dung lượng index và hoàn tất nhãn gold/review parser ở các gate tương ứng.
 
+Mẫu tập chỉnh để chủ dự án gán nhãn tiêu đề được chuẩn bị trong `data_processed/parser_gold_style0_v1/nhan_tap_chinh.csv`; xem [hướng dẫn gán nhãn](docs/evidence/G2-huong-dan-nhan-style0.md). Tập holdout được giữ riêng theo DOI và chưa xuất nội dung để gán nhãn.
+
 ## Tái lập và quản lý thí nghiệm
 
 - Mọi lựa chọn ngẫu nhiên phải có seed tường minh trong cấu hình; seed và cấu hình phải được khóa trước khi xem kết quả test.
