@@ -459,7 +459,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 ## G9 — Test chính E1, pooling, qrels và trạng thái truy vấn (§6.2.2–6.2.3)
 
-**Bằng chứng hiện có:** [Pool A và screen chấm mù](../evidence/G9-test-pool-current-14-q40-v1.md); 585 cặp, chưa có nhãn test. Commit evidence sẽ được ghi vào history sau khi tạo.
+**Bằng chứng hiện có:** [Pool A và screen chấm mù](../evidence/G9-test-pool-current-14-q40-v1.md); 585 cặp, chưa có nhãn test. Evidence commit `c7b5c75`.
 
 - [x] **TE-01 [P1]** Chạy đúng 30 test query với `E1_T0/E1_T1` đã khóa k=50, không đổi corpus, tokenizer, IDF, seed hoặc tie-break. 600 dòng Top-10; cấu hình và hash ở [bằng chứng G9](../evidence/G9-test-pool-current-14-q40-v1.md).
 - [x] **TE-02 [P1]** Tạo Pool A từ union Top-10 của `E1_T0` và `E1_T1_k50` theo DOI; pool có 585 cặp duy nhất, đủ 30 query.
