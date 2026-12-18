@@ -1,50 +1,90 @@
-# G7 — Bộ query nháp cho current_14
+# G7 — Bộ query nháp `current_14` sau góp ý
 
-- **Ngày:** 2026-12-18
-- **Trạng thái:** bản nháp chờ chủ dự án duyệt; chưa khóa, chưa chạy rankings, chưa tạo qrels/relevance labels.
+- **Ngày cập nhật:** 2026-12-18
+- **Trạng thái:** Chủ dự án đã review 40 query và yêu cầu sửa; bản sửa đang chờ review lại, **chưa duyệt và chưa khóa**.
 - **Tệp query:** `queries/queries_draft_current_14.csv`.
-- **Độ phủ cục bộ:** `/data/processed/query_draft_diagnostics_current_14_v1.csv` (bị Git bỏ qua).
+- **ID hiện tại:** `current_14_queries_draft_v1` chỉ là định danh bản nháp; `frozen_at` để trống, không dùng như `query_set_id` đã khóa.
+- **Không thực hiện:** không tạo qrels/nhãn relevance, không chạy retrieval ranking trên test, không chọn `k`, không tạo kết quả đánh giá cuối.
 
-## Phân bổ và tách nhu cầu thông tin
+## Sửa theo góp ý
 
-| Split | L — lexical | P — paraphrase | S — specialized | Tổng |
-|---|---:|---:|---:|---:|
-| Development | 4 | 3 | 3 | 10 |
-| Test | 10 | 10 | 10 | 30 |
+Ba `information_need_id` Specialized đã được tách khỏi nhu cầu rộng hơn:
 
-L dùng cụm từ có mặt trực tiếp trong title; P diễn đạt lại nhu cầu bằng từ ngữ khác; S dùng thuật ngữ chuyên ngành hoặc nhiều khái niệm. Những câu biểu đạt cùng nhu cầu được đặt cùng `information_need_id` và cùng split. Script kiểm tra không có `information_need_id` xuất hiện ở cả development lẫn test. Hiện có 24 nhóm nhu cầu thông tin.
+| Query | ID cũ | ID mới |
+|---|---|---|
+| `DEV-S-02` | `DEV-N02` | `DEV-S02` |
+| `DEV-S-03` | `DEV-N04` | `DEV-S03` |
+| `TEST-S-08` | `TEST-N04` | `TEST-S08` |
 
-## Khảo sát chủ đề trước khi xem thứ hạng
+Đã viết lại paraphrase để giữ phạm vi thông tin của cặp L/P mà không ràng buộc vào ứng dụng hẹp hơn: `DEV-L-01`, `DEV-P-01`, `DEV-P-03`, `TEST-P-02`, `TEST-P-03`, `TEST-P-04`, `TEST-P-05`, `TEST-P-08`, `TEST-P-09`, `TEST-P-10`. Cả hai biến thể mỗi cặp vẫn ở cùng split và cùng `information_need_id`.
 
-Số DOI có title chứa tất cả token của cụm lexical, không phụ thuộc thứ tự:
+## Tác giả, biên tập và phê duyệt
 
-| Nhóm | Cụm lexical | DOI có đủ token |
-|---|---|---:|
-| Development | `epidemiology` | 22 |
-| Development | `finite element analysis` | 8 |
-| Development | `water quality` | 12 |
-| Development | `supply chain` | 13 |
-| Test | `neural networks` | 32 |
-| Test | `renewable energy` | 7 |
-| Test | `image segmentation` | 6 |
-| Test | `drug discovery` | 6 |
-| Test | `support vector machines` | 6 |
-| Test | `protein structure prediction` | 3 |
-| Test | `deep learning` | 3 |
-| Test | `computer vision` | 2 |
-| Test | `solar energy` | 5 |
-| Test | `machine learning` | 13 |
+- `author=Codex (AI-generated draft)` ghi đúng nguồn tạo bản nháp; không gán nội dung AI tạo cho chủ dự án.
+- `editor` phân biệt dòng được AI sửa theo góp ý với dòng chỉ giữ bản nháp ban đầu.
+- `reviewed_by=Trangsiban27`, `review_status=changes_requested`, `approval_status=not_approved`; trường người/ngày phê duyệt để trống.
+- Đã kiểm tra metadata commit `556b3c2` và `22ff404`: cả `Author` lẫn `Committer` đều là `Trangsiban27 <trangsiban4481@gmail.com>`.
 
-Chạy kiểm tra query trong Docker với vectorizer và SVD thăm dò hiện tại, không tính similarity/rank:
+## Kiểm tra cấu trúc CSV
 
-- 40/40 query có vector TF-IDF khác 0.
-- 0/40 query có vector LSA bằng 0 với cấu hình thăm dò `k=100`.
-- Feature coverage: nhỏ nhất `0,75`, trung bình `0,9758`, lớn nhất `1,00`.
-- 6 query có ít nhất một token OOV: `TEST-P-02`, `TEST-P-03`, `TEST-P-06`, `TEST-P-07`, `TEST-S-04`, `TEST-S-07`. Đây là thông tin để chủ dự án xem xét; không dùng để xem thứ hạng hoặc tự sửa câu.
+Chạy trong Docker:
 
-## Giới hạn và bước tiếp theo
+```bash
+docker compose run --rm lsa python scripts/audit_query_draft.py
+```
 
-- `author` ghi rõ đây là AI draft, còn chờ chủ dự án duyệt; `frozen_at` để trống và `draft_status=needs_owner_review`.
-- Các query chưa được xác nhận nội dung, chủ đề, category hoặc phân chia development/test. Không dùng bộ này làm tập đánh giá chính thức trước khi chủ dự án duyệt và khóa.
-- Chưa xem kết quả retrieval, không tạo nhãn relevance/qrels, không gán `0/1/2/U`.
-- Sau khi được duyệt, cập nhật metadata người soạn/thời điểm, khóa `query_set_id`, rồi mới chạy Top-K. Nhãn qrels vẫn do người có trách nhiệm tạo; `lsa-reviewer-2` chỉ review nhãn đã có.
+Kết quả: 40 query; phân bổ development `4 L / 3 P / 3 S`, test `10 L / 10 P / 10 S`; 27 `information_need_id`; các nhu cầu không đi qua split; metadata phản ánh đúng review đang yêu cầu thay đổi và trạng thái chưa duyệt. Script cũng xuất chẩn đoán vector cục bộ, nhưng vector/coverage khác 0 **không được dùng làm bằng chứng có tài liệu liên quan**.
+
+## Khảo sát title cho nhu cầu Specialized
+
+Đã quét trực tiếp title của 39.800 DOI trong `corpus_title_current_14_v1/corpus_manifest.csv`; không dùng similarity hay thứ hạng retrieval. Script `scripts/survey_query_topics.py` dò cụm title theo đúng thứ tự từ. Hai số đếm dưới đây có ý nghĩa khác nhau:
+
+- **Một cụm bất kỳ:** số DOI có ít nhất một anchor phrase của query.
+- **Đủ nhóm khái niệm:** số DOI có title khớp ít nhất một phrase trong *mỗi* nhóm khái niệm bắt buộc (OR trong nhóm, AND giữa các nhóm). Đây là phép dò literal để tìm ứng viên đọc tiếp, không phải phán quyết liên quan.
+
+| Query | Một cụm bất kỳ | Đủ nhóm khái niệm |
+|---|---:|---:|
+| `DEV-S-01` | 2 | 0 |
+| `DEV-S-02` | 32 | 0 |
+| `DEV-S-03` | 20 | 0 |
+| `TEST-S-01` | 47 | 0 |
+| `TEST-S-02` | 1 | 0 |
+| `TEST-S-03` | 1 | 0 |
+| `TEST-S-04` | 1 | 0 |
+| `TEST-S-05` | 0 | 0 |
+| `TEST-S-06` | 0 | 0 |
+| `TEST-S-07` | 11 | 0 |
+| `TEST-S-08` | 6 | 3 |
+| `TEST-S-09` | 9 | 1 |
+| `TEST-S-10` | 14 | 1 |
+
+Có 3 query có title khớp đủ các nhóm từ khóa: `TEST-S-08`, `TEST-S-09`, `TEST-S-10`. Các ví dụ title được lưu cục bộ, không đưa DOI/title vào Git:
+
+- `TEST-S-08`: title về ensemble docking/molecular dynamics, ligand–receptor docking và docking để nghiên cứu chất ức chế. Đây là ứng viên có thuật ngữ phương pháp gần nhu cầu; title vẫn chưa đủ để gán nhãn relevance.
+- `TEST-S-09`: title khớp là về spectral graph theory, chưa nêu rõ phân cụm/cấu trúc cộng đồng.
+- `TEST-S-10`: title khớp là về microRNA expression profiles của ung thư thực quản, chưa xác nhận phân loại phân nhóm ung thư.
+
+`TEST-S-05` và `TEST-S-06` không có title khớp các anchor đã khai báo. Những số 0 ở cột “đủ nhóm” cũng **không chứng minh không tồn tại** tài liệu liên quan: title có thể dùng thuật ngữ đồng nghĩa khác, và corpus manifest không có abstract để xác minh ngữ nghĩa. Vì vậy, mức khả thi relevance của Specialized vẫn chưa thể kết luận từ khảo sát này; không tạo nhãn hay qrels để lấp khoảng trống.
+
+Các bảng chi tiết được tạo cục bộ trong `data_processed/query_topic_survey_current_14_v1/` (bị Git bỏ qua): `specialized_topic_candidates.csv`, `specialized_anchor_counts.csv`, `specialized_title_samples.csv`, `specialized_compound_title_samples.csv`, `query_theme_overlap.csv`.
+
+## Độ đa dạng chủ đề
+
+Đếm DOI có chứa chính xác cụm title (không phải chủ đề ngữ nghĩa):
+
+| Cụm | DOI |
+|---|---:|
+| Machine learning | 12 |
+| Neural networks | 32 |
+| Deep learning | 2 |
+| Computer vision | 2 |
+| Renewable energy | 7 |
+| Solar energy | 3 |
+
+Không có DOI nào chứa đồng thời hai cụm trong danh sách; điều này chỉ phản ánh phép dò phrase hẹp, không chứng minh các chủ đề độc lập. Xét về nghĩa, machine learning là phạm vi rộng bao gồm neural networks; deep learning là một nhánh của neural networks và thường được dùng trong computer vision. Hai nhu cầu energy cũng gần nhau vì solar energy thuộc renewable energy. Đây là rủi ro trùng lặp chủ đề cần chủ dự án cân nhắc khi duyệt; các query này chưa tự ý bị đổi.
+
+## Trạng thái tiếp theo
+
+- Giữ nguyên phân bổ L/P/S và development/test theo v6; giữ `query_set_id` ở dạng draft và `frozen_at` trống.
+- EV-03 (khóa), EV-06–EV-10 (quy trình nhãn, qrels và xuất bộ khóa) vẫn mở. G7 chưa đóng.
+- Chờ chủ dự án review lại CSV đã sửa. Chỉ sau khi query set được duyệt và khóa mới chọn `k` trên development; test ranking và đánh giá cuối vẫn chưa chạy.

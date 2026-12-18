@@ -24,6 +24,13 @@ REQUIRED_COLUMNS = {
     "language",
     "split",
     "author",
+    "editor",
+    "reviewed_by",
+    "reviewed_at",
+    "review_status",
+    "approval_status",
+    "approved_by",
+    "approved_at",
     "creation_method",
     "query_set_id",
     "frozen_at",
@@ -58,6 +65,17 @@ def audit(draft_path: Path, vectorizer_path: Path, lsa_model_path: Path, output_
         raise ValueError("query_id bị trùng.")
     if any(row["frozen_at"].strip() or row["draft_status"] != "needs_owner_review" for row in rows):
         raise ValueError("Query draft phải chưa khóa và đang chờ chủ dự án duyệt.")
+    if any(
+        row["author"] != "Codex (AI-generated draft)"
+        or row["editor"] not in {"Codex (AI-assisted draft)", "Codex (AI-assisted revision)"}
+        or row["reviewed_by"] != "Trangsiban27"
+        or row["review_status"] != "changes_requested"
+        or row["approval_status"] != "not_approved"
+        or row["approved_by"].strip()
+        or row["approved_at"].strip()
+        for row in rows
+    ):
+        raise ValueError("Metadata tác giả, review và phê duyệt chưa phản ánh đúng trạng thái bản nháp.")
     need_splits: dict[str, set[str]] = defaultdict(set)
     counts: Counter[tuple[str, str]] = Counter()
     for row in rows:
@@ -124,6 +142,9 @@ def audit(draft_path: Path, vectorizer_path: Path, lsa_model_path: Path, output_
         "draft_query_count": len(rows),
         "queries_by_split_category": {f"{split}_{category}": count for (split, category), count in sorted(counts.items())},
         "information_need_count": len(need_splits),
+        "owner_reviewed_by": "Trangsiban27",
+        "review_status": "changes_requested",
+        "approval_status": "not_approved",
         "tfidf_query_zero_count": tfidf_zero_count,
         "lsa_query_zero_count_among_nonzero_tfidf": lsa_zero_count,
         "feature_coverage_min": min(coverage_values) if coverage_values else None,

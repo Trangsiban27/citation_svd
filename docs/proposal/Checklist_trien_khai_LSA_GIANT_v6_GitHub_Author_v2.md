@@ -426,7 +426,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [ ] **EV-09 [P1]** Lưu qrels theo `query_id–normalized_doi`, nhãn từng người, nhãn cuối, lý do phân xử và nguồn bằng chứng.
 - [ ] **EV-10 [P1]** Xuất `queries.csv`, sổ tay annotation, `query_set_id`, seed và `frozen_at`.
 
-**Bằng chứng query draft:** [G7 query nháp trên current_14](../evidence/G7-query-draft-current-14.md). EV-03 và EV-06–EV-10 còn mở; chưa duyệt/khóa query, chưa có qrels và chưa xem rankings.
+**Bằng chứng query draft:** [G7 query nháp trên current_14](../evidence/G7-query-draft-current-14.md). Chủ dự án đã yêu cầu sửa query; bản sửa đang chờ review lại, chưa duyệt/khóa. EV-03 và EV-06–EV-10 còn mở; chưa có qrels, chưa chạy ranking test. EV-05 ghi nhận khảo sát title phrase, nhưng không xem phrase match, feature coverage hay vector khác 0 là nhãn relevance.
 
 
 ### Rà soát bắt buộc sau G7 — kiểm soát tính phù hợp của đề cương
