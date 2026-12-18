@@ -13,6 +13,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+import fingerprint_assigned_files
+
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ASSIGNMENT = REPO_ROOT / "audit" / "assigned_files.csv"
@@ -210,7 +212,22 @@ def run_audit(
     fingerprints_path: Path = DEFAULT_FINGERPRINTS,
 ) -> dict[str, Any]:
     assignments = read_assignment(assignment_path)
-    output_dir.mkdir(parents=True, exist_ok=True)
+    output_names = (
+        "manifest.csv", "file_audit.csv", "style_counts.csv", "doi_audit.csv",
+        "sample_trace.csv", "audit_log.jsonl", "audit_validation.md",
+    )
+    existing = [name for name in output_names if (output_dir / name).exists()]
+    if existing:
+        raise FileExistsError("Thư mục đầu ra đã có kết quả audit; chọn thư mục mới để tránh nhầm hoặc ghi đè.")
+    with fingerprints_path.open("r", encoding="utf-8-sig", newline="") as source:
+        fingerprint_rows = list(csv.DictReader(source, strict=True))
+    fingerprints = {row["file_name"]: row for row in fingerprint_rows}
+    assignment_names = {row["file_name"] for row in assignments}
+    if len(fingerprints) != len(fingerprint_rows) or set(fingerprints) != assignment_names:
+        raise ValueError("Tệp fingerprints bị trùng hoặc không khớp danh sách được giao.")
+    if not all(re.fullmatch(r"[0-9a-f]{64}", row.get("sha256", "")) for row in fingerprints.values()):
+        raise ValueError("Fingerprint có SHA-256 không hợp lệ.")
+
     global_dois: dict[str, dict[str, Any]] = {}
     trace_sample: list[dict[str, Any]] = []
     trace_seen = [0]
@@ -221,7 +238,23 @@ def run_audit(
 
     for index, assignment in enumerate(assignments, start=1):
         print(json.dumps({"event": "file_started", "file": assignment["file_name"], "index": index, "of": len(assignments)}, ensure_ascii=False), flush=True)
+        path = data_root / assignment["file_name"]
+        before = path.stat()
+        size, actual_hash = fingerprint_assigned_files.fingerprint(path)
+        expected = fingerprints[assignment["file_name"]]
+        if size != int(expected["file_size_bytes"]) or actual_hash != expected["sha256"]:
+            raise ValueError(f"SHA-256 hoặc kích thước không khớp fingerprint: {path.name}")
+        after_fingerprint = path.stat()
+        if (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) != (
+            after_fingerprint.st_dev, after_fingerprint.st_ino, after_fingerprint.st_size, after_fingerprint.st_mtime_ns
+        ):
+            raise RuntimeError(f"Tệp thay đổi trong lúc tính fingerprint: {path.name}")
         summary = audit_file(assignment, data_root, global_dois, trace_sample, rng, trace_size, trace_seen)
+        after_audit = path.stat()
+        if (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) != (
+            after_audit.st_dev, after_audit.st_ino, after_audit.st_size, after_audit.st_mtime_ns
+        ):
+            raise RuntimeError(f"Tệp thay đổi trong lúc audit: {path.name}")
         summaries.append(summary)
         styles.update(summary["style_counts"])
         article_types.update(summary["article_type_counts"])
@@ -247,22 +280,15 @@ def run_audit(
         "passed": not errors and not failures and sum(styles.values()) == total_rows and total_valid_rows + total_invalid_rows == total_rows,
     }
 
-    with fingerprints_path.open("r", encoding="utf-8-sig", newline="") as source:
-        fingerprints = {row["file_name"]: row for row in csv.DictReader(source, strict=True)}
-    assignment_names = {row["file_name"] for row in assignments}
-    if set(fingerprints) != assignment_names:
-        raise ValueError("Tệp fingerprints không khớp danh sách tệp được giao.")
-    manifest_names = set(fingerprints)
-    sha256_values_match = all(
-        re.fullmatch(r"[0-9a-f]{64}", row.get("sha256", "")) is not None
-        for row in fingerprints.values()
-    )
     file_sizes_match = all(
         int(summary["file_size_bytes"]) == int(fingerprints[summary["file_name"]]["file_size_bytes"])
         for summary in summaries
     )
     scan_utc = datetime.now(timezone.utc).isoformat(timespec="seconds")
     script_sha256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    validation["fingerprint_script_sha256"] = hashlib.sha256(
+        Path(fingerprint_assigned_files.__file__).read_bytes()
+    ).hexdigest()
     manifest_rows: list[dict[str, Any]] = []
     for summary in summaries:
         fingerprint = fingerprints[summary["file_name"]]
@@ -295,14 +321,16 @@ def run_audit(
     validation["manifest_row_count_sum"] = manifest_row_sum
     validation["manifest_row_count_reconciles"] = manifest_row_sum == total_rows
     validation["manifest_fingerprints_match_assignment"] = (
-        manifest_names == assignment_names and sha256_values_match and file_sizes_match
+        set(fingerprints) == assignment_names and file_sizes_match
     )
     validation["current_file_sizes_match_fingerprints"] = file_sizes_match
+    validation["current_sha256_matches_fingerprints"] = True
     validation["passed"] = bool(
         validation["passed"]
         and validation["manifest_row_count_reconciles"]
         and validation["manifest_fingerprints_match_assignment"]
         and validation["current_file_sizes_match_fingerprints"]
+        and validation["current_sha256_matches_fingerprints"]
     )
 
     file_rows: list[dict[str, Any]] = []
@@ -362,7 +390,7 @@ def run_audit(
         f"- Dòng hợp lệ: `{total_valid_rows:,}`; dòng lỗi cấu trúc/thiếu trường bắt buộc: `{total_invalid_rows:,}`.",
         f"- Lỗi CSV/schema: `{len(errors)}`; kiểm tra tổng style: `{'PASS' if validation['style_counts_reconcile'] else 'FAIL'}`.",
         f"- Đối soát manifest: `Σ(row_count)={manifest_row_sum:,}` / `total_rows={total_rows:,}` — `{'PASS' if validation['manifest_row_count_reconciles'] else 'FAIL'}`.",
-        f"- SHA-256 đã tính bằng `scripts/fingerprint_assigned_files.py`; manifest khớp {len(fingerprints)} fingerprint của danh sách được giao: `{'PASS' if validation['manifest_fingerprints_match_assignment'] else 'FAIL'}`.",
+        f"- SHA-256 được tính lại trước khi đọc từng tệp và khớp fingerprint: `{'PASS' if validation['current_sha256_matches_fingerprints'] else 'FAIL'}`; số tệp: `{len(fingerprints)}`.",
         f"- Kích thước tệp tại lượt audit khớp fingerprint: `{'PASS' if validation['current_file_sizes_match_fingerprints'] else 'FAIL'}`.",
         f"- Kết quả mục audit hiện tại: `{'PASS' if validation['passed'] else 'FAIL'}`.",
         "",

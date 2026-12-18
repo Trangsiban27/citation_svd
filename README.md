@@ -34,22 +34,22 @@ docker compose build
 docker compose run --rm lsa
 ```
 
-Tính lại checksum/manifest vào thư mục local bị Git bỏ qua:
+Tính lại checksum/manifest vào một thư mục mới bị Git bỏ qua (đổi hậu tố `01` cho mỗi lần chạy):
 
 ```bash
 docker compose run --rm lsa python scripts/fingerprint_assigned_files.py \
   --data-root /data/giant \
-  --output /data/processed/g1_audit_current_14/file_fingerprints.csv \
-  --manifest-output /data/processed/g1_audit_current_14/fingerprint_manifest.csv
+  --output /data/processed/g1_docker_reaudit_01/file_fingerprints.csv \
+  --manifest-output /data/processed/g1_docker_reaudit_01/fingerprint_manifest.csv
 ```
 
-Audit toàn bộ 14 CSV theo luồng, không nạp cả corpus vào RAM:
+Audit toàn bộ 14 CSV theo luồng. Trước khi audit từng tệp, script đọc lại tệp để tính SHA-256 và so khớp fingerprint; vì vậy sẽ đọc dữ liệu hai lượt và mất thêm thời gian. Script từ chối ghi đè kết quả audit đã có:
 
 ```bash
 docker compose run --rm lsa python scripts/audit_giant.py \
   --data-root /data/giant \
-  --fingerprints /data/processed/g1_audit_current_14/file_fingerprints.csv \
-  --output-dir /data/processed/g1_audit_current_14
+  --fingerprints /data/processed/g1_docker_reaudit_01/file_fingerprints.csv \
+  --output-dir /data/processed/g1_docker_reaudit_01
 ```
 
 Các bước tiếp theo dùng cùng mount và thư mục đầu ra:
@@ -57,13 +57,13 @@ Các bước tiếp theo dùng cùng mount và thư mục đầu ra:
 ```bash
 docker compose run --rm lsa python scripts/audit_titles.py \
   --data-root /data/giant \
-  --audit-log /data/processed/g1_audit_current_14/audit_log.jsonl \
-  --output-dir /data/processed/g1_audit_current_14
+  --audit-log /data/processed/g1_docker_reaudit_01/audit_log.jsonl \
+  --output-dir /data/processed/g1_docker_reaudit_01
 
 docker compose run --rm lsa python scripts/sample_giant_eda.py \
   --data-root /data/giant \
-  --manifest /data/processed/g1_audit_current_14/manifest.csv \
-  --output-dir /data/processed/g1_audit_current_14 \
+  --manifest /data/processed/g1_docker_reaudit_01/manifest.csv \
+  --output-dir /data/processed/g1_docker_reaudit_01 \
   --sample-size 100000 --seed 42
 ```
 
