@@ -1,0 +1,129 @@
+{
+  "lock_id": "E1_current_14_q40_v1_k50_lock_v1",
+  "status": "locked_before_test",
+  "locked_at_utc": "2026-12-18T15:13:50Z",
+  "locked_by": "Codex at project owner's direction",
+  "experiment_id": "E1",
+  "scope": "current_14_files",
+  "corpus": {
+    "corpus_id": "current_14_files",
+    "corpus_manifest": "data_processed/corpus_title_current_14_v1/corpus_manifest.csv",
+    "corpus_manifest_sha256": "7cace168dd8a909bcf547d579ae24052c6dfc9662e1c551d63ed00c51ddcb33c",
+    "corpus_doi_sha256": "59694a9b392e05815852c26df8d7f520fa86490fa5d07e44eecde3d9a6feb227",
+    "tfidf_matrix_sha256": "6ab744b253e12df631b75afd75c658d93dc7f59fe01dd6005a4b36ddf0aebf63",
+    "tfidf_index_map_sha256": "481ec1e7401a1bbff697dbab254204abbca843db471890205a1cdef8d67e9375"
+  },
+  "tfidf": {
+    "config_id": "title_tfidf_initial_v1",
+    "config_path": "config/tfidf_baseline_v1.json",
+    "tfidf_config_sha256": "2e99c10e8e878e398809382245b4a9c2afeec74019094a201a5ce20a5d03ece9",
+    "index_id": "tfidf_current_14_v1_checked",
+    "fit_documents": 39800,
+    "indexed_documents": 39021,
+    "features": 21559,
+    "dtype": "float32"
+  },
+  "svd": {
+    "selected_k": 50,
+    "svd_config_path": "config/svd_e1_test_k50_locked.json",
+    "svd_config_sha256": "1cf4df03797ace9e846d4b93f9617feec1a6ed3be25b37d01fa4527157bcbddc",
+    "candidate_config_path": "config/svd_dev_candidate_k50.json",
+    "candidate_svd_config_sha256": "c239042a0236b9798a4c79fa660b87d8ac192771bdc38f0d5edacf541c853b06",
+    "algorithm": "randomized",
+    "n_iter": 7,
+    "n_oversamples": 10,
+    "power_iteration_normalizer": "auto",
+    "tol": 0.0,
+    "random_state": 42,
+    "dtype": "float32",
+    "model_artifact_path": "data_processed/lsa_e1_test_locked_k50",
+    "model_config_sha256": "1cf4df03797ace9e846d4b93f9617feec1a6ed3be25b37d01fa4527157bcbddc"
+  },
+  "queries": {
+    "query_set_id": "current_14_q40_v1",
+    "path": "queries/queries_current_14_v1.csv",
+    "sha256": "5f284ac6bb81370b1b4766c75384903b8f0660a64cc35b2f849622d37714d7e5",
+    "development_query_count": 10,
+    "test_query_count": 30
+  },
+  "development_selection": {
+    "evaluation_id": "G8_DEV_E1_T0_T1_current_14_q40_v1",
+    "summary_path": "data_processed/g7_dev_pool_current_14_q40_v1/development_metrics_v1/development_metrics_summary.json",
+    "summary_sha256": "e97e1df89daab9c47cb2942256660ccaf18011ae59ba0ab55cab11b2f4b9a56f",
+    "selection_metric": "mean pooled nDCG@10 on shared complete-case queries",
+    "complete_case_queries": [
+      "DEV-S-02",
+      "DEV-S-03"
+    ],
+    "complete_case_count": 2,
+    "selected_k": 50,
+    "selected_mean_ndcg_at_10": 0.09759450039533053,
+    "tie_rule": "highest exact mean; smaller k wins an exact tie",
+    "leave_one_query_out_selected_k": {
+      "omit_DEV-S-02": 50,
+      "omit_DEV-S-03": 25
+    },
+    "stability_note": "Selected k is sensitive to omission of one query; only two development queries are complete-case."
+  },
+  "pooling": {
+    "primary_pool": "Pool A",
+    "pool_id_template": "POOL_TEST_current_14_q40_v1_tfidf_lsa_k50_top10",
+    "policy": "Union of E1_T0 and locked E1_T1 Top-10 results per query, deduplicated by normalized DOI; preserve source_run_id and source_rank.",
+    "top_k_per_system": 10,
+    "pool_sensitivity": "Pool B/Pool C not registered for this locked primary test; no 9-query depth-sensitivity sample is selected."
+  },
+  "qrels": {
+    "development_qrels_version": "qrels_dev_current_14_q40_v1_2026-12-18",
+    "development_qrels_sha256": "f9baf838c2b025103f492ee5a2ed69f283bb0c73d8a4b16e270c02e6e5360720",
+    "test_protocol": "QREL-ONE-HUMAN-AUDIT-v1.2",
+    "human_raters": 1,
+    "reviewer_role": "lsa-reviewer-2 read-only audit after owner judgments are saved",
+    "rel_rater2": "blank",
+    "blind_annotation": true,
+    "test_labels_created": false
+  },
+  "metrics": {
+    "primary": "pooled nDCG@10",
+    "gain": "2^rel-1",
+    "discount": "log2(rank+1)",
+    "idcg_scope": "all query-DOI pairs in the frozen pool under the same U scenario",
+    "primary_population": "shared complete-case test queries for E1_T0 and locked E1_T1",
+    "u_sensitivity_scenarios": [0, 1, 2],
+    "additional_metrics": ["P@5 (rel 1/2 relevant)", "MRR@10 (first rel 1/2)"],
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 42,
+      "confidence": 0.95,
+      "interval": "paired percentile",
+      "sampling_unit": "information_need_id when a need has multiple queries; otherwise query"
+    }
+  },
+  "h1_registered_rule_v6": {
+    "minimum_complete_case_queries": 24,
+    "test_query_count": 30,
+    "paired_delta": "E1_T1 - E1_T0",
+    "confidence_interval_lower_bound_must_exceed": 0,
+    "if_u_remains": {
+      "all_three_scenario_deltas_must_be_positive": true,
+      "max_minus_min_delta_must_not_exceed_ndcg": 0.02
+    },
+    "interpretation_if_not_met": "Report conditional results or insufficient evidence; do not claim support for H1."
+  },
+  "retrieval": {
+    "retrieval_algorithm_commit": "8ea7576",
+    "test_pool_pipeline_commit": "7bb59fd",
+    "tie_break": "descending score, then ascending normalized DOI",
+    "zero_vector_tolerance_l2": 1e-12,
+    "normalization": "L2-normalize document embeddings and projected nonzero query vector"
+  },
+  "run_ids": {
+    "baseline_test": "E1_T0_test_current_14_q40_v1_top10",
+    "lsa_test": "E1_T1_test_current_14_q40_v1_k50_seed42_top10"
+  },
+  "test_guard": {
+    "test_ranking_used_for_k_selection": false,
+    "test_metrics_run_at_lock": false,
+    "query_set_edit_after_approval": false,
+    "hypothesis_or_threshold_changed": false
+  }
+}

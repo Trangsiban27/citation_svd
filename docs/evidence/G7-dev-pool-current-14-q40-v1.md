@@ -1,6 +1,6 @@
 # G7 — Pool development `current_14_q40_v1`
 
-- **Trạng thái:** Pool chung và giao diện mù đã được chuẩn bị; chưa tạo qrels hoặc nhãn.
+- **Trạng thái tại lúc tạo pool G7:** Pool chung và giao diện mù đã được chuẩn bị; khi ấy chưa tạo qrels hoặc nhãn. Trạng thái hiện tại được cập nhật trong các phần sau và biên bản G8 riêng.
 - **Query set:** `current_14_q40_v1`, SHA-256 `5f284ac6bb81370b1b4766c75384903b8f0660a64cc35b2f849622d37714d7e5`.
 - **Pool ID:** `POOL_DEV_current_14_q40_v1_tfidf_lsa_k25_50_100_200_top10`.
 - **Phạm vi dữ liệu:** `current_14_files`, gồm 14 CSV; corpus có 39.021 DOI được index trong TF-IDF.
@@ -29,7 +29,7 @@ Với 10 development query, mỗi hệ thống trả Top-10: baseline TF-IDF `E1
 | `DEV-S-03` | 41 |
 | **Tổng** | **393** |
 
-Các điểm số/rank được lưu cục bộ để truy vết nguồn pool, không dùng để quyết định nhãn. Chưa khóa qrels nên chưa tính metrics. Không chọn k.
+Tại lúc tạo pool, các điểm số/rank chỉ được lưu cục bộ để truy vết nguồn pool, chưa có qrels, chưa tính metrics và chưa chọn k. Những bước sau khi qrels được duyệt được ghi thành mục riêng bên dưới.
 
 ## Bảng chấm mù và mapping
 
@@ -66,4 +66,4 @@ Giao diện local đã được kiểm tra và hiện chạy ở `http://127.0.0
 
 ## Giới hạn và trạng thái tiếp
 
-Pool chỉ bao phủ Top-10 của năm hệ thống development đã đăng ký; không khẳng định là toàn bộ tài liệu liên quan của corpus. Không suy ra độ liên quan từ việc một DOI xuất hiện trong pool. Chờ chủ dự án gán nhãn mù, sau đó `lsa-reviewer-2` chỉ audit nhãn đã lưu. G7 còn mở. Chưa chạy test ranking, chưa chọn k, chưa tính metrics, chưa khóa cấu hình test.
+Pool chỉ bao phủ Top-10 của năm hệ thống development đã đăng ký; không khẳng định là toàn bộ tài liệu liên quan của corpus. Không suy ra độ liên quan từ việc một DOI xuất hiện trong pool. Tại thời điểm dựng pool, G7 còn mở; phần qrels frozen và việc G7 PASS được ghi ở trên. G8 đã chọn/khóa k=50; chưa có test ranking trong evidence G7. Xem biên bản G8 riêng để biết trạng thái tiếp theo.

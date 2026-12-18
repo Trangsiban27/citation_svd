@@ -1,0 +1,16 @@
+{
+  "run_id": "E1_T1_test_current_14_q40_v1_k50_seed42",
+  "scope": "current_14_files",
+  "input_index": "tfidf_current_14_v1_checked",
+  "n_components": 50,
+  "algorithm": "randomized",
+  "n_iter": 7,
+  "n_oversamples": 10,
+  "power_iteration_normalizer": "auto",
+  "tol": 0.0,
+  "random_state": 42,
+  "dtype": "float32",
+  "selection_status": "locked_for_test_after_development_selection",
+  "selected_from_config": "svd_dev_candidate_k50.json",
+  "development_selection_id": "G8_DEV_E1_T0_T1_current_14_q40_v1"
+}

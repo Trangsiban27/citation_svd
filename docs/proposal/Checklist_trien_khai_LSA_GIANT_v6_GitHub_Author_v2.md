@@ -426,7 +426,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **EV-09 [P1]** Lưu qrels theo `query_id–normalized_doi` với `rel_rater2` để trống; `evidence_source=title_clean`; lưu review log riêng và change log append-only cho mọi lần sửa `rel_final`. Đủ 393/393 judgment, 20 owner action, review log và change log. Chủ dự án đã duyệt/đóng băng qrels v`qrels_dev_current_14_q40_v1_2026-12-18` (393 cặp); SHA-256 `f9baf838c2b025103f492ee5a2ed69f283bb0c73d8a4b16e270c02e6e5360720`. Qrels và mapping cấp bản ghi giữ local, không commit. Script xuất qrels `528773a`; script đóng băng/evidence `ee86419` (đã push `main`).
 - [x] **EV-10 [P1]** Xuất `queries.csv`, sổ tay annotation, `query_set_id`, seed và `frozen_at`; seed ghi `null` kèm lý do vì bộ query được biên tập thủ công.
 
-**Bằng chứng G7:** query set đã được chủ dự án duyệt/khóa và có [manifest/checksum](../../queries/query_set_current_14_v1_manifest.json); giao thức AMEND [`QREL-ONE-HUMAN-AUDIT-v1.2`](Phu_luc_giao_thuc_qrels_v1.2.md), [hướng dẫn](../evidence/G7-huong-dan-qrels-v1.2.md), [review](../proposal_reviews/G7_review.md) và [báo cáo pool development](../evidence/G7-dev-pool-current-14-q40-v1.md). Pool 393 cặp, screen/mapping 393 mã mù, UI local đã chạy kiểm tra; container không đọc được mapping. Có 393/393 nhãn hợp lệ và audit read-only đủ 393: 373 `no_issue`, 11 `owner_review_needed`, 9 `insufficient_evidence`. Cả 20/20 outcome bị gắn cờ đã có owner action; không còn mục chờ phản hồi. Qrels được chủ dự án duyệt/đóng băng, 393 cặp; SHA-256 `f9baf838c2b025103f492ee5a2ed69f283bb0c73d8a4b16e270c02e6e5360720`. `rel_rater2` trống; qrels/manifest/DOI mapping không commit. G7 đã PASS; G8 chọn k trên development đang tiếp tục, chưa dùng test. Có 2/10 dev query complete-case và 8 unresolved-U. Công bố giới hạn một người gán nhãn, audit `independence=limited`, và việc không lưu rationale từng nhãn; không xem agent là rater thứ hai.
+**Bằng chứng G7:** query set đã được chủ dự án duyệt/khóa và có [manifest/checksum](../../queries/query_set_current_14_v1_manifest.json); giao thức AMEND [`QREL-ONE-HUMAN-AUDIT-v1.2`](Phu_luc_giao_thuc_qrels_v1.2.md), [hướng dẫn](../evidence/G7-huong-dan-qrels-v1.2.md), [review](../proposal_reviews/G7_review.md) và [báo cáo pool development](../evidence/G7-dev-pool-current-14-q40-v1.md). Pool 393 cặp, screen/mapping 393 mã mù, UI local đã chạy kiểm tra; container không đọc được mapping. Có 393/393 nhãn hợp lệ và audit read-only đủ 393: 373 `no_issue`, 11 `owner_review_needed`, 9 `insufficient_evidence`. Cả 20/20 outcome bị gắn cờ đã có owner action; không còn mục chờ phản hồi. Qrels được chủ dự án duyệt/đóng băng, 393 cặp; SHA-256 `f9baf838c2b025103f492ee5a2ed69f283bb0c73d8a4b16e270c02e6e5360720`. `rel_rater2` trống; qrels/manifest/DOI mapping không commit. G7 đã PASS; G8 đã chọn và khóa k=50; chưa dùng test. Có 2/10 dev query complete-case và 8 unresolved-U. Công bố giới hạn một người gán nhãn, audit `independence=limited`, và việc không lưu rationale từng nhãn; không xem agent là rater thứ hai.
 
 
 ### Rà soát bắt buộc sau G7 — kiểm soát tính phù hợp của đề cương
@@ -441,21 +441,21 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **DEV-01 [P1]** Với **10 dev**, chạy `E1_T0` và `E1_T1` tại mọi k đã chốt; hợp **Top-10 theo DOI** của tất cả cấu hình tạo pool development. Pool 393 cặp; xem [bằng chứng](../evidence/G7-dev-pool-current-14-q40-v1.md), commit evidence `74da6c9`.
 - [x] **DEV-02 [P1]** Che nguồn pool; chủ dự án chấm mù theo `QREL-ONE-HUMAN-AUDIT-v1.2`; `rel_rater2` để trống; sau khi lưu nhãn, `lsa-reviewer-2` audit read-only; không coi đây là hai rater và không tính agreement. Dịch title là tùy chọn, không thay thế title gốc làm căn cứ. Bằng chứng: 393/393 nhãn hợp lệ; auditor read-only đã xem đủ pool và ghi 373 `no_issue`, 11 `owner_review_needed`, 9 `insufficient_evidence` vào review log cục bộ. Chủ dự án đã xử lý 20/20 outcome và duyệt qrels frozen; chưa tính metrics. Commit audit ban đầu: `0e620be` (đã push `main`).
 - [x] **DEV-03 [P1]** Kiểm tra mọi DOI trong Top-10 ứng viên có nhãn cuối hợp lệ hoặc trạng thái `U` được ghi rõ. Đối chiếu pool và mapping đủ 393/393 cặp; tất cả có nhãn `0/1/2/U` hợp lệ. Bằng chứng local: manifest qrels draft; export/validation script [`export_g7_qrels.py`](../../scripts/export_g7_qrels.py), commit `528773a` đã push.
-- [ ] **DEV-04 [P1]** Dùng cùng tập dev `complete_case` cho T0 và mọi k T1; báo chính xác số truy vấn dev còn lại.
-- [ ] **DEV-05 [P1]** Tính pooled nDCG@10 cho từng k với IDCG từ **toàn bộ pool đã chốt**, không chỉ ứng viên của riêng mô hình.
-- [ ] **DEV-06 [P1]** Chọn k có nDCG@10 dev trung bình cao nhất; nếu bằng nhau, chọn **k nhỏ hơn**.
-- [ ] **DEV-07 [P1]** Kiểm tra độ ổn định chọn k bằng leave-one-query-out nếu có ít nhất hai truy vấn complete-case; công bố hạn chế 10 dev.
-- [ ] **DEV-08 [P0]** Sau khi chọn k, khóa tokenizer, TF-IDF, SVD solver/seed, corpus DOI, query set, pool/U policy, các ngưỡng kết luận và mã nguồn trước khi chạy test.
-- [ ] **DEV-09 [P0]** Tạo `experiment_config.lock.json`; lưu `corpus_id`, `corpus_doi_sha256`, `tfidf_config_sha256`, `svd_config_sha256`, `query_set_id`, `pool_id`, `run_id`, `code_commit`.
-- [ ] **DEV-10 [P1]** Ghi mọi thay đổi sau khóa vào `posthoc_changes.md`; không dùng kết quả post hoc làm kiểm định H1 đã đăng ký.
+- [x] **DEV-04 [P1]** Dùng chung 2/10 query `complete_case` (`DEV-S-02`, `DEV-S-03`) cho T0 và mọi k T1; 8 query còn U. Không có query thiếu nhãn hoặc pool rỗng.
+- [x] **DEV-05 [P1]** Tính pooled nDCG@10 cho từng k với IDCG từ toàn bộ pool frozen 393 cặp; chi tiết và summary hash trong [bằng chứng G8](../evidence/G8-development-selection-current-14-q40-v1.md).
+- [x] **DEV-06 [P1]** Chọn `k=50`, mean nDCG@10 `0.0975945`, cao nhất trong các LSA candidate; áp dụng tie rule k nhỏ hơn nếu hòa. Chủ dự án đã duyệt.
+- [x] **DEV-07 [P1]** Leave-one-query-out cho kết quả k50 (bỏ S-02) và k25 (bỏ S-03); lựa chọn chỉ ổn định 1/2 fold. Hạn chế do 2 query complete-case được công bố trong evidence G8.
+- [x] **DEV-08 [P0]** Khóa TF-IDF/SVD, corpus DOI, query set, Pool A/U policy, metrics/H1, bootstrap, tie-break, ngưỡng vector và run IDs trước khi test; xem [`experiment_config.lock.json`](../../config/experiment_config.lock.json).
+- [x] **DEV-09 [P0]** Tạo [`experiment_config.lock.json`](../../config/experiment_config.lock.json) với corpus/hash, cấu hình TF-IDF/SVD, query set, development pool/qrels, run IDs và code commit; SHA-256 `76562a29513da3d87b4a23e8c6013f9f3ff7eea1acc1efbb3da02b581be3afd5`.
+- [x] **DEV-10 [P1]** Tạo [`posthoc_changes.md`](../../posthoc_changes.md); tại lúc khóa chưa có post-hoc change sau test. Mọi phân tích sau khi xem test phải được ghi rõ là exploratory.
 
 
 ### Rà soát bắt buộc sau G8 — kiểm soát tính phù hợp của đề cương
 
-- [ ] **REV-G8-01 [P0]** Đối chiếu đề cương hiện hành (§5.6, §6.2.2, §6.4) với kết quả **đã có bằng chứng**: Số dev query complete-case, k được chọn, nhạy cảm khi bỏ một query, tần suất thay đổi tham số và cấu hình khóa. Ghi sai khác, rủi ro và ảnh hưởng tới giai đoạn kế tiếp.
-- [ ] **REV-G8-02 [P0]** Lập `docs/proposal_reviews/G8_review.md`, chọn `KEEP / AMEND / BLOCK`; Trước khi mở test, xác nhận đề cương vẫn phù hợp và khóa corpus, metrics, H1, ngưỡng U/pool; nếu chưa, BLOCK G9. Nếu cần sửa, tạo phiên bản đề cương mới và cập nhật changelog; commit/push task rà soát như mọi task khác.
+- [x] **REV-G8-01 [P0]** Đối chiếu v6 với kết quả development: chỉ 2/10 complete-case; k50 được chọn nhưng LOO đổi sang k25 khi bỏ S-03; test chưa chạy. Rủi ro và giới hạn ghi tại [G8 review](../proposal_reviews/G8_review.md).
+- [x] **REV-G8-02 [P0]** Lập [G8 review](../proposal_reviews/G8_review.md), quyết định `KEEP`; giữ nguyên H1, metrics và ngưỡng v6; khóa corpus, query set, Pool A/U, run IDs trước khi mở G9. Chưa có ranking test.
 
-**Gate G8:** Có giá trị k duy nhất đã khóa cho E1 test, kèm qrels development và biên bản lựa chọn. Ngoài đầu ra chuyên môn, bắt buộc hoàn thành review đề cương và đồng bộ commit của giai đoạn.
+**Gate G8:** PASS — `k=50` đã khóa cho E1 test, có qrels development và biên bản lựa chọn. Config lock SHA-256 `76562a29513da3d87b4a23e8c6013f9f3ff7eea1acc1efbb3da02b581be3afd5`; commit ghi trong history sau khi đẩy lên `main`.
 
 ## G9 — Test chính E1, pooling, qrels và trạng thái truy vấn (§6.2.2–6.2.3)
 
@@ -613,7 +613,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 | G5 | `docs/proposal_reviews/G5_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G6 | `docs/proposal_reviews/G6_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G7 | `docs/proposal_reviews/G7_review.md` | AMEND; gate đã PASS, qrels frozen; G8 đang chạy development | v6 + phụ lục `QREL-ONE-HUMAN-AUDIT-v1.2` | `695f0aa`, `da7a772`, `a77471e`, `1afa3da`, `9ee0fe4`, `74da6c9`, `c03fdb1`, `fd39bd6`, `0e620be`, `e004ce8`, `f587b40`, `337233a`, `cd1ed1e`, `9d74ffc`, `528773a`, `516c75a`, `ee86419` (đã push main) | Trangsiban27 |
-| G8 | `docs/proposal_reviews/G8_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
+| G8 | `docs/proposal_reviews/G8_review.md` | KEEP; gate PASS, khóa k=50 trước test; chỉ 2 dev complete-case, lựa chọn k bất ổn | v6, không đổi giả thuyết/ngưỡng | Ghi sau khi commit | Trangsiban27 |
 | G9 | `docs/proposal_reviews/G9_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G10 | `docs/proposal_reviews/G10_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G11 | `docs/proposal_reviews/G11_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
