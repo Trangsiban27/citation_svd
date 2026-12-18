@@ -612,7 +612,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 | G4 | `docs/proposal_reviews/G4_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G5 | `docs/proposal_reviews/G5_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G6 | `docs/proposal_reviews/G6_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
-| G7 | `docs/proposal_reviews/G7_review.md` | AMEND; gate còn mở chờ owner qrels/audit | v6 + phụ lục `QREL-ONE-HUMAN-AUDIT-v1.2` | `695f0aa`, `da7a772`, `a77471e`, `1afa3da`, `9ee0fe4`, `74da6c9`, `9784971`, `c03fdb1` (đã push main); commit cập nhật bản dịch sẽ được ghi sau khi tạo | Trangsiban27 |
+| G7 | `docs/proposal_reviews/G7_review.md` | AMEND; gate còn mở chờ owner qrels/audit | v6 + phụ lục `QREL-ONE-HUMAN-AUDIT-v1.2` | `695f0aa`, `da7a772`, `a77471e`, `1afa3da`, `9ee0fe4`, `74da6c9`, `9784971`, `c03fdb1`, `319c460`, `fd39bd6` (đã push main) | Trangsiban27 |
 | G8 | `docs/proposal_reviews/G8_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G9 | `docs/proposal_reviews/G9_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G10 | `docs/proposal_reviews/G10_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
