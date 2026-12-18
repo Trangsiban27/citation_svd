@@ -40,6 +40,6 @@
 ## Đầu ra và giới hạn chia sẻ
 
 - Đầu ra tổng hợp đã lưu trong `audit/`: `manifest.csv`, `file_audit.csv`, `style_counts.csv`, `audit_log.jsonl`, `audit_validation.md`; các tệp không chứa DOI/citation cấp bản ghi.
-- `data_processed/g1_audit_current_14/doi_audit.csv` và `sample_trace.csv` được tạo để truy vết nội bộ nhưng vẫn bị Git bỏ qua vì chứa DOI hoặc citation theo bản ghi. Có 30 DOI trong mẫu truy vết; chưa có title nên D-13 vẫn mở.
-- Chưa kiểm kê XML/title, chưa chấm chất lượng trích title, chưa lập funnel đến vector khác 0/`N_index`, chưa lấy mẫu EDA theo thiết kế, và chưa train mô hình LSA trên corpus đầy đủ.
+- `data_processed/g1_audit_current_14/doi_audit.csv`, `sample_trace.csv`, `title_audit.csv` và `sample_trace_with_title.csv` chứa DOI/citation/title theo bản ghi nên vẫn bị Git bỏ qua. 30/30 DOI mẫu đã được nối tới file, dòng, chuỗi gốc và ứng viên title; chi tiết ở `G1-title-audit.md`.
+- XML/title đã được kiểm kê ở `G1-title-audit.md`; chất lượng trích title chưa được gold-đánh giá. Chưa lập funnel đến vector khác 0/`N_index`, chưa lấy mẫu EDA theo thiết kế, và chưa train mô hình LSA trên corpus đầy đủ.
 - Vì các mục trên còn mở, G1 chưa đóng và chưa lập `REV-G1-01/02`.

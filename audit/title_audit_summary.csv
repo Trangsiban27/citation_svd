@@ -1,0 +1,18 @@
+measure,value
+files_expected,14
+files_read,14
+style0_record_count,40521
+style0_unique_doi_count,40505
+record_counts_reconcile,true
+file_style0_counts_match_full_csv_audit,true
+strict_xml_parse_error_count,2454
+strict_xml_parse_success_count,38067
+parser_status_counts,"{""missing_or_failed"": 705, ""parse_ok"": 37385, ""recovered"": 2431}"
+title_element_missing_count,682
+title_element_empty_count,0
+title_candidate_count,39816
+extraction_wrong_count,"""not_evaluated_without_human_gold"""
+passed_inventory,true
+sample_trace_count,30
+sample_trace_matches_title_audit,true
+parser_sha256,"""27b9095d833021778d000f8717f71e70c862ece115721744fae3752a39bc8a6c"""

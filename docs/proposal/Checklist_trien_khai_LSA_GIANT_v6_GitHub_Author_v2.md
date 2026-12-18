@@ -273,12 +273,12 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **D-10 [P0]** Kiểm tra có khối style `0` và thứ tự style như mô tả v6 **trên phần dữ liệu thật được giao** trước khi dùng tối ưu chọn khối đầu.
 - [ ] **D-11 [P0]** Lưu số liệu DOI/title dạng funnel: bản ghi đầu vào → DOI hợp lệ → DOI unique → có title → title hợp lệ → vector khác 0 → `N_index`.
 - [x] **D-12 [P0]** Đối soát `total_rows = Σ(manifest.row_count)`; tổng style, số DOI và số dòng loại phải nhất quán theo đúng mẫu số.
-- [ ] **D-13 [P0]** Chọn ngẫu nhiên DOI từ danh sách cuối để truy vết `DOI → file → record_number → citationStringAnnotated → title`.
+- [x] **D-13 [P0]** Chọn ngẫu nhiên DOI từ danh sách cuối để truy vết `DOI → file → record_number → citationStringAnnotated → title`.
 - [ ] **D-14 [P1]** Lấy mẫu EDA theo bản ghi CSV hợp lệ/seed cố định; nếu phân tầng, ghi `N_h`, `n_h` và trọng số khi ước lượng tổng thể.
 - [x] **D-15 [P0]** Xuất `manifest.csv`, `doi_audit.csv`, `style_counts.csv`, `audit_log.jsonl`, `audit_validation.md`; ghi rõ phép kiểm tra pass/fail.
-- [ ] **D-16 [P1]** Đối chiếu các số khảo sát **14 CSV cục bộ** trong v6 (63.364.642 bản ghi, 40.505 DOI, 39.765 tiêu đề sơ bộ) nhưng **không lấy chúng làm kết quả của phân vùng được giao** nếu phạm vi khác.
+- [x] **D-16 [P1]** Đối chiếu các số khảo sát **14 CSV cục bộ** trong v6 (63.364.642 bản ghi, 40.505 DOI, 39.765 tiêu đề sơ bộ) nhưng **không lấy chúng làm kết quả của phân vùng được giao** nếu phạm vi khác.
 
-**Bằng chứng cho các mục audit CSV đã hoàn thành:** [Bằng chứng audit CSV](../evidence/G1-csv-audit.md).
+**Bằng chứng G1:** [Bằng chứng audit CSV](../evidence/G1-csv-audit.md); [Bằng chứng title và truy vết](../evidence/G1-title-audit.md).
 
 ### Rà soát bắt buộc sau G1 — kiểm soát tính phù hợp của đề cương
 

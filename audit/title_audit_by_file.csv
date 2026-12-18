@@ -1,0 +1,15 @@
+file_name,extraction_wrong_count,method_fallback_title_pair_after_strict_xml_error_count,method_strict_xml_error_no_title_fallback_count,method_strict_xml_no_title_element_count,method_strict_xml_title_count,status_missing_or_failed_count,status_parse_ok_count,status_recovered_count,strict_xml_parse_error_count,strict_xml_parse_success_count,style0_record_count,title_candidate_count,title_element_empty_count,title_element_missing_count
+"1 Billion Citation Dataset, v1 (17).csv",not_evaluated_without_human_gold,195,1,43,2654,44,2654,195,196,2697,2893,2849,0,43
+"1 Billion Citation Dataset, v1 (124).csv",not_evaluated_without_human_gold,183,2,58,2651,60,2651,183,185,2709,2894,2834,0,58
+"1 Billion Citation Dataset, v1 (125).csv",not_evaluated_without_human_gold,155,4,52,2691,56,2691,155,159,2743,2902,2846,0,52
+"1 Billion Citation Dataset, v1 (126).csv",not_evaluated_without_human_gold,152,,45,2701,45,2701,152,152,2746,2898,2853,0,45
+"1 Billion Citation Dataset, v1 (127).csv",not_evaluated_without_human_gold,195,1,34,2673,35,2673,195,196,2707,2903,2868,0,34
+"1 Billion Citation Dataset, v1 (168).csv",not_evaluated_without_human_gold,187,3,53,2647,56,2647,187,190,2700,2890,2834,0,53
+"1 Billion Citation Dataset, v1 (169).csv",not_evaluated_without_human_gold,154,,57,2679,57,2679,154,154,2736,2890,2833,0,57
+"1 Billion Citation Dataset, v1 (170).csv",not_evaluated_without_human_gold,176,3,50,2652,53,2652,176,179,2702,2881,2828,0,50
+"1 Billion Citation Dataset, v1 (171).csv",not_evaluated_without_human_gold,167,1,49,2684,50,2684,167,168,2733,2901,2851,0,49
+"1 Billion Citation Dataset, v1 (211).csv",not_evaluated_without_human_gold,190,3,57,2643,60,2643,190,193,2700,2893,2833,0,57
+"1 Billion Citation Dataset, v1 (212).csv",not_evaluated_without_human_gold,171,1,39,2694,40,2694,171,172,2733,2905,2865,0,39
+"1 Billion Citation Dataset, v1 (213).csv",not_evaluated_without_human_gold,180,1,59,2645,60,2645,180,181,2704,2885,2825,0,59
+"1 Billion Citation Dataset, v1 (214).csv",not_evaluated_without_human_gold,166,2,42,2674,44,2674,166,168,2716,2884,2840,0,42
+"1 Billion Citation Dataset, v1 (215).csv",not_evaluated_without_human_gold,160,1,44,2697,45,2697,160,161,2741,2902,2857,0,44
