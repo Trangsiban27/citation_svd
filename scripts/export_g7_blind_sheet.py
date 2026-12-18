@@ -41,20 +41,24 @@ def export_blind_sheet(
     mapping_dir: Path,
     query_set_id: str,
     pool_id: str,
+    split: str = "development",
 ) -> dict[str, Any]:
+    if split not in {"development", "test"}:
+        raise ValueError("split phải là development hoặc test.")
     if output_dir.exists() and any(output_dir.iterdir()):
         raise FileExistsError(f"Thư mục annotation đã có dữ liệu: {output_dir}")
     if mapping_dir.exists() and any(mapping_dir.iterdir()):
         raise FileExistsError(f"Thư mục mapping đã có dữ liệu: {mapping_dir}")
     pool_rows = read_csv(pool_path)
     queries = read_csv(query_path)
-    query_map = {row["query_id"]: row for row in queries if row["split"] == "development"}
-    if len(query_map) != 10 or {row["query_set_id"] for row in queries} != {query_set_id}:
-        raise ValueError("Query CSV không khớp ID hoặc development split đã khóa.")
-    if not pool_rows or any(row["split"] != "development" or row["pool_id"] != pool_id for row in pool_rows):
-        raise ValueError("Pool phải chỉ chứa DOI development và đúng pool_id.")
+    expected_queries = 10 if split == "development" else 30
+    query_map = {row["query_id"]: row for row in queries if row["split"] == split}
+    if len(query_map) != expected_queries or {row["query_set_id"] for row in queries} != {query_set_id}:
+        raise ValueError(f"Query CSV không khớp ID hoặc split {split} đã khóa.")
+    if not pool_rows or any(row["split"] != split or row["pool_id"] != pool_id for row in pool_rows):
+        raise ValueError(f"Pool phải chỉ chứa DOI split={split} và đúng pool_id.")
     if any(row["query_id"] not in query_map for row in pool_rows):
-        raise ValueError("Pool có query không thuộc 10 development query đã khóa.")
+        raise ValueError(f"Pool có query không thuộc {expected_queries} query split={split} đã khóa.")
     pairs = {(row["query_id"], row["normalized_doi"]) for row in pool_rows}
     if len(pairs) != len(pool_rows):
         raise ValueError("Pool có cặp query–DOI trùng.")
@@ -84,7 +88,8 @@ def export_blind_sheet(
             }
         )
 
-    sheet_path = output_dir / "blind_screen_development.csv"
+    split_name = "development" if split == "development" else "test"
+    sheet_path = output_dir / f"blind_screen_{split_name}.csv"
     mapping_path = mapping_dir / "blind_item_mapping.csv"
     write_csv(sheet_path, screen_rows,
               ["blind_item_id", "query_text", "information_need", "title_clean"])
@@ -93,7 +98,7 @@ def export_blind_sheet(
     manifest = {
         "query_set_id": query_set_id,
         "pool_id": pool_id,
-        "split": "development",
+        "split": split,
         "blind_item_count": len(screen_rows),
         "screen_file": sheet_path.name,
         "screen_sha256": sha256_file(sheet_path),
@@ -119,6 +124,7 @@ def main() -> None:
     parser.add_argument("--queries", type=Path, default=Path("queries/queries_current_14_v1.csv"))
     parser.add_argument("--query-set-id", required=True)
     parser.add_argument("--pool-id", required=True)
+    parser.add_argument("--split", choices=["development", "test"], default="development")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--mapping-dir", type=Path, required=True)
     args = parser.parse_args()
@@ -129,6 +135,7 @@ def main() -> None:
         mapping_dir=args.mapping_dir,
         query_set_id=args.query_set_id,
         pool_id=args.pool_id,
+        split=args.split,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
 

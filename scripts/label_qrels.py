@@ -65,6 +65,7 @@ def append_csv(path: Path, row: dict[str, Any], fields: list[str]) -> None:
 
 class QrelsHandler(BaseHTTPRequestHandler):
     data_dir: Path
+    screen_name: str = "blind_screen_development.csv"
 
     def log_message(self, fmt: str, *args: Any) -> None:
         print("qrels-ui:", fmt % args)
@@ -90,7 +91,7 @@ class QrelsHandler(BaseHTTPRequestHandler):
             self.wfile.write(payload)
             return
         if path == "/api/items":
-            sheet = read_csv(self.data_dir / "blind_screen_development.csv")
+            sheet = read_csv(self.data_dir / self.screen_name)
             judgments = {row["blind_item_id"]: row for row in read_csv(self.data_dir / "owner_judgments.csv")}
             items = []
             for item in sheet:
@@ -107,7 +108,7 @@ class QrelsHandler(BaseHTTPRequestHandler):
             self.send_json(200, {"items": items, "protocol": PROTOCOL})
             return
         if path == "/api/status":
-            sheet = read_csv(self.data_dir / "blind_screen_development.csv")
+            sheet = read_csv(self.data_dir / self.screen_name)
             labels = read_csv(self.data_dir / "owner_judgments.csv")
             count = sum(bool(row.get("rel_final")) for row in labels)
             self.send_json(200, {"total": len(sheet), "labeled": count})
@@ -126,7 +127,7 @@ class QrelsHandler(BaseHTTPRequestHandler):
             blind_id = str(payload.get("blind_item_id", ""))
             label = str(payload.get("label", ""))
             reason = str(payload.get("change_reason", "")).strip()
-            screen = read_csv(self.data_dir / "blind_screen_development.csv")
+            screen = read_csv(self.data_dir / self.screen_name)
             if blind_id not in {row["blind_item_id"] for row in screen}:
                 raise ValueError("blind_item_id không tồn tại.")
             if label not in LABELS:
@@ -192,7 +193,7 @@ class QrelsHandler(BaseHTTPRequestHandler):
 
 HTML = r"""<!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>G7 — Chấm mù development</title>
+<title>Chấm mù nhãn relevance</title>
 <style>
 body{font:16px system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#17202a;background:#f7f8fa}
 main{background:white;border:1px solid #d5d9de;border-radius:10px;padding:1.25rem}
@@ -200,7 +201,7 @@ main{background:white;border:1px solid #d5d9de;border-radius:10px;padding:1.25re
 .need{padding:.7rem 0}.choices{display:flex;gap:1.5rem;flex-wrap:wrap;margin:1rem 0}.choices label{padding:.45rem .7rem;border:1px solid #ccd2d8;border-radius:7px}
 textarea{width:100%;min-height:70px;box-sizing:border-box}button{padding:.6rem 1rem;margin:.35rem;cursor:pointer}#message{min-height:1.4rem;color:#12663a}.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
 </style></head>
-<body><main><h1>Chấm mù — development</h1>
+<body><main><h1>Chấm mù nhãn relevance</h1>
 <p>Chỉ dựa vào query, nhu cầu thông tin và title. Không tìm DOI hoặc nguồn ngoài; không có thứ hạng hay tên hệ thống trong màn hình.</p>
 <p>Dịch title là tùy chọn. Khi bấm nút, chỉ title đang xem được gửi tới MyMemory. MyMemory cho biết họ lưu segment đã gửi dài hạn và có thể chia sẻ dữ liệu với đối tác dịch máy theo <a href="https://mymemory.translated.net/terms-and-conditions" target="_blank" rel="noopener noreferrer">điều khoản dịch vụ</a>. Hạn mức ẩn danh hiện tại là 5.000 ký tự/ngày; tối đa 500 byte/title. Bản dịch chỉ hỗ trợ đọc; title gốc vẫn là căn cứ.</p>
 <div class="bar"><button id="prev">Trước</button><span id="progress"></span><button id="next">Tiếp</button></div>
@@ -230,12 +231,16 @@ def main() -> None:
     parser.add_argument("--data-dir", type=Path, default=Path("/data/annotation"))
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument("--screen-name", default="blind_screen_development.csv")
     args = parser.parse_args()
-    if not (args.data_dir / "blind_screen_development.csv").is_file():
-        raise FileNotFoundError("Thiếu blind_screen_development.csv; hãy chạy export script trước.")
+    if Path(args.screen_name).name != args.screen_name:
+        raise ValueError("screen-name chỉ được là tên file trong data-dir.")
+    if not (args.data_dir / args.screen_name).is_file():
+        raise FileNotFoundError(f"Thiếu {args.screen_name}; hãy chạy export script trước.")
     QrelsHandler.data_dir = args.data_dir
+    QrelsHandler.screen_name = args.screen_name
     server = ThreadingHTTPServer((args.host, args.port), QrelsHandler)
-    print(f"G7 blind qrels UI listening on {args.host}:{args.port}; mapping is not mounted.")
+    print(f"Blind qrels UI listening on {args.host}:{args.port}; mapping is not mounted.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
