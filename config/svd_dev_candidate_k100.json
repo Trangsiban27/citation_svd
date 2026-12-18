@@ -1,0 +1,14 @@
+{
+  "run_id": "E1_T1_dev_candidate_k100_current_14_q40_v1_seed42",
+  "scope": "current_14_files",
+  "input_index": "tfidf_current_14_v1_checked",
+  "n_components": 100,
+  "algorithm": "randomized",
+  "n_iter": 7,
+  "n_oversamples": 10,
+  "power_iteration_normalizer": "auto",
+  "tol": 0.0,
+  "random_state": 42,
+  "dtype": "float32",
+  "selection_status": "development_candidate_unselected"
+}
