@@ -41,3 +41,5 @@ Giữ v6 làm tài liệu tham chiếu; chưa có căn cứ để sửa nội du
 4. Trước G8, xác nhận và công khai giới hạn đánh giá do một người gán nhãn; chỉ chọn `k` trên development theo quy tắc đã đăng ký. Test vẫn để nguyên tới khi cấu hình được khóa.
 
 Không sửa đề cương v6 và không tạo changelog vì quyết định hiện tại là `BLOCK`, không phải `AMEND`. G7 chưa đóng; các hạn chế cần theo dõi ở báo cáo cuối.
+
+**Commit bằng chứng:** [e3aad9d](https://github.com/Trangsiban27/citation_svd/commit/e3aad9d45e2488ea400414b0aaf40adc8564c2d2), đã push lên `main`; Author/Committer là `Trangsiban27 <trangsiban4481@gmail.com>`.
