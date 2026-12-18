@@ -25,7 +25,7 @@
 
 Ranking/pool/title/DOI/mapping và dữ liệu annotation giữ local dưới `data_processed/g9_test_pool_current_14_q40_v1/` (Git bỏ qua). Khối lượng cần chủ dự án gán nhãn là 585 cặp query–DOI.
 
-Các commit evidence/checklist `c7b5c75` và `2ba4e7f` đã được push lên `main`; Author/Committer đúng `Trangsiban27 <trangsiban4481@gmail.com>`.
+Các commit evidence/checklist `c7b5c75`, `2ba4e7f`, `a8868e9` đã được push lên `main`; Author/Committer đúng `Trangsiban27 <trangsiban4481@gmail.com>`.
 
 ## Audit read-only và phản hồi owner còn chờ
 

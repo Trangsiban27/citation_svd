@@ -459,7 +459,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 ## G9 — Test chính E1, pooling, qrels và trạng thái truy vấn (§6.2.2–6.2.3)
 
-**Bằng chứng hiện có:** [Pool A, screen, nhãn owner và audit](../evidence/G9-test-pool-current-14-q40-v1.md); 585 cặp. Evidence commit `c7b5c75`; checklist/history commit `2ba4e7f` (đã push main); audit mới được cập nhật ở commit kế tiếp.
+**Bằng chứng hiện có:** [Pool A, screen, nhãn owner và audit](../evidence/G9-test-pool-current-14-q40-v1.md); 585 cặp. Commits evidence/checklist/history `c7b5c75`, `2ba4e7f`, `a8868e9` đã push lên `main`.
 
 **Tiến độ owner review:** 585/585 nhãn đã lưu; `lsa-reviewer-2` audit read-only đủ 585 (546 `no_issue`, 37 `insufficient_evidence`, 2 `owner_review_needed`). Còn 39 owner action; `TE-04` vẫn mở cho tới khi chủ dự án xác nhận các mục bị gắn cờ. Qrels draft/test metrics chưa tạo.
 
