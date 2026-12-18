@@ -417,16 +417,16 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 - [x] **EV-01 [P1]** Soạn **40 truy vấn** và `information_need`: 10 development (4 L, 3 P, 3 S), 30 test (10 L, 10 P, 10 S).
 - [x] **EV-02 [P1]** Định nghĩa L = lexical, P = paraphrase, S = specialized; bảo đảm P thực sự đổi cách diễn đạt, không chỉ đảo vị trí từ.
-- [ ] **EV-03 [P1]** Khóa `information_need_id`, `query_id`, `query_text`, `category`, `split`, người soạn, thời điểm và quy tắc lựa chọn trước khi xem thứ hạng.
+- [x] **EV-03 [P1]** Khóa `information_need_id`, `query_id`, `query_text`, `category`, `split`, người soạn, thời điểm và quy tắc lựa chọn trước khi xem thứ hạng. Bằng chứng: [query set v1](../evidence/G7-query-set-current-14-v1.md) và manifest SHA-256.
 - [x] **EV-04 [P1]** Đưa các paraphrase của cùng một information need vào **cùng split**, không cho chủ đề gần trùng rò rỉ giữa dev/test.
 - [x] **EV-05 [P1]** Khảo sát độ phủ chủ đề trong corpus nhằm chọn truy vấn có thể đánh giá; không loại truy vấn chỉ vì LSA đạt điểm thấp.
 - [x] **EV-06 [P1]** Viết sổ tay gán nhãn: `0` không liên quan, `1` liên quan một phần, `2` liên quan rõ, `U` thiếu chứng cứ; có ví dụ minh họa.
 - [x] **EV-07 [P1]** Quy định trường chứng cứ được phép nhìn khi đánh giá (title/metadata) và cách xử lý `U` trước khi gán nhãn.
-- [ ] **EV-08 [P1]** Thiết kế màn hình/tệp chấm **ẩn model, điểm similarity, vị trí xếp hạng**; hai người đánh giá độc lập và phân xử.
-- [ ] **EV-09 [P1]** Lưu qrels theo `query_id–normalized_doi`, nhãn từng người, nhãn cuối, lý do phân xử và nguồn bằng chứng.
-- [ ] **EV-10 [P1]** Xuất `queries.csv`, sổ tay annotation, `query_set_id`, seed và `frozen_at`.
+- [ ] **EV-08 [P1]** Thiết kế màn hình/tệp chấm mù, ẩn model/điểm similarity/rank; chủ dự án là người gán nhãn duy nhất, `lsa-reviewer-2` chỉ audit read-only sau khi lưu nhãn.
+- [ ] **EV-09 [P1]** Lưu qrels theo `query_id–normalized_doi` với `rel_rater2` để trống; lưu nhãn cuối, chứng cứ, review log riêng và change log append-only.
+- [x] **EV-10 [P1]** Xuất `queries.csv`, sổ tay annotation, `query_set_id`, seed và `frozen_at`; seed ghi `null` kèm lý do vì bộ query được biên tập thủ công.
 
-**Bằng chứng G7:** [CSV gửi duyệt](../evidence/G7-query-draft-current-14.md), [hướng dẫn qrels](../evidence/G7-huong-dan-qrels-ban-nhap.md), [đề xuất giao thức một người + audit (chờ duyệt)](../proposal_reviews/G7_protocol_amendment_proposal.md), [review G7 — BLOCK](../proposal_reviews/G7_review.md), và các mẫu [qrels](../../qrels/qrels_template_draft.csv), [audit log](../../qrels/qrels_review_log_template_draft.csv), [change log](../../qrels/qrels_change_log_template_draft.csv) chỉ có header. Query đang `awaiting_owner_approval`, chưa khóa; EV-03 và EV-08–EV-10 còn mở, chưa có nhãn thật, chưa chạy ranking test. EV-06/07 và REV-G7-01/02 đã có tài liệu; review quyết định BLOCK nên G7 vẫn chưa đóng. Đề xuất phương pháp chưa được duyệt; v6 vẫn là tham chiếu. Nếu sau này chỉ có một người chấm, `rel_rater2` phải để trống và nhận xét kiểm toán phải tách riêng, không được xem là nhãn thứ hai.
+**Bằng chứng G7:** query set đã được chủ dự án duyệt và khóa trong [`queries/queries_current_14_v1.csv`](../../queries/queries_current_14_v1.csv), kèm [manifest/checksum](../../queries/query_set_current_14_v1_manifest.json); giao thức AMEND chính thức là [`QREL-ONE-HUMAN-AUDIT-v1.0`](Phu_luc_giao_thuc_qrels_v1.0.md) với [hướng dẫn vận hành](../evidence/G7-huong-dan-qrels-v1.0.md), [review G7](../proposal_reviews/G7_review.md), và các template qrels/audit/change log có phiên bản. G7 vẫn mở: chưa có pool, giao diện/mapping, nhãn thật hoặc review audit; chưa chạy ranking test/chọn k. EV-08–EV-09 còn mở. Query set không lấy mẫu ngẫu nhiên nên seed được ghi `null` cùng lý do trong manifest. Hạn chế một người gán nhãn phải nêu trong báo cáo; không coi audit agent là rater thứ hai.
 
 
 ### Rà soát bắt buộc sau G7 — kiểm soát tính phù hợp của đề cương
@@ -462,7 +462,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [ ] **TE-01 [P1]** Chạy **đúng 30 test** với `E1_T0/E1_T1` đã khóa, không sửa corpus, tokenizer, IDF, k, seed hay tie-break theo kết quả test.
 - [ ] **TE-02 [P1]** Tạo **Pool A** = union Top-10 của hai hệ thống theo DOI, giữ nguyên thứ hạng từng hệ thống.
 - [ ] **TE-03 [P1]** Gộp DOI trùng khi tạo pool chấm; giữ danh sách nguồn `source_run_id` và `source_rank` để audit.
-- [ ] **TE-04 [P1]** Hai người gán nhãn ẩn nguồn; phân xử và khóa `qrels_version` **trước khi tính điểm**.
+- [ ] **TE-04 [P1]** Theo `QREL-ONE-HUMAN-AUDIT-v1.0`: chủ dự án gán nhãn mù duy nhất, `rel_rater2` để trống; audit read-only ghi log riêng; khóa qrels trước khi tính điểm và công bố giới hạn không có agreement.
 - [ ] **TE-05 [P1]** Tạo `evaluation_eligibility.csv` cho **mọi test query**: `empty_pool`, `missing_label`, `unresolved_u`, `complete_case`.
 - [ ] **TE-06 [P1]** Xử lý `missing_label` bằng cách hoàn tất chấm trước khi khóa qrels; nếu chưa thể, ghi lỗi và không tự coi là 0.
 - [ ] **TE-07 [P1]** Trên pool có nhãn đủ và IDCG=0, quy ước nDCG=0 và báo riêng số query như vậy.

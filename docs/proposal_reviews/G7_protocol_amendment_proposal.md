@@ -1,7 +1,9 @@
-# Đề xuất điều chỉnh giao thức qrels G7 (chờ chủ dự án duyệt)
+# Hồ sơ đề xuất đã quyết định — điều chỉnh giao thức qrels G7
 
-- **Mã phiên bản dự thảo:** `QREL-ONE-HUMAN-AUDIT-v1.0-proposed`
-- **Trạng thái:** Chỉ là phương án để review; chưa áp dụng, chưa gán nhãn.
+> Đề xuất B trong hồ sơ này đã được chủ dự án duyệt ngày 2026-12-18 và được ban hành chính thức tại [Phụ lục giao thức qrels v1.0](../proposal/Phu_luc_giao_thuc_qrels_v1.0.md). Tài liệu này được giữ lại làm hồ sơ lịch sử; nội dung phụ lục là quy tắc đang áp dụng.
+
+- **Mã phiên bản được duyệt:** `QREL-ONE-HUMAN-AUDIT-v1.0`
+- **Trạng thái hồ sơ:** Phương án B đã được duyệt và AMEND; chưa gán nhãn.
 - **Đề cương tham chiếu:** v6, §6.2.2–§6.2.3 và ngân sách gán nhãn §6.5.
 - **Ranh giới:** Đề xuất này chỉ áp dụng cho qrels G7. Không thay đổi giao thức parser gold G2.
 
@@ -52,11 +54,6 @@ Chỉ cập nhật sau khi chủ dự án đồng ý; hiện chưa sửa các t�
 
 Nếu chấp nhận phương án B, quyết định rà soát sẽ đổi từ `BLOCK` sang `AMEND`; cần tạo phiên bản đề cương mới và cập nhật changelog trước khi bắt đầu gán nhãn. Nếu chọn A, không sửa giao thức v6; cần xác nhận người chấm thứ hai trước khi tạo pool dùng để chấm.
 
-## Yêu cầu chủ dự án duyệt
+## Kết quả quyết định
 
-Chọn một phương án trước khi triển khai qrels:
-
-- **A — Giữ v6:** bố trí người thật thứ hai để chấm độc lập.
-- **B — Duyệt điều chỉnh:** dùng `QREL-ONE-HUMAN-AUDIT-v1.0`, với chủ dự án là người chấm duy nhất và `lsa-reviewer-2` chỉ audit nhãn có sẵn.
-
-Cho tới khi có lựa chọn, v6 vẫn là tham chiếu, giao thức chưa đổi, G7 giữ `BLOCK`; không tạo nhãn, qrels thật, pool hay kết quả ranking.
+Chủ dự án đã chọn và duyệt **B**: `Trangsiban27` là người tạo nhãn duy nhất; `lsa-reviewer-2` chỉ audit read-only nhãn đã lưu; `rel_rater2` luôn để trống; không tính/tuyên bố agreement. Giao thức chính thức, phạm vi điều chỉnh và các giới hạn được ghi trong phụ lục v1.0. Quyết định rà soát giao thức là `AMEND`; gate G7 vẫn mở cho tới khi có pool và bằng chứng nghiệm thu.

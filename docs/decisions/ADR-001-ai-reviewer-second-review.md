@@ -22,3 +22,7 @@ Chủ dự án sẽ tạo nhãn ban đầu cho parser gold và qrels. `lsa-revie
 ## Làm rõ trước khi triển khai qrels G7
 
 Ngày 2026-12-18, chủ dự án yêu cầu phải duyệt giao thức G7 trước khi bắt đầu gán nhãn. Phân công một người tạo nhãn và `lsa-reviewer-2` review-only là lựa chọn nhân sự, **không tự động thay đổi** yêu cầu hai người chấm độc lập của v6. Với qrels G7, giữ v6 làm giao thức hiện hành cho tới khi chủ dự án chọn một người thật thứ hai theo phương án A hoặc duyệt đề xuất `QREL-ONE-HUMAN-AUDIT-v1.0-proposed` và ghi quyết định `AMEND`. Chưa có nhãn qrels nào được tạo. Làm rõ này chỉ cập nhật trạng thái triển khai qrels; không đổi phân công đã ghi cho parser gold G2.
+
+## Quyết định AMEND chính thức cho qrels G7
+
+Ngày 2026-12-18, chủ dự án duyệt phương án B và ban hành `QREL-ONE-HUMAN-AUDIT-v1.0` tại [`docs/proposal/Phu_luc_giao_thuc_qrels_v1.0.md`](../proposal/Phu_luc_giao_thuc_qrels_v1.0.md). Với qrels G7, `Trangsiban27` là người gán nhãn duy nhất; `lsa-reviewer-2` chỉ audit read-only sau khi nhãn được lưu; `rel_rater2` luôn trống; không tính/tuyên bố agreement; review log tách riêng; mọi sửa `rel_final` có change log append-only. Đây là AMEND có chủ ý với v6 §§6.2.2, 6.2.3 và ngân sách qrels §6.5. RQ2, H1, metrics, ngưỡng kết luận và khóa test giữ nguyên. G7 vẫn mở cho đến khi có pool, giao diện/mapping, nhãn do chủ dự án tạo, audit và bằng chứng nghiệm thu. Quyết định AMEND chỉ áp dụng cho qrels G7; không thay quy trình parser gold G2 đã nêu ở trên.

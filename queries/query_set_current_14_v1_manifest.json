@@ -1,0 +1,33 @@
+{
+  "query_set_id": "current_14_q40_v1",
+  "file": "queries_current_14_v1.csv",
+  "sha256": "5f284ac6bb81370b1b4766c75384903b8f0660a64cc35b2f849622d37714d7e5",
+  "frozen_at": "2026-12-18T12:23:19Z",
+  "approved_by": "Trangsiban27",
+  "approved_at": "2026-12-18T19:23:19+07:00",
+  "approval_status": "approved",
+  "review_status": "approved",
+  "draft_status": "approved_frozen",
+  "query_content_unchanged_from_approved_draft": true,
+  "source_draft": "queries_draft_current_14.csv",
+  "counts": {
+    "split": {
+      "development": 10,
+      "test": 30
+    },
+    "split_category": {
+      "development_L": 4,
+      "development_P": 3,
+      "development_S": 3,
+      "test_L": 10,
+      "test_P": 10,
+      "test_S": 10
+    },
+    "information_need_ids": 27,
+    "query_count": 40
+  },
+  "seed": null,
+  "seed_reason": "Không áp dụng: query được biên tập thủ công và đã được chủ dự án duyệt; không lấy mẫu ngẫu nhiên.",
+  "scope_version": "current_14",
+  "checksum_algorithm": "SHA-256 over exact CSV bytes"
+}
