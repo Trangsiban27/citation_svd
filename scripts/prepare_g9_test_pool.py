@@ -63,7 +63,7 @@ def prepare_test_pool(
         raise ValueError("query_set_id không khớp config lock.")
     if sha256_file(queries_path) != lock["queries"]["sha256"]:
         raise ValueError("Query CSV không khớp hash đã khóa.")
-    if sha256_file(lock["svd"]["svd_config_path"]) != lock["svd"]["svd_config_sha256"]:
+    if sha256_file(Path(lock["svd"]["svd_config_path"])) != lock["svd"]["svd_config_sha256"]:
         raise ValueError("SVD config không khớp hash đã khóa.")
 
     index_meta = json.loads((index_dir / "tfidf_metadata.json").read_text(encoding="utf-8"))
