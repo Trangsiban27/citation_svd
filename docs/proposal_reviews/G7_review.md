@@ -44,4 +44,4 @@ Giữ v6 làm tài liệu tham chiếu. Phân bổ query/split khớp dự kiế
 
 Chưa sửa đề cương v6 và chưa tạo changelog vì phương án B chưa được duyệt; quyết định hiện tại vẫn `BLOCK`. Nếu chủ dự án chọn B, cập nhật review thành `AMEND`, ghi các mục ảnh hưởng và phiên bản giao thức trước khi triển khai. G7 chưa đóng.
 
-**Commit bằng chứng:** xem commit hiện hành ghi trong lịch sử Git của `main`; bản cập nhật cuối cùng sẽ được ghi sau khi hoàn tất các hồ sơ G7.
+**Commit bằng chứng:** [14b5f6f](https://github.com/Trangsiban27/citation_svd/commit/14b5f6fb64be3ddf864bfeb4997f6f6c24100196), đã push lên `main`; Author/Committer là `Trangsiban27 <trangsiban4481@gmail.com>`.
