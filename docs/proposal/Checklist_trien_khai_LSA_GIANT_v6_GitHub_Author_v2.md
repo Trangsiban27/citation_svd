@@ -29,7 +29,7 @@
 | G9. Chạy test và gán nhãn | P1 | Trangsiban27 | Pool A, qrels test, trạng thái mọi query được ghi | Review độc lập hoàn tất; duyệt có ghi chú, qrels được owner ratify sau metrics | PASS có ghi chú về thời điểm ratification | `11016e4`, `cac323b`, `9212477`, `e1c80da` (đã push main) |
 | G10. Metrics, robustness, hiệu năng | P1 | Trangsiban27 | nDCG/P@5/MRR, CI, U scenarios, OOV, RAM/latency, bảng kết quả | M-01–M-14 và review độc lập hoàn tất; duyệt có ghi chú | PASS có giới hạn mẫu đo | `cac323b`, `091f28f`, `618eb85`, `990c2d8`, `ccd45d7`, `56fbf36`, `eedcb71`, `b0df791`, `e1c80da` (đã push main) |
 | G11. Đối chứng mở rộng E3/E4/BM25 | P2 | [Điền] | Chỉ thực hiện khi E1/E2 hoàn tất, có nhãn riêng | Chưa | Chưa | Chưa |
-| G12. Báo cáo và nghiệm thu | P0/P1 | Trangsiban27 | Kết quả thật, truy vết và tài liệu tham khảo chính xác | Báo cáo/phụ lục đã được review bản nháp; RPT-01–06, 08–12, 15 có nội dung; RPT-07, 13–14 và review cuối còn mở | Chưa nghiệm thu | `0963b7c`, `40fd57a`, commit phụ lục bên dưới |
+| G12. Báo cáo và nghiệm thu | P0/P1 | Trangsiban27 | Kết quả thật, truy vết và tài liệu tham khảo chính xác | Báo cáo/phụ lục đã được review bản nháp; RPT-01–06, 08–12, 15 có nội dung; RPT-07, 13–14 và review cuối còn mở | Chưa nghiệm thu | `0963b7c`, `40fd57a`, `548d3bc` (đã push main) |
 
 **Quy tắc tiến độ:** Chỉ qua mốc tiếp theo khi đầu ra của mốc trước đã được kiểm tra chéo, task rà soát đề cương của giai đoạn đã hoàn tất và các commit liên quan đã được đẩy lên GitHub. Không đưa số liệu khảo sát 14 CSV cục bộ thành kết quả chính thức nếu phần GIANT giảng viên giao chưa được xác nhận.
 
@@ -625,7 +625,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 | G9 | `docs/proposal_reviews/G9_review.md` | KEEP; reviewer độc lập duyệt có ghi chú; owner ratify qrels sau metrics | v6 + AMEND qrels đã ban hành; không đổi RQ2/H1/metrics/ngưỡng | `11016e4`, `cac323b`, `9212477`, `e1c80da` (đã push main) | `lsa-reviewer-2` (independence=limited) |
 | G10 | `docs/proposal_reviews/G10_review.md` | KEEP; reviewer độc lập duyệt có ghi chú | v6, không đổi phương pháp/metrics/ngưỡng | Các commit đo G10; review `e1c80da` (đã push main) | `lsa-reviewer-2` (independence=limited) |
 | G11 | `docs/proposal_reviews/G11_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
-| G12 | `docs/proposal_reviews/G12_draft_review.md` (review bản nháp, chưa phải review cuối) | AMEND_DRAFT; phụ lục đã rà, RPT-13/14 và gate nghiệm thu còn mở | v6; không đổi phương pháp/RQ2/H1/metrics/ngưỡng | `0963b7c`, `40fd57a`, commit phụ lục bên dưới | `lsa-reviewer-2` (independence=limited) |
+| G12 | `docs/proposal_reviews/G12_draft_review.md` (review bản nháp, chưa phải review cuối) | AMEND_DRAFT; phụ lục đã rà, RPT-13/14 và gate nghiệm thu còn mở | v6; không đổi phương pháp/RQ2/H1/metrics/ngưỡng | `0963b7c`, `40fd57a`, `548d3bc` (đã push main) | `lsa-reviewer-2` (independence=limited) |
 
 ---
 
