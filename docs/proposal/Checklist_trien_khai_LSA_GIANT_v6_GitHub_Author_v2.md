@@ -29,7 +29,7 @@
 | G9. Chạy test và gán nhãn | P1 | Trangsiban27 | Pool A, qrels test, trạng thái mọi query được ghi | Review độc lập hoàn tất; duyệt có ghi chú, qrels được owner ratify sau metrics | PASS có ghi chú về thời điểm ratification | `11016e4`, `cac323b`, `9212477`, `e1c80da` (đã push main) |
 | G10. Metrics, robustness, hiệu năng | P1 | Trangsiban27 | nDCG/P@5/MRR, CI, U scenarios, OOV, RAM/latency, bảng kết quả | M-01–M-14 và review độc lập hoàn tất; duyệt có ghi chú | PASS có giới hạn mẫu đo | `cac323b`, `091f28f`, `618eb85`, `990c2d8`, `ccd45d7`, `56fbf36`, `eedcb71`, `b0df791`, `e1c80da` (đã push main) |
 | G11. Đối chứng mở rộng E3/E4/BM25 | P2 | [Điền] | Chỉ thực hiện khi E1/E2 hoàn tất, có nhãn riêng | Chưa | Chưa | Chưa |
-| G12. Báo cáo và nghiệm thu | P0/P1 | [Điền] | Kết quả thật, truy vết và tài liệu tham khảo chính xác | Chưa | Chưa | Chưa |
+| G12. Báo cáo và nghiệm thu | P0/P1 | Trangsiban27 | Kết quả thật, truy vết và tài liệu tham khảo chính xác | Đã có bản dự thảo; RPT-01–06, RPT-08–12 đã soạn; RPT-07, 13–15 còn mở | Chưa nghiệm thu | `report/bao_cao_lsa_giant_v6_du_thao.md` (chưa commit) |
 
 **Quy tắc tiến độ:** Chỉ qua mốc tiếp theo khi đầu ra của mốc trước đã được kiểm tra chéo, task rà soát đề cương của giai đoạn đã hoàn tất và các commit liên quan đã được đẩy lên GitHub. Không đưa số liệu khảo sát 14 CSV cục bộ thành kết quả chính thức nếu phần GIANT giảng viên giao chưa được xác nhận.
 
@@ -535,21 +535,21 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 ## G12 — Viết báo cáo, dẫn nguồn và nghiệm thu bài 50 điểm (§9–§13)
 
-- [ ] **RPT-01 [P0]** Tường thuật rõ phần dữ liệu được giảng viên giao, chỉ số thực đo và phân biệt số liệu khảo sát 14 CSV.
-- [ ] **RPT-02 [P0]** Trình bày pipeline GIANT → title parsing → preprocessing → TF-IDF **term × document** → SVD → LSA → cosine → Top-K.
-- [ ] **RPT-03 [P0]** Có ví dụ **TF-IDF tính tay**, ma trận A có số cụ thể, giải thích TF/IDF/chuẩn L2 và kích thước ma trận thật.
-- [ ] **RPT-04 [P0]** Có **toy SVD chính xác**, các ma trận/thành phần, xấp xỉ hạng 1/2, sai số, phát biểu giới hạn randomized SVD.
-- [ ] **RPT-05 [P0]** Chứng minh query được biến đổi bằng chính vocabulary/IDF và cơ sở chiếu đã fit; ít nhất một truy vấn GIANT thật có **Top-5/Top-10, DOI, similarity**.
-- [ ] **RPT-06 [P1]** Bảng so sánh E1_T0/E1_T1 với cùng tập query và qrels; chỉ kết luận theo số liệu thật.
+- [x] **RPT-01 [P0]** Bản dự thảo tường thuật phạm vi 14 CSV theo xác nhận của chủ dự án, tách dữ liệu khảo sát khỏi kết quả corpus và nêu mẫu số; xem [báo cáo](../../report/bao_cao_lsa_giant_v6_du_thao.md).
+- [x] **RPT-02 [P0]** Trình bày pipeline GIANT → title parsing → preprocessing → TF-IDF **term × document** → SVD → LSA → cosine → Top-K trong bản dự thảo.
+- [x] **RPT-03 [P0]** Có ví dụ TF-IDF tính tay, ma trận A số cụ thể, TF/IDF/chuẩn L2, `N_fit/N_index` và kích thước ma trận thật.
+- [x] **RPT-04 [P0]** Có toy SVD chính xác với U/Σ/Vᵀ, xấp xỉ hạng 1/2, năng lượng, sai số và phân biệt randomized SVD ở thực nghiệm GIANT.
+- [x] **RPT-05 [P0]** Giải thích query transform bằng vocabulary/IDF và cơ sở đã fit; có query development thật cùng Top-5, DOI và cosine similarity đã lưu.
+- [x] **RPT-06 [P1]** Có bảng so sánh E1_T0/E1_T1 trên cùng test query/qrels; kết luận chỉ dựa metrics đã khóa.
 - [ ] **RPT-07 [P1]** Có mô tả gold parser, độ chính xác/CI theo tầng, trường hợp lỗi và điều kiện đưa title vào corpus.
-- [ ] **RPT-08 [P1]** Có nDCG@10, P@5, MRR@10, CI, L/P/S, OOV, handling U, pooling và chi phí offline/online.
-- [ ] **RPT-09 [P1]** Có bảng các hạn chế: dữ liệu chỉ là metadata, title ngắn, DOI trùng style, nhãn pool không bao phủ GIANT, 10 dev/30 test nhỏ.
-- [ ] **RPT-10 [P1]** Có 5 bài báo phương pháp **Q1/Q2 theo SJR 2025** ([2]–[6] của v6), DOI kiểm chứng; tách bài LSA gốc 1990 và nguồn GIANT khỏi danh sách 5 bài.
-- [ ] **RPT-11 [P1]** Không mô tả 5 bài phương pháp như các nghiên cứu đã dùng GIANT; không nhầm **SJR 2025** với JCR hoặc quartile năm xuất bản.
-- [ ] **RPT-12 [P0]** Không điền số giả vào bảng; ô chưa đo giữ “chưa thực nghiệm”; không dùng số pilot để thay test.
+- [x] **RPT-08 [P1]** Có nDCG@10, P@5, MRR@10, CI, L/P/S, OOV, U scenarios, pooling và chi phí offline/online đã đo.
+- [x] **RPT-09 [P1]** Có các giới hạn metadata thay vì full text, title ngắn, DOI/citation styles trùng, qrels Pool A không bao phủ GIANT và cỡ mẫu 10 dev/30 test.
+- [x] **RPT-10 [P1]** Có năm bài báo phương pháp Q1/Q2 theo SJR 2025, DOI và phân biệt LSA gốc/GIANT; các hồ sơ tạp chí đã đối chiếu lại.
+- [x] **RPT-11 [P1]** Tách bài phương pháp khỏi nguồn GIANT; ghi quartile là SJR 2025 cấp tạp chí/ngành, không thay JCR.
+- [x] **RPT-12 [P0]** Bản dự thảo giữ trạng thái “chưa đo” cho parser gold/cold-start và không thay test bằng số pilot.
 - [ ] **RPT-13 [P1]** Nộp kèm phụ lục manifest, cấu hình, seed, hash, mapping DOI, parser gold, query set, qrels, result tables, logs và README tái lập phù hợp giấy phép.
 - [ ] **RPT-14 [P0]** Người khác trong nhóm có thể chạy lại ít nhất một truy vấn và đối chiếu Top-K, TF-IDF toy, SVD toy và bảng kết quả từ cấu hình đã khóa.
-- [ ] **RPT-15 [P1]** Review lỗi diễn đạt và phân biệt rõ: **đề xuất**, **đã chạy**, **đã kiểm chứng**, **không thể kết luận**.
+- [ ] **RPT-15 [P1]** Chờ review cuối để rà lỗi diễn đạt và phân biệt rõ: **đề xuất**, **đã chạy**, **đã kiểm chứng**, **không thể kết luận**.
 
 
 ### Rà soát bắt buộc sau G12 — kiểm soát tính phù hợp của đề cương
