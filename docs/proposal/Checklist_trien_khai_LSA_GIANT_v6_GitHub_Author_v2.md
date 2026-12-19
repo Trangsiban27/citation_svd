@@ -26,8 +26,8 @@
 | G6. Top-K + baseline | P0 | [Điền] | `E1_T0`/`E1_T1` trả kết quả trên cùng corpus | Chưa | Chưa | Chưa |
 | G7. Query set + qrels development | P1 | [Điền] | 10 dev + 30 test được khóa; pool development gán nhãn | Chưa | Chưa | Chưa |
 | G8. Chọn k, khóa test | P1 | [Điền] | Chọn k bằng dev; config lock và run IDs | Chưa | Chưa | Chưa |
-| G9. Chạy test và gán nhãn | P1 | Trangsiban27 | Pool A, qrels test, trạng thái mọi query được ghi | Review độc lập hoàn tất; duyệt có ghi chú, qrels được owner ratify sau metrics | PASS có ghi chú về thời điểm ratification | `11016e4`, `cac323b`, `9212477` và commit review bên dưới |
-| G10. Metrics, robustness, hiệu năng | P1 | Trangsiban27 | nDCG/P@5/MRR, CI, U scenarios, OOV, RAM/latency, bảng kết quả | M-01–M-14 và review độc lập hoàn tất; duyệt có ghi chú | PASS có giới hạn mẫu đo | `cac323b`, `091f28f`, `618eb85`, `990c2d8`, `ccd45d7`, `56fbf36`, `eedcb71`, `b0df791` và commit review bên dưới |
+| G9. Chạy test và gán nhãn | P1 | Trangsiban27 | Pool A, qrels test, trạng thái mọi query được ghi | Review độc lập hoàn tất; duyệt có ghi chú, qrels được owner ratify sau metrics | PASS có ghi chú về thời điểm ratification | `11016e4`, `cac323b`, `9212477`, `e1c80da` (đã push main) |
+| G10. Metrics, robustness, hiệu năng | P1 | Trangsiban27 | nDCG/P@5/MRR, CI, U scenarios, OOV, RAM/latency, bảng kết quả | M-01–M-14 và review độc lập hoàn tất; duyệt có ghi chú | PASS có giới hạn mẫu đo | `cac323b`, `091f28f`, `618eb85`, `990c2d8`, `ccd45d7`, `56fbf36`, `eedcb71`, `b0df791`, `e1c80da` (đã push main) |
 | G11. Đối chứng mở rộng E3/E4/BM25 | P2 | [Điền] | Chỉ thực hiện khi E1/E2 hoàn tất, có nhãn riêng | Chưa | Chưa | Chưa |
 | G12. Báo cáo và nghiệm thu | P0/P1 | [Điền] | Kết quả thật, truy vết và tài liệu tham khảo chính xác | Chưa | Chưa | Chưa |
 
@@ -620,8 +620,8 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 | G6 | `docs/proposal_reviews/G6_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G7 | `docs/proposal_reviews/G7_review.md` | AMEND; gate đã PASS, qrels frozen; G8 đang chạy development | v6 + phụ lục `QREL-ONE-HUMAN-AUDIT-v1.2` | `695f0aa`, `da7a772`, `a77471e`, `1afa3da`, `9ee0fe4`, `74da6c9`, `c03fdb1`, `fd39bd6`, `0e620be`, `e004ce8`, `f587b40`, `337233a`, `cd1ed1e`, `9d74ffc`, `528773a`, `516c75a`, `ee86419` (đã push main) | Trangsiban27 |
 | G8 | `docs/proposal_reviews/G8_review.md` | KEEP; gate PASS, khóa k=50 trước test; chỉ 2 dev complete-case, lựa chọn k bất ổn | v6, không đổi giả thuyết/ngưỡng | `6f3ef71`, `b4e19af`, `b4cf98a` (đã push main) | Trangsiban27 |
-| G9 | `docs/proposal_reviews/G9_review.md` | KEEP; reviewer độc lập duyệt có ghi chú; owner ratify qrels sau metrics | v6 + AMEND qrels đã ban hành; không đổi RQ2/H1/metrics/ngưỡng | `11016e4`, `cac323b`, `9212477` và commit review này | `lsa-reviewer-2` (independence=limited) |
-| G10 | `docs/proposal_reviews/G10_review.md` | KEEP; reviewer độc lập duyệt có ghi chú | v6, không đổi phương pháp/metrics/ngưỡng | Các commit đo G10 và commit review này | `lsa-reviewer-2` (independence=limited) |
+| G9 | `docs/proposal_reviews/G9_review.md` | KEEP; reviewer độc lập duyệt có ghi chú; owner ratify qrels sau metrics | v6 + AMEND qrels đã ban hành; không đổi RQ2/H1/metrics/ngưỡng | `11016e4`, `cac323b`, `9212477`, `e1c80da` (đã push main) | `lsa-reviewer-2` (independence=limited) |
+| G10 | `docs/proposal_reviews/G10_review.md` | KEEP; reviewer độc lập duyệt có ghi chú | v6, không đổi phương pháp/metrics/ngưỡng | Các commit đo G10; review `e1c80da` (đã push main) | `lsa-reviewer-2` (independence=limited) |
 | G11 | `docs/proposal_reviews/G11_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G12 | `docs/proposal_reviews/G12_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 
