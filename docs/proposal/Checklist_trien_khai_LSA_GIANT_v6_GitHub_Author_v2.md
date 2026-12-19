@@ -29,7 +29,7 @@
 | G9. Chạy test và gán nhãn | P1 | Trangsiban27 | Pool A, qrels test, trạng thái mọi query được ghi | Review độc lập hoàn tất; duyệt có ghi chú, qrels được owner ratify sau metrics | PASS có ghi chú về thời điểm ratification | `11016e4`, `cac323b`, `9212477`, `e1c80da` (đã push main) |
 | G10. Metrics, robustness, hiệu năng | P1 | Trangsiban27 | nDCG/P@5/MRR, CI, U scenarios, OOV, RAM/latency, bảng kết quả | M-01–M-14 và review độc lập hoàn tất; duyệt có ghi chú | PASS có giới hạn mẫu đo | `cac323b`, `091f28f`, `618eb85`, `990c2d8`, `ccd45d7`, `56fbf36`, `eedcb71`, `b0df791`, `e1c80da` (đã push main) |
 | G11. Đối chứng mở rộng E3/E4/BM25 | P2 | [Điền] | Chỉ thực hiện khi E1/E2 hoàn tất, có nhãn riêng | Tạm hoãn theo quyết định chủ dự án; chưa đóng | Chưa | Chưa |
-| G12. Báo cáo và nghiệm thu | P0/P1 | Trangsiban27 | Kết quả thật, truy vết và tài liệu tham khảo chính xác | Review cuối khuyến nghị BLOCK; RPT-07, 13 còn thiếu; RPT-14 chủ dự án yêu cầu bỏ qua nhưng chưa kiểm chứng | Chưa nghiệm thu | `0963b7c`, `40fd57a`, `548d3bc` (đã push main) |
+| G12. Báo cáo và nghiệm thu | P0/P1 | Trangsiban27 | Kết quả thật, truy vết và tài liệu tham khảo chính xác | Bản nộp cuối có giới hạn đã chuẩn bị theo quyết định chủ dự án; review khuyến nghị BLOCK; RPT-07/13 chưa đạt, RPT-14 bỏ qua nhưng chưa kiểm chứng; G12 không PASS | Chưa nghiệm thu | `0963b7c`, `40fd57a`, `548d3bc` (đã push main) |
 
 **Quy tắc tiến độ:** Chỉ qua mốc tiếp theo khi đầu ra của mốc trước đã được kiểm tra chéo, task rà soát đề cương của giai đoạn đã hoàn tất và các commit liên quan đã được đẩy lên GitHub. Không đưa số liệu khảo sát 14 CSV cục bộ thành kết quả chính thức nếu phần GIANT giảng viên giao chưa được xác nhận.
 
@@ -537,10 +537,10 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 ## G12 — Viết báo cáo, dẫn nguồn và nghiệm thu bài 50 điểm (§9–§13)
 
-**Bản dự thảo:** [Báo cáo LSA trên GIANT](../../report/bao_cao_lsa_giant_v6_du_thao.md), kèm [phụ lục tái lập](../../report/phu_luc_tai_lap_G12.md). Reviewer `lsa-reviewer-2` đã rà bản báo cáo, phụ lục và cập nhật script ở chế độ read-only, đề xuất `AMEND_DRAFT`; đây không phải review nghiệm thu cuối. Không có lần chạy Docker/query trong review. Xem [biên bản review dự thảo](../proposal_reviews/G12_draft_review.md). G12 vẫn mở.
+**Bản nộp cuối có giới hạn:** [Báo cáo LSA trên GIANT](../../report/bao_cao_lsa_giant_v6_ban_nop.md); bản nháp lịch sử được giữ tại [đây](../../report/bao_cao_lsa_giant_v6_du_thao.md), kèm [phụ lục tái lập](../../report/phu_luc_tai_lap_G12.md). Theo quyết định chủ dự án, RPT-07/13 chưa đạt và RPT-14 bị bỏ qua; vì vậy G12 vẫn `BLOCK`, không phải `PASS`. Xem [review bản nháp](../proposal_reviews/G12_draft_review.md) và [review nghiệm thu](../proposal_reviews/G12_review.md). Reviewer có `independence=limited`; không chạy Docker/query trong các lượt review.
 
-- [x] **RPT-01 [P0]** Bản dự thảo tường thuật phạm vi 14 CSV theo xác nhận của chủ dự án, tách dữ liệu khảo sát khỏi kết quả corpus và nêu mẫu số; xem [báo cáo](../../report/bao_cao_lsa_giant_v6_du_thao.md).
-- [x] **RPT-02 [P0]** Trình bày pipeline GIANT → title parsing → preprocessing → TF-IDF **term × document** → SVD → LSA → cosine → Top-K trong bản dự thảo.
+- [x] **RPT-01 [P0]** Bản nộp tường thuật phạm vi 14 CSV theo xác nhận của chủ dự án, tách dữ liệu khảo sát khỏi kết quả corpus và nêu mẫu số; xem [báo cáo](../../report/bao_cao_lsa_giant_v6_ban_nop.md).
+- [x] **RPT-02 [P0]** Trình bày pipeline GIANT → title parsing → preprocessing → TF-IDF **term × document** → SVD → LSA → cosine → Top-K trong bản nộp.
 - [x] **RPT-03 [P0]** Có ví dụ TF-IDF tính tay, ma trận A số cụ thể, TF/IDF/chuẩn L2, `N_fit/N_index` và kích thước ma trận thật.
 - [x] **RPT-04 [P0]** Có toy SVD chính xác với U/Σ/Vᵀ, xấp xỉ hạng 1/2, năng lượng, sai số và phân biệt randomized SVD ở thực nghiệm GIANT.
 - [x] **RPT-05 [P0]** Giải thích query transform bằng vocabulary/IDF và cơ sở đã fit; có query development thật cùng Top-5, DOI và cosine similarity đã lưu.
@@ -550,7 +550,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **RPT-09 [P1]** Có các giới hạn metadata thay vì full text, title ngắn, DOI/citation styles trùng, qrels Pool A không bao phủ GIANT và cỡ mẫu 10 dev/30 test.
 - [x] **RPT-10 [P1]** Có năm bài báo phương pháp Q1/Q2 theo SJR 2025, DOI và phân biệt LSA gốc/GIANT; các hồ sơ tạp chí đã đối chiếu lại.
 - [x] **RPT-11 [P1]** Tách bài phương pháp khỏi nguồn GIANT; ghi quartile là SJR 2025 cấp tạp chí/ngành, không thay JCR.
-- [x] **RPT-12 [P0]** Bản dự thảo giữ trạng thái “chưa đo” cho parser gold/cold-start và không thay test bằng số pilot.
+- [x] **RPT-12 [P0]** Bản nộp giữ trạng thái “chưa đo” cho parser gold/cold-start và không thay test bằng số pilot.
 - [ ] **RPT-13 [P1]** Phụ lục manifest/config/seed/hash/mapping/query/qrels/result/log paths đã lập; chưa đạt bàn giao đầy đủ vì qrels, mapping DOI và outputs giữ local, parser gold chưa có, artifact tái lập chưa được cung cấp cho người khác. Xem [phụ lục tái lập](../../report/phu_luc_tai_lap_G12.md).
 - [ ] **RPT-14 [P0]** Người khác trong nhóm có thể chạy lại ít nhất một truy vấn và đối chiếu Top-K, TF-IDF toy, SVD toy và bảng kết quả từ cấu hình đã khóa. **Theo quyết định chủ dự án ngày 19/12/2026, lượt replay hiện được bỏ qua; chưa có xác minh tái lập độc lập và không đánh dấu hoàn thành.** Quy trình dự phòng được lưu tại [phụ lục](../../report/phu_luc_tai_lap_G12.md#8-quy-trình-rpt-14-đang-bỏ-qua).
 - [x] **RPT-15 [P1]** Reviewer đã rà bản dự thảo về diễn đạt, nguồn và phân biệt rõ **đề xuất**, **đã chạy**, **đã kiểm chứng**, **không thể kết luận**. Review cuối được lưu tại [G12 review](../proposal_reviews/G12_review.md), khuyến nghị BLOCK đóng G12; reviewer có `independence=limited`.
@@ -561,7 +561,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **REV-G12-01 [P0]** Đối chiếu đề cương hiện hành (§9–§13 và toàn bộ đề cương) với kết quả **đã có bằng chứng**: Từng khẳng định trong báo cáo so với manifest/parser gold/TF-IDF/SVD/qrels/log; sự phù hợp của đề cương cuối với bối cảnh thực nghiệm đã diễn ra. Ghi sai khác, rủi ro và ảnh hưởng tới giai đoạn kế tiếp. Kết quả được ghi trong [G12 review](../proposal_reviews/G12_review.md).
 - [ ] **REV-G12-02 [P0]** Lập `docs/proposal_reviews/G12_review.md`, chọn `KEEP / AMEND / BLOCK`; Chốt bản đề cương áp dụng và changelog; hoàn thành báo cáo, phụ lục, khả năng tái lập và lưu trữ phiên bản cuối. Nếu cần sửa, tạo phiên bản đề cương mới và cập nhật changelog; commit/push task rà soát như mọi task khác.
 
-Biên bản review đã được lập với kết luận `BLOCK`; REV-G12-02 vẫn chưa hoàn thành vì báo cáo cuối và các điều kiện RPT-07/RPT-13/RPT-14 chưa được nghiệm thu. Giữ G12 mở.
+Biên bản review đã được lập với kết luận `BLOCK`. Bản nộp cuối có giới hạn được chuẩn bị theo quyết định chủ dự án; REV-G12-02 vẫn chưa hoàn thành vì RPT-07/RPT-13/RPT-14 chưa được nghiệm thu. Giữ G12 mở.
 
 
 ### Checklist nghiệm thu trực tiếp theo lời thầy (không tự chia thang 50 điểm)

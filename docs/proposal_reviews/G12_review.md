@@ -23,6 +23,10 @@ Không phát hiện sai lệch phương pháp hoặc kết quả mới trong ph�
 
 ## Quyết định
 
-**`BLOCK` đóng G12 hiện tại.** Giữ báo cáo ở trạng thái dự thảo. RPT-07 chưa có parser gold; RPT-13 chưa bàn giao đầy đủ artifact; RPT-14 được chủ dự án yêu cầu bỏ qua nên chưa xác minh tái lập độc lập. Không thay đổi RQ2, H1, metrics, ngưỡng, query set, qrels, nhãn hay kết quả. Không tự sửa phiên bản đề cương.
+**`BLOCK` đóng G12 hiện tại.** Tại thời điểm review, giữ báo cáo ở trạng thái dự thảo. RPT-07 chưa có parser gold; RPT-13 chưa bàn giao đầy đủ artifact; RPT-14 được chủ dự án yêu cầu bỏ qua nên chưa xác minh tái lập độc lập. Không thay đổi RQ2, H1, metrics, ngưỡng, query set, qrels, nhãn hay kết quả. Không tự sửa phiên bản đề cương.
 
 Muốn xem xét lại gate, chủ dự án cần quyết định cách chấp nhận các ngoại lệ RPT-07/RPT-14 và giới hạn artifact của RPT-13; nếu sau này yêu cầu thay đổi phương pháp, phải lập AMEND và changelog riêng trước khi thực hiện.
+
+## Cập nhật sau review
+
+Ngày 19/12/2026, chủ dự án chọn chuẩn bị **bản nộp cuối có giới hạn**, công khai các mục chưa đạt và không tuyên bố G12 `PASS`. [Bản nộp](../../report/bao_cao_lsa_giant_v6_ban_nop.md) đã được tạo riêng; quyết định này không thay đổi kết luận review `BLOCK`, không đóng các checkbox còn thiếu và không sửa phương pháp hoặc kết quả.
