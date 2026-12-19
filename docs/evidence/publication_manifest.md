@@ -57,3 +57,12 @@ Qrels, judgments, review/change log, bảng ánh xạ, pool/rankings có DOI/tit
 Commit `557c575` chứa chung biểu đồ tổng hợp với bản nộp cấp DOI. Git push chuyển toàn bộ lịch sử cần thiết để dựng commit, vì vậy chưa dùng push trực tiếp HEAD hiện tại. Có thể chuyển riêng các biên bản đủ điều kiện sang nhánh chính với một lịch sử chỉ chứa gói đã rà, sau khi xác thực remote. Không thay hoặc xóa commit tài liệu hiện tại. Các file lập tiếp sau manifest cần được phân loại trước khi đưa vào gói.
 
 Lần đọc remote bằng `git ls-remote` ở môi trường mặc định bị lỗi DNS `Could not resolve host: github.com`. Chưa có trạng thái `published_verified`.
+
+## Tệp bổ sung trước khi đóng gói
+
+| artifact_path | category | owner | origin | license_or_permission | contains_raw_GIANT | contains_personal_or_secret | size_bytes | sha256 | publish_decision | remote_url_or_reason |
+|---|---|---|---|---|---|---|---:|---|---|---|
+| `docs/evidence/assignment_evidence_map.md` | Biên bản tổng hợp | Chủ dự án | Hậu kiểm E1 | v2.1 cho phép hồ sơ do dự án tạo | Không | Không có payload cấp bản ghi | 1855 | `614ee5de49b40ef273dbf0ece9cf445b372a16012201bda8b12ef53a7df6e439` | pending_push | Kiểm tra riêng trong gói phát hành |
+| `docs/proposal_reviews/G12_review.md` | Biên bản tổng hợp | Chủ dự án | Hậu kiểm E1 | v2.1 cho phép hồ sơ do dự án tạo | Không | Không có payload cấp bản ghi | 4934 | `f4096883ba42f0f36cdf3030164e1f8948299ea17833b81c1d9250d28a131b45` | pending_push | Kiểm tra riêng trong gói phát hành |
+
+Manifest này là biên bản tổng hợp. SHA-256 bản phát hành của chính manifest được lưu trong manifest gói bên ngoài repo để tránh tự tham chiếu.
