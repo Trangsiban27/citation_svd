@@ -27,7 +27,7 @@
 | G7. Query set + qrels development | P1 | [Điền] | 10 dev + 30 test được khóa; pool development gán nhãn | Chưa | Chưa | Chưa |
 | G8. Chọn k, khóa test | P1 | [Điền] | Chọn k bằng dev; config lock và run IDs | Chưa | Chưa | Chưa |
 | G9. Chạy test và gán nhãn | P1 | Trangsiban27 | Pool A, qrels test, trạng thái mọi query được ghi | Đã chạy; chờ review độc lập | BLOCK tạm thời | `11016e4`, `cac323b` (đã push main) |
-| G10. Metrics, robustness, hiệu năng | P1 | Trangsiban27 | nDCG/P@5/MRR, CI, U scenarios, OOV, RAM/latency | Đang làm: M-01–M-08 xong | Chưa rà | `cac323b` (đã push main) |
+| G10. Metrics, robustness, hiệu năng | P1 | Trangsiban27 | nDCG/P@5/MRR, CI, U scenarios, OOV, RAM/latency, bảng kết quả | Đang làm: M-01–M-09, M-11–M-14 xong; M-10 và review độc lập còn mở | Chưa rà | `cac323b`, `091f28f`, `618eb85`, `990c2d8`, `ccd45d7` (đã push main) |
 | G11. Đối chứng mở rộng E3/E4/BM25 | P2 | [Điền] | Chỉ thực hiện khi E1/E2 hoàn tất, có nhãn riêng | Chưa | Chưa | Chưa |
 | G12. Báo cáo và nghiệm thu | P0/P1 | [Điền] | Kết quả thật, truy vết và tài liệu tham khảo chính xác | Chưa | Chưa | Chưa |
 
@@ -486,6 +486,8 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 ## G10 — Metrics, thống kê, độ nhạy, OOV và hiệu năng (§6.3–6.4)
 
+**Bằng chứng metrics/coverage/hiệu năng và bảng A/A0/B/C1/C3/C4/D/D2/E:** [G10 E1 trên 40 query đã khóa](../evidence/G10-metrics-performance-current-14-q40-v1.md). Các output chi tiết giữ local; M-10 còn mở do chưa có thời gian đo lượt audit/parser title ban đầu trên toàn dữ liệu nguồn. Review G10 độc lập chưa thực hiện.
+
 - [x] **M-01 [P1]** Tính `DCG@10`, `IDCG@10` từ toàn Pool A dưới cùng kịch bản và pooled nDCG; IDCG=0 được quy ước nDCG=0.
 - [x] **M-02 [P1]** Tính `P@5` theo nhãn 1/2 là liên quan và `MRR@10` theo thứ hạng kết quả liên quan đầu tiên.
 - [x] **M-03 [P1]** Tính Δ ghép cặp từng query, trung bình, trung vị và thắng/hòa/thua cho complete-case và từng kịch bản U.
@@ -494,12 +496,12 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **M-06 [P1]** Tính Δ cho `U→0/1/2` trên 30 query; đây là ba kịch bản đồng nhất, không đại diện mọi cách gán U.
 - [x] **M-07 [P1]** Đối chiếu H1 nội bộ v6: 7/30 complete-case; CI complete-case Δ `[-0,8128; -0,3236]`; các Δ U đều âm và trải `0,2222` > `0,02`.
 - [x] **M-08 [P1]** Không đạt tiêu chí H1; kết luận “chưa đủ bằng chứng hỗ trợ H1”, không tuyên bố LSA thắng.
-- [ ] **M-09 [P1]** Báo OOV/coverage và vector query 0 theo **toàn bộ 40 query** và nhóm L/P/S; mẫu số theo chỉ số, không trộn query TF-IDF zero với query latent zero.
-- [ ] **M-10 [P1]** Báo thời gian **offline**: đọc/parser/TF-IDF/SVD/lưu index; và **online end-to-end**: tiền xử lý query → transform → scoring → Top-K.
-- [ ] **M-11 [P1]** Đo online p50/p95 trên cùng các query, có warm-up và lặp lại; lưu CPU/RAM, dtype và điều kiện benchmark.
-- [ ] **M-12 [P1]** Đo byte lõi ma trận TF-IDF CSR (`data`, `indices`, `indptr`) so với embedding dense + components SVD và peak RAM; **không** cho rằng LSA tiết kiệm RAM chỉ vì giảm chiều.
-- [ ] **M-13 [P1]** Tạo các bảng kết quả v6: A/A0 (data), B (dev k), C1 (test), C3 (U/pool), C4 (RAM/latency), D/D2 (L/P/S và OOV), E (Top-5 & lỗi).
-- [ ] **M-14 [P1]** Phân tích tối thiểu 3–5 trường hợp LSA thắng và 3–5 trường hợp LSA thua/tương đương (nếu có), dựa trên nhãn và từ khóa thực.
+- [x] **M-09 [P1]** Báo OOV/coverage và vector query 0 cho 40 query và L/P/S. 7/272 unigram và 7/272 feature là OOV; 0/40 TF-IDF-zero, 0/40 LSA-zero. Chi tiết theo split/category ở G10 evidence.
+- [ ] **M-10 [P1]** Báo thời gian offline đọc/parser/TF-IDF/SVD/lưu index và online end-to-end. Đã đo corpus/title fallback 292,64 s, TF-IDF 0,729 s, SVD k=50 0,565 s; online p50/p95 có ở M-11. Chưa đo thời gian lượt audit/parser title ban đầu trên toàn bộ nguồn nên task còn mở.
+- [x] **M-11 [P1]** Đo online p50/p95 trên cùng 40 query, 5 warm-up và 30 lần lặp/query; lưu CPU/RAM, dtype và điều kiện Docker. Top-10 profile khớp 80/80 run gốc.
+- [x] **M-12 [P1]** Đo CSR TF-IDF `2.887.992` byte so với embedding dense + components `12.116.256` byte và peak RSS riêng cho corpus/TF-IDF/SVD/online. LSA không tiết kiệm bộ nhớ ở biểu diễn đã đo; giới hạn phạm vi peak RSS nêu trong G10 evidence.
+- [x] **M-13 [P1]** Tạo các bảng kết quả v6: A/A0 (data), B (dev k), C1 (test), C3 (U/pool), C4 (RAM/latency), D/D2 (L/P/S và OOV), E (Top-5 & lỗi); đánh dấu rõ các mục chưa đo/chưa chạy.
+- [x] **M-14 [P1]** Phân tích các trường hợp LSA thắng/thua trên nhãn và từ khóa/title đã lưu. Chỉ có 1/7 complete-case là LSA thắng và 6 thua, nên không đủ 3–5 ví dụ thắng; báo đúng số trường hợp, không chọn thêm nhãn/truy vấn.
 
 
 ### Rà soát bắt buộc sau G10 — kiểm soát tính phù hợp của đề cương
