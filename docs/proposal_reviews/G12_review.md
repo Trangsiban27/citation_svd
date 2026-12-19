@@ -30,3 +30,9 @@ Muốn xem xét lại gate, chủ dự án cần quyết định cách chấp nh
 ## Cập nhật sau review
 
 Ngày 19/12/2026, chủ dự án chọn chuẩn bị **bản nộp cuối có giới hạn**, công khai các mục chưa đạt và không tuyên bố G12 `PASS`. [Bản nộp](../../report/bao_cao_lsa_giant_v6_ban_nop.md) đã được tạo riêng; quyết định này không thay đổi kết luận review `BLOCK`, không đóng các checkbox còn thiếu và không sửa phương pháp hoặc kết quả.
+
+## Cập nhật hậu kiểm theo checklist v2.1
+
+Hậu kiểm nội bộ đối chiếu 89 artifact, xác minh 30/30 mẫu DOI từ index cuối về bản ghi CSV và tái tính metrics từ qrels/rankings gốc. Kết quả metrics khớp bản Docker đã khóa. Có thêm bảng đối chiếu yêu cầu Bài 1.6 và manifest công bố. [Snapshot](../evidence/posttest_original_snapshot.md) · [Lineage](../evidence/index_lineage_audit.md) · [Metrics](../evidence/metric_reproduction.md) · [Bằng chứng nộp bài](../evidence/assignment_evidence_map.md).
+
+Quyết định G12 tiếp tục là `BLOCK`. Chưa có parser gold, bàn giao những tệp bị hạn chế chưa đầy đủ và RPT-14 vẫn bỏ qua theo chỉ đạo. Đây là hậu kiểm nội bộ từ artifact cố định, không phải lượt tái lập độc lập. Không đổi kết luận H1 hay giao thức E1.
