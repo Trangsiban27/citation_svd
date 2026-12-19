@@ -459,22 +459,22 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 ## G9 — Test chính E1, pooling, qrels và trạng thái truy vấn (§6.2.2–6.2.3)
 
-**Bằng chứng hiện có:** [Pool A, screen, nhãn owner và audit](../evidence/G9-test-pool-current-14-q40-v1.md); 585 cặp. Commits evidence/checklist/history `c7b5c75`, `2ba4e7f`, `a8868e9` đã push lên `main`.
+**Bằng chứng hiện có:** [Pool A, qrels nháp, audit và eligibility](../evidence/G9-test-pool-current-14-q40-v1.md); 585 cặp. Qrels draft SHA-256 `1dcdf0ca12351ad4a82e248e9956c6653f9f7dda0ef80e12871b50c6336c5c71`, đang chờ chủ dự án duyệt.
 
-**Tiến độ owner review:** 585/585 nhãn đã lưu; `lsa-reviewer-2` audit read-only đủ 585 (546 `no_issue`, 37 `insufficient_evidence`, 2 `owner_review_needed`). Còn 39 owner action; `TE-04` vẫn mở cho tới khi chủ dự án xác nhận các mục bị gắn cờ. Qrels draft/test metrics chưa tạo.
+**Tiến độ owner review:** 585/585 nhãn đã lưu; `lsa-reviewer-2` audit read-only đủ 585 (546 `no_issue`, 37 `insufficient_evidence`, 2 `owner_review_needed`). Theo chỉ dẫn chủ dự án, 39/39 outcome bị gắn cờ đã đổi sang `U`, có change log và owner response; qrels nháp đã xuất. `TE-04` còn mở chờ duyệt/đóng băng qrels trước metrics. Bản nháp có 7/30 query complete-case, thấp hơn ngưỡng H1 24/30; chưa tính metrics.
 
 - [x] **TE-01 [P1]** Chạy đúng 30 test query với `E1_T0/E1_T1` đã khóa k=50, không đổi corpus, tokenizer, IDF, seed hoặc tie-break. 600 dòng Top-10; cấu hình và hash ở [bằng chứng G9](../evidence/G9-test-pool-current-14-q40-v1.md).
 - [x] **TE-02 [P1]** Tạo Pool A từ union Top-10 của `E1_T0` và `E1_T1_k50` theo DOI; pool có 585 cặp duy nhất, đủ 30 query.
 - [x] **TE-03 [P1]** Gộp DOI trùng trong pool và giữ 600 `source_run_id/source_rank` rows để audit; ranking, DOI và mapping chỉ lưu local, không commit.
 - [ ] **TE-04 [P1]** Theo `QREL-ONE-HUMAN-AUDIT-v1.2`: chủ dự án gán nhãn mù duy nhất, `rel_rater2` để trống; audit read-only ghi log riêng; khóa qrels trước khi tính điểm và công bố giới hạn không có agreement/rationale từng dòng. Bản dịch title tùy chọn không được tính là chứng cứ.
-- [ ] **TE-05 [P1]** Tạo `evaluation_eligibility.csv` cho **mọi test query**: `empty_pool`, `missing_label`, `unresolved_u`, `complete_case`.
-- [ ] **TE-06 [P1]** Xử lý `missing_label` bằng cách hoàn tất chấm trước khi khóa qrels; nếu chưa thể, ghi lỗi và không tự coi là 0.
+- [x] **TE-05 [P1]** Tạo `evaluation_eligibility.csv` cho đủ 30 test query với `empty_pool`, `missing_label`, `unresolved_u`, `complete_case`; chi tiết trong evidence G9.
+- [x] **TE-06 [P1]** Không có `missing_label`: 585/585 pool pairs có judgment hợp lệ; chưa có giá trị thiếu nào bị coi là 0.
 - [ ] **TE-07 [P1]** Trên pool có nhãn đủ và IDCG=0, quy ước nDCG=0 và báo riêng số query như vậy.
 - [ ] **TE-08 [P1]** Với một mô hình trả kết quả rỗng nhưng **pool chung có kết quả** và query hợp lệ, mô hình đó nhận điểm truy xuất 0.
-- [ ] **TE-09 [P1]** Theo v6, `empty_pool` được ghi trạng thái và **không vào mẫu số pooled nDCG chính**; **bắt buộc** báo số lượng đó trên tổng 30 query, không giấu thất bại.
+- [x] **TE-09 [P1]** Ghi `empty_pool=0/30`; cả 30 query đều có kết quả/pool, nên không query nào bị loại vì empty pool.
 - [ ] **TE-10 [P1]** Báo pooled nDCG trên tập `complete_case` chung, không cho hai mô hình dùng hai tập query khác nhau.
 - [ ] **TE-11 [P1]** Với query còn `U`, làm **ba kịch bản** `U→0`, `U→1`, `U→2` trên tập đủ nhãn/`U` với cùng giả định cho một query–DOI ở hai hệ thống.
-- [ ] **TE-12 [P1]** Ghi tổng test=30, số query complete-case, số query unresolved U, missing, empty, số query được tính ở mỗi kịch bản, theo L/P/S.
+- [x] **TE-12 [P1]** Ghi 30 query: 7 complete-case, 23 unresolved-U, 0 missing, 0 empty; theo L/P/S là L 2/8, P 1/9, S 4/6 (complete/unresolved). Các kịch bản U sẽ có mẫu số 30 sau khi qrels được duyệt/đóng băng.
 
 
 ### Rà soát bắt buộc sau G9 — kiểm soát tính phù hợp của đề cương
