@@ -29,7 +29,7 @@
 | G9. Chạy test và gán nhãn | P1 | Trangsiban27 | Pool A, qrels test, trạng thái mọi query được ghi | Review độc lập hoàn tất; duyệt có ghi chú, qrels được owner ratify sau metrics | PASS có ghi chú về thời điểm ratification | `11016e4`, `cac323b`, `9212477`, `e1c80da` (đã push main) |
 | G10. Metrics, robustness, hiệu năng | P1 | Trangsiban27 | nDCG/P@5/MRR, CI, U scenarios, OOV, RAM/latency, bảng kết quả | M-01–M-14 và review độc lập hoàn tất; duyệt có ghi chú | PASS có giới hạn mẫu đo | `cac323b`, `091f28f`, `618eb85`, `990c2d8`, `ccd45d7`, `56fbf36`, `eedcb71`, `b0df791`, `e1c80da` (đã push main) |
 | G11. Đối chứng mở rộng E3/E4/BM25 | P2 | [Điền] | Chỉ thực hiện khi E1/E2 hoàn tất, có nhãn riêng | Tạm hoãn theo quyết định chủ dự án; chưa đóng | Chưa | Chưa |
-| G12. Báo cáo và nghiệm thu | P0/P1 | Trangsiban27 | Kết quả thật, truy vết và tài liệu tham khảo chính xác | Báo cáo/phụ lục đã được review bản nháp; RPT-01–06, 08–12, 15 có nội dung; RPT-14 được chủ dự án yêu cầu bỏ qua nhưng chưa kiểm chứng; RPT-07, 13 và review cuối còn mở | Chưa nghiệm thu | `0963b7c`, `40fd57a`, `548d3bc` (đã push main) |
+| G12. Báo cáo và nghiệm thu | P0/P1 | Trangsiban27 | Kết quả thật, truy vết và tài liệu tham khảo chính xác | Review cuối khuyến nghị BLOCK; RPT-07, 13 còn thiếu; RPT-14 chủ dự án yêu cầu bỏ qua nhưng chưa kiểm chứng | Chưa nghiệm thu | `0963b7c`, `40fd57a`, `548d3bc` (đã push main) |
 
 **Quy tắc tiến độ:** Chỉ qua mốc tiếp theo khi đầu ra của mốc trước đã được kiểm tra chéo, task rà soát đề cương của giai đoạn đã hoàn tất và các commit liên quan đã được đẩy lên GitHub. Không đưa số liệu khảo sát 14 CSV cục bộ thành kết quả chính thức nếu phần GIANT giảng viên giao chưa được xác nhận.
 
@@ -553,13 +553,15 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **RPT-12 [P0]** Bản dự thảo giữ trạng thái “chưa đo” cho parser gold/cold-start và không thay test bằng số pilot.
 - [ ] **RPT-13 [P1]** Phụ lục manifest/config/seed/hash/mapping/query/qrels/result/log paths đã lập; chưa đạt bàn giao đầy đủ vì qrels, mapping DOI và outputs giữ local, parser gold chưa có, artifact tái lập chưa được cung cấp cho người khác. Xem [phụ lục tái lập](../../report/phu_luc_tai_lap_G12.md).
 - [ ] **RPT-14 [P0]** Người khác trong nhóm có thể chạy lại ít nhất một truy vấn và đối chiếu Top-K, TF-IDF toy, SVD toy và bảng kết quả từ cấu hình đã khóa. **Theo quyết định chủ dự án ngày 19/12/2026, lượt replay hiện được bỏ qua; chưa có xác minh tái lập độc lập và không đánh dấu hoàn thành.** Quy trình dự phòng được lưu tại [phụ lục](../../report/phu_luc_tai_lap_G12.md#8-quy-trình-rpt-14-đang-bỏ-qua).
-- [x] **RPT-15 [P1]** Reviewer đã rà bản dự thảo về diễn đạt, nguồn và phân biệt rõ **đề xuất**, **đã chạy**, **đã kiểm chứng**, **không thể kết luận**. Review nghiệm thu cuối còn mở sau khi hoàn thành các mục còn thiếu.
+- [x] **RPT-15 [P1]** Reviewer đã rà bản dự thảo về diễn đạt, nguồn và phân biệt rõ **đề xuất**, **đã chạy**, **đã kiểm chứng**, **không thể kết luận**. Review cuối được lưu tại [G12 review](../proposal_reviews/G12_review.md), khuyến nghị BLOCK đóng G12; reviewer có `independence=limited`.
 
 
 ### Rà soát bắt buộc sau G12 — kiểm soát tính phù hợp của đề cương
 
-- [ ] **REV-G12-01 [P0]** Đối chiếu đề cương hiện hành (§9–§13 và toàn bộ đề cương) với kết quả **đã có bằng chứng**: Từng khẳng định trong báo cáo so với manifest/parser gold/TF-IDF/SVD/qrels/log; sự phù hợp của đề cương cuối với bối cảnh thực nghiệm đã diễn ra. Ghi sai khác, rủi ro và ảnh hưởng tới giai đoạn kế tiếp.
+- [x] **REV-G12-01 [P0]** Đối chiếu đề cương hiện hành (§9–§13 và toàn bộ đề cương) với kết quả **đã có bằng chứng**: Từng khẳng định trong báo cáo so với manifest/parser gold/TF-IDF/SVD/qrels/log; sự phù hợp của đề cương cuối với bối cảnh thực nghiệm đã diễn ra. Ghi sai khác, rủi ro và ảnh hưởng tới giai đoạn kế tiếp. Kết quả được ghi trong [G12 review](../proposal_reviews/G12_review.md).
 - [ ] **REV-G12-02 [P0]** Lập `docs/proposal_reviews/G12_review.md`, chọn `KEEP / AMEND / BLOCK`; Chốt bản đề cương áp dụng và changelog; hoàn thành báo cáo, phụ lục, khả năng tái lập và lưu trữ phiên bản cuối. Nếu cần sửa, tạo phiên bản đề cương mới và cập nhật changelog; commit/push task rà soát như mọi task khác.
+
+Biên bản review đã được lập với kết luận `BLOCK`; REV-G12-02 vẫn chưa hoàn thành vì báo cáo cuối và các điều kiện RPT-07/RPT-13/RPT-14 chưa được nghiệm thu. Giữ G12 mở.
 
 
 ### Checklist nghiệm thu trực tiếp theo lời thầy (không tự chia thang 50 điểm)
@@ -627,7 +629,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 | G9 | `docs/proposal_reviews/G9_review.md` | KEEP; reviewer độc lập duyệt có ghi chú; owner ratify qrels sau metrics | v6 + AMEND qrels đã ban hành; không đổi RQ2/H1/metrics/ngưỡng | `11016e4`, `cac323b`, `9212477`, `e1c80da` (đã push main) | `lsa-reviewer-2` (independence=limited) |
 | G10 | `docs/proposal_reviews/G10_review.md` | KEEP; reviewer độc lập duyệt có ghi chú | v6, không đổi phương pháp/metrics/ngưỡng | Các commit đo G10; review `e1c80da` (đã push main) | `lsa-reviewer-2` (independence=limited) |
 | G11 | `docs/proposal_reviews/G11_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
-| G12 | `docs/proposal_reviews/G12_draft_review.md` (review bản nháp, chưa phải review cuối) | AMEND_DRAFT; phụ lục đã rà, RPT-13/14 và gate nghiệm thu còn mở | v6; không đổi phương pháp/RQ2/H1/metrics/ngưỡng | `0963b7c`, `40fd57a`, `548d3bc` (đã push main) | `lsa-reviewer-2` (independence=limited) |
+| G12 | `docs/proposal_reviews/G12_review.md` (kèm review bản nháp) | BLOCK đóng G12; RPT-07/13 chưa đạt, RPT-14 bỏ qua theo chỉ đạo; gate còn mở | v6; không đổi phương pháp/RQ2/H1/metrics/ngưỡng | `0963b7c`, `40fd57a`, `548d3bc` (đã push main) | `lsa-reviewer-2` (independence=limited) |
 
 ---
 
