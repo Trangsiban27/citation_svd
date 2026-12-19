@@ -102,3 +102,51 @@ Các lệnh truy vấn chỉ đọc model/index và không tạo relevance label
 - **Chỉ có local:** source CSV, corpus/TF-IDF/SVD artifacts, ranking/pool tables, mapping DOI, qrels/labels/change log, eligibility và raw metrics outputs.
 - **Chưa có:** parser gold và accuracy/CI parser; do đó RQ1/chất lượng parser chưa kết luận.
 - **RPT-13:** manifest/config/hash/paths và lệnh đã được lập ở phụ lục này; việc phân phối artifact local vẫn phụ thuộc quyền truy cập repo data và quy tắc không commit qrels/mapping.
+
+## 8. Hướng dẫn chạy lại RPT-14
+
+RPT-14 là một lượt tái lập có kiểm soát trên máy người khác: dựng image Docker từ code trong Git, chạy một query development đã có kết quả tham chiếu, chạy lại ví dụ TF-IDF/SVD toy và đối chiếu bảng test đã khóa. Đây không phải chạy lại ranking/evaluator trên test, chọn lại `k`, hay tạo/chỉnh relevance label.
+
+### Chuẩn bị máy chạy
+
+1. Người chạy cần Docker Engine và Docker Compose, cùng một checkout sạch của nhánh `main`. Ghi lại `git rev-parse HEAD` và `git status --short`; working tree phải sạch. Dùng đúng phiên bản code đã ghi trong hồ sơ lock. Môi trường gốc là ARM64; nếu máy chạy khác kiến trúc, ghi rõ và báo mọi sai khác số học, không tự nới ngưỡng.
+2. Đặt hai thư mục cạnh nhau như Compose yêu cầu: `citation_svd/` và `1 Billion Citation Dataset/`. Thư mục GIANT phải là bộ 14 CSV được giao, không đổi tên hay sửa nội dung.
+3. Chủ repo chuyển riêng các artifact cần cho lượt replay vào đúng đường dẫn `data_processed/` trên máy người chạy. Các artifact này không nằm trong Git. Không cần chuyển qrels, mapping blind/DOI, nhãn, review log hay change log.
+4. Trước khi chạy, đối chiếu checksum trong §3–5 bằng `shasum -a 256 <file>` (macOS) hoặc `sha256sum <file>` (Linux). Tối thiểu cho truy vấn: corpus manifest (`7cace168dd8a909bcf547d579ae24052c6dfc9662e1c551d63ed00c51ddcb33c`), TF-IDF matrix (`6ab744b253e12df631b75afd75c658d93dc7f59fe01dd6005a4b36ddf0aebf63`), index map (`481ec1e7401a1bbff697dbab254204abbca843db471890205a1cdef8d67e9375`), vectorizer (`4dd78912c1bb354d44c8699bef365f5dc6324fc6bdf45fe025f6069aa32eb2ac`), LSA embeddings (`bcfd92213d960c963cdef20c342f418fa57e178ce706e70880596b4077dd0c7a`) và model (`3633427a7d9b2b914c9a06a61152a9f2f0a5cb0a6e3990a576d696256c6d34fb`). Để đối chiếu thứ hạng development chính xác, cần thêm `rankings.csv` hash `f72c5f273d5f65eea7587a77ac4160061cb6249d16fa11dd57bc17854caa9b5f`; để kiểm tra bảng test, cần bản metrics summary hash `2b9566948c397106d6936519572d2206b288c2e4f373507632297f515d56ca26`. Giữ các file cấp DOI ở local, không commit.
+
+### Lệnh chạy
+
+Chạy từ thư mục `citation_svd/`:
+
+```bash
+docker compose build --no-cache lsa
+docker compose run --rm lsa python --version
+mkdir -p data_processed/rpt14_replay
+
+docker compose run --rm lsa python scripts/retrieve_query.py \
+  --query "epidemiology" --method tfidf --top-k 5 \
+  --index-dir /data/processed/tfidf_current_14_v1_checked \
+  --corpus-dir /data/processed/corpus_title_current_14_v1 \
+  > data_processed/rpt14_replay/dev_l01_tfidf.json
+
+docker compose run --rm lsa python scripts/retrieve_query.py \
+  --query "epidemiology" --method lsa --top-k 5 \
+  --index-dir /data/processed/tfidf_current_14_v1_checked \
+  --corpus-dir /data/processed/corpus_title_current_14_v1 \
+  --lsa-dir /data/processed/lsa_e1_test_locked_k50 \
+  > data_processed/rpt14_replay/dev_l01_lsa.json
+
+docker compose run --rm lsa python scripts/generate_toy_math.py \
+  > data_processed/rpt14_replay/toy_math.json
+```
+
+Container cần in Python `3.13.18`; cả ba lệnh phải kết thúc mã thoát `0`. Hai kết quả truy vấn phải có trạng thái `exploratory_no_qrels`; chương trình truy xuất không tạo nhãn relevance.
+
+### Đối chiếu và ghi biên bản
+
+- So sánh DOI và thứ hạng Top-5 của hai JSON với `DEV-L-01` trong §6 báo cáo và với development `rankings.csv`. DOI/thứ hạng phải trùng tuyệt đối; khi so với ranking CSV, sai số score tuyệt đối phải nhỏ hơn `1e-6`. Bảng trong báo cáo chỉ làm tròn 4 chữ số, vì vậy nếu chỉ dùng bảng báo cáo thì so DOI/thứ hạng chính xác và score sau khi làm tròn, không khẳng định sai số `1e-6` từ số đã làm tròn.
+- Đối chiếu TF-IDF toy (`idf`, `A_raw_term_by_document`, `A_l2_term_by_document`) và SVD toy (`singular_values`, ma trận xấp xỉ hạng 1/2, năng lượng giữ lại, sai số) với §4–5 báo cáo và `docs/evidence/G4-G5-toy-math.md`. Không yêu cầu từng phần tử `U`/`Vᵀ` giống dấu vì vector kỳ dị có thể đồng thời đổi dấu; kiểm tra tích tái dựng và các đại lượng bất biến.
+- Đối chiếu bảng test ở §7 báo cáo với metrics summary đã chuyển sang máy chạy; SHA-256 phải đúng `2b9566948c397106d6936519572d2206b288c2e4f373507632297f515d56ca26`. Bảng complete-case kỳ vọng: `7/30`, nDCG@10 TF-IDF `0,7442`, LSA `0,1564`, Δ `−0,5878`, CI 95% `[−0,8128; −0,3236]`; không chạy lại evaluator hoặc ranking test trong bước này.
+- Người chạy ghi vào biên bản: họ tên, ngày giờ, OS/kiến trúc, phiên bản Docker, Git commit, checksum đã kiểm tra, exit code, kết quả đối chiếu đạt/không đạt và lỗi gặp phải. Có thể lưu JSON đầu ra trong `data_processed/rpt14_replay/` để kiểm tra; không commit output DOI-level.
+
+Chỉ đánh dấu RPT-14 sau khi một thành viên khác hoàn tất và lưu biên bản có đủ thông tin trên. Nếu thiếu artifact hoặc checksum lệch, dừng và báo chủ repo; không tự dựng lại corpus/model với tham số khác để làm cho kết quả khớp.

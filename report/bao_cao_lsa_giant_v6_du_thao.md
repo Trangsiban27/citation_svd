@@ -251,4 +251,4 @@ Các quartile trên là SJR năm 2025 được xem trong hồ sơ tạp chí; kh
 | RPT-14 | Chưa nghiệm thu | Chưa có người khác chạy lại truy vấn từ môi trường clean và đối chiếu đầu ra |
 | RPT-15 | Đã review bản nháp | Reviewer độc lập đã rà diễn đạt, nguồn và phân biệt trạng thái; xem [`G12 draft review`](../docs/proposal_reviews/G12_draft_review.md). Vẫn cần review nghiệm thu sau khi hoàn tất các mục còn lại. |
 
-G12 chưa đóng. Cần quyết định G11 (bỏ qua tùy chọn hoặc chạy exploratory có nhãn owner), xem xét phạm vi yêu cầu parser, kiểm tra lại ma trận/phép tính trong bản trình bày và thực hiện review G12 trước khi gọi đây là báo cáo cuối.
+G12 chưa đóng. G11 đang tạm hoãn theo quyết định của chủ dự án để ưu tiên tái lập pipeline chính; đây chưa phải quyết định `SKIP_OPTIONAL`. RPT-14 cần người khác chạy và ghi biên bản theo phụ lục. RPT-07 vẫn chưa có parser gold theo chỉ dẫn chủ dự án; review nghiệm thu G12 chỉ thực hiện sau khi các điều kiện còn lại được xử lý hoặc giới hạn được công bố rõ.

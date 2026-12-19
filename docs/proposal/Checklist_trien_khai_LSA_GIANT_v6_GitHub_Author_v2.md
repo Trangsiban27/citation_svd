@@ -552,7 +552,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **RPT-11 [P1]** Tách bài phương pháp khỏi nguồn GIANT; ghi quartile là SJR 2025 cấp tạp chí/ngành, không thay JCR.
 - [x] **RPT-12 [P0]** Bản dự thảo giữ trạng thái “chưa đo” cho parser gold/cold-start và không thay test bằng số pilot.
 - [ ] **RPT-13 [P1]** Phụ lục manifest/config/seed/hash/mapping/query/qrels/result/log paths đã lập; chưa đạt bàn giao đầy đủ vì qrels, mapping DOI và outputs giữ local, parser gold chưa có, artifact tái lập chưa được cung cấp cho người khác. Xem [phụ lục tái lập](../../report/phu_luc_tai_lap_G12.md).
-- [ ] **RPT-14 [P0]** Người khác trong nhóm có thể chạy lại ít nhất một truy vấn và đối chiếu Top-K, TF-IDF toy, SVD toy và bảng kết quả từ cấu hình đã khóa.
+- [ ] **RPT-14 [P0]** Người khác trong nhóm có thể chạy lại ít nhất một truy vấn và đối chiếu Top-K, TF-IDF toy, SVD toy và bảng kết quả từ cấu hình đã khóa; thực hiện theo [hướng dẫn replay](../../report/phu_luc_tai_lap_G12.md#8-hướng-dẫn-chạy-lại-rpt-14), lưu biên bản trước khi đánh dấu.
 - [x] **RPT-15 [P1]** Reviewer đã rà bản dự thảo về diễn đạt, nguồn và phân biệt rõ **đề xuất**, **đã chạy**, **đã kiểm chứng**, **không thể kết luận**. Review nghiệm thu cuối còn mở sau khi hoàn thành các mục còn thiếu.
 
 
