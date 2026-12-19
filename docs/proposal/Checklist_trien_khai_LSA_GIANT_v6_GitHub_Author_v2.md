@@ -27,7 +27,7 @@
 | G7. Query set + qrels development | P1 | [Điền] | 10 dev + 30 test được khóa; pool development gán nhãn | Chưa | Chưa | Chưa |
 | G8. Chọn k, khóa test | P1 | [Điền] | Chọn k bằng dev; config lock và run IDs | Chưa | Chưa | Chưa |
 | G9. Chạy test và gán nhãn | P1 | Trangsiban27 | Pool A, qrels test, trạng thái mọi query được ghi | Đã chạy; chờ review độc lập | BLOCK tạm thời | `11016e4`, `cac323b` (đã push main) |
-| G10. Metrics, robustness, hiệu năng | P1 | Trangsiban27 | nDCG/P@5/MRR, CI, U scenarios, OOV, RAM/latency, bảng kết quả | M-01–M-14 xong; review độc lập còn mở | Chưa rà | `cac323b`, `091f28f`, `618eb85`, `990c2d8`, `ccd45d7`, `56fbf36` (đã push main) |
+| G10. Metrics, robustness, hiệu năng | P1 | Trangsiban27 | nDCG/P@5/MRR, CI, U scenarios, OOV, RAM/latency, bảng kết quả | M-01–M-14 xong; review độc lập còn mở | Chưa rà | `cac323b`, `091f28f`, `618eb85`, `990c2d8`, `ccd45d7`, `56fbf36`, `eedcb71`, `b0df791` (đã push main) |
 | G11. Đối chứng mở rộng E3/E4/BM25 | P2 | [Điền] | Chỉ thực hiện khi E1/E2 hoàn tất, có nhãn riêng | Chưa | Chưa | Chưa |
 | G12. Báo cáo và nghiệm thu | P0/P1 | [Điền] | Kết quả thật, truy vết và tài liệu tham khảo chính xác | Chưa | Chưa | Chưa |
 

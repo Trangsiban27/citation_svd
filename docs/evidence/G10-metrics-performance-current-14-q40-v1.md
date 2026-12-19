@@ -136,6 +136,7 @@ G1 audit + parser title mất 407,567 s; đây là lần đo riêng với output
 - Corpus / TF-IDF / SVD profile summary SHA-256 lần lượt: `0d30319f438e72da0375b7232d4591a89ecb18cea07a9f733d45c797531ef579`, `d65e79a0e0af96bb309fc9a3a1d5b0b1e3e89a772fdb9f6365538263f9e683bb`, `2b72e14d9dc91244c30c4de93a065f567e9ec39f168d23c469049f95aa14c55c`.
 - G1 audit/title runtime profile summary local `data_processed/g10_offline_profile_current_14_v1/g1_audit_title_profile_20261219_full.json`, SHA-256 `d943f8568f94894f208e70b159b57ac1c12b2bdeababcc76393b62effa2108f9`; output audit/title profile và file cấp DOI giữ local.
 - Qrels, rankings, run tables, per-query metrics và profile chi tiết vẫn local trong `data_processed/`; không commit dữ liệu cấp DOI hay nhãn.
+- Script tạo runtime profile G1: [`profile_g10_g1_audit.py`](../../scripts/profile_g10_g1_audit.py), commit `b0df791`.
 
 ## Tiến độ G10
 
