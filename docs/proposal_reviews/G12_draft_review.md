@@ -26,3 +26,16 @@
 ## Quyết định
 
 **`AMEND_DRAFT` — tiếp tục sửa bản dự thảo; giữ G12 mở.** Không thay đổi RQ2, H1, metrics, ngưỡng, qrels hoặc kết quả. RPT-07 là giới hạn đã công bố; RPT-14 và review G12 cuối là điều kiện nghiệm thu còn thiếu. Independence của review có giới hạn như đã nêu; đây không phải review hoàn toàn độc lập mới.
+
+## Cập nhật sau lượt review
+
+Sau review trên, chủ repo bổ sung [phụ lục tái lập G12](../../report/phu_luc_tai_lap_G12.md), bảng hash/đường dẫn cho artifact local và lệnh chạy lại query; `scripts/generate_toy_math.py` được bổ sung đầu ra ma trận U/Σ/Vᵀ. Reviewer đã rà riêng các cập nhật này theo phần ghi nhận bên dưới. Chúng không tự hoàn tất RPT-13 hoặc RPT-14.
+
+### Lượt rà phần phụ lục và script
+
+- **Reviewer:** `lsa-reviewer-2`, read-only; independence vẫn `limited` như trên.
+- **Kết quả:** 33 SHA-256 trong phụ lục được tính lại và đều khớp; các link nội bộ trỏ tới file hiện có; các cờ CLI/path khớp `compose.yaml`; ba trường output toy trỏ tới `U`, `diag(Σ)` và `Vᵀ` từ `np.linalg.svd`.
+- Reviewer xác nhận artifact LSA k=50 được dùng cho ví dụ DEV-L-01 trùng byte với artifact development k=50. Không chạy query/Docker, nên cosine tolerance trong hướng dẫn chưa được thực nghiệm ở lượt này.
+- **RPT-13:** tiến bộ nhưng vẫn một phần: parser gold chưa có; processed index/model, ranking, qrels và mapping vẫn local, nên hash không làm artifact truy cập được cho người clone sạch.
+- **RPT-14:** vẫn mở; chưa có người khác chạy lại từ môi trường sạch.
+- **Quyết định:** giữ `AMEND_DRAFT`, không đóng G12 và không thay đổi phương pháp, qrels, nhãn hoặc kết quả.

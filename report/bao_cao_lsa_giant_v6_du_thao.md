@@ -224,6 +224,7 @@ RQ1 chưa trả lời do không có parser gold. RQ2 không có bằng chứng �
 - Qrels test: version `qrels_test_current_14_q40_v1_2026-12-19`, 585 cặp, SHA-256 nêu tại §7; label files giữ local.
 - G9 metrics summary: local `data_processed/g9_test_pool_current_14_q40_v1/final_metrics_docker/test_metrics_summary.json`, SHA-256 `2b9566948c397106d6936519572d2206b288c2e4f373507632297f515d56ca26`.
 - Nguồn ranking Top-5 `DEV-L-01`: local `data_processed/g7_dev_pool_current_14_q40_v1/rankings.csv`, SHA-256 `f72c5f273d5f65eea7587a77ac4160061cb6249d16fa11dd57bc17854caa9b5f`; pool manifest SHA-256 `bad4b6b68417a6130d17295fa915707a0e48f7e982c767b7845c00e6b6f5053d`; development qrels SHA-256 `f9baf838c2b025103f492ee5a2ed69f283bb0c73d8a4b16e270c02e6e5360720`. Các artifact này giữ local, không commit DOI-level outputs hoặc nhãn.
+- [Phụ lục tái lập G12](phu_luc_tai_lap_G12.md) ghi manifest, config, seed, hashes, đường dẫn artifact local và lệnh chạy lại query/toy.
 - Tham khảo evidence: [G1 CSV](../docs/evidence/G1-csv-audit.md), [G1 title](../docs/evidence/G1-title-audit.md), [G3–G4 corpus/TF-IDF](../docs/evidence/G3-G4-corpus-tfidf-current-14.md), [G4–G5 toy math](../docs/evidence/G4-G5-toy-math.md), [G8 development](../docs/evidence/G8-development-selection-current-14-q40-v1.md), [G9 test](../docs/evidence/G9-test-pool-current-14-q40-v1.md) và [G10 metrics/performance](../docs/evidence/G10-metrics-performance-current-14-q40-v1.md).
 
 ### Tài liệu tham khảo
@@ -246,7 +247,7 @@ Các quartile trên là SJR năm 2025 được xem trong hồ sơ tạp chí; kh
 | RPT-01–06 | Có dự thảo bằng chứng | Scope, pipeline, TF-IDF toy, SVD toy, query development Top-5, so sánh E1 |
 | RPT-07 | Chưa đạt | Parser gold và accuracy/CI chưa có theo chỉ dẫn chủ dự án |
 | RPT-08–12 | Có nội dung dự thảo | Metrics, U, pooling, limitations, tài liệu tham khảo và kết luận đúng số liệu |
-| RPT-13 | Một phần | Bản tổng hợp/hash/config có dẫn; qrels, mapping, data/output chi tiết giữ local theo quy tắc dự án |
+| RPT-13 | Một phần | Có [phụ lục tái lập](phu_luc_tai_lap_G12.md) với manifest/hash/config/lệnh; qrels, mapping, data/output chi tiết vẫn local theo quy tắc dự án |
 | RPT-14 | Chưa nghiệm thu | Chưa có người khác chạy lại truy vấn từ môi trường clean và đối chiếu đầu ra |
 | RPT-15 | Đã review bản nháp | Reviewer độc lập đã rà diễn đạt, nguồn và phân biệt trạng thái; xem [`G12 draft review`](../docs/proposal_reviews/G12_draft_review.md). Vẫn cần review nghiệm thu sau khi hoàn tất các mục còn lại. |
 
