@@ -618,7 +618,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 | G6 | `docs/proposal_reviews/G6_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G7 | `docs/proposal_reviews/G7_review.md` | AMEND; gate đã PASS, qrels frozen; G8 đang chạy development | v6 + phụ lục `QREL-ONE-HUMAN-AUDIT-v1.2` | `695f0aa`, `da7a772`, `a77471e`, `1afa3da`, `9ee0fe4`, `74da6c9`, `c03fdb1`, `fd39bd6`, `0e620be`, `e004ce8`, `f587b40`, `337233a`, `cd1ed1e`, `9d74ffc`, `528773a`, `516c75a`, `ee86419` (đã push main) | Trangsiban27 |
 | G8 | `docs/proposal_reviews/G8_review.md` | KEEP; gate PASS, khóa k=50 trước test; chỉ 2 dev complete-case, lựa chọn k bất ổn | v6, không đổi giả thuyết/ngưỡng | `6f3ef71`, `b4e19af`, `b4cf98a` (đã push main) | Trangsiban27 |
-| G9 | `docs/proposal_reviews/G9_review.md` | BLOCK tạm thời; bản dự thảo chờ kiểm tra độc lập | v6, không đổi RQ2/H1/metrics/ngưỡng | `11016e4`, `cac323b` (mã freeze/metrics, đã push main) | Chưa xác nhận |
+| G9 | `docs/proposal_reviews/G9_review.md` | BLOCK tạm thời; bản dự thảo chờ kiểm tra độc lập | v6, không đổi RQ2/H1/metrics/ngưỡng | `11016e4`, `cac323b`, `9212477` (mã/evidence, đã push main) | Chưa xác nhận |
 | G10 | `docs/proposal_reviews/G10_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G11 | `docs/proposal_reviews/G11_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G12 | `docs/proposal_reviews/G12_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
