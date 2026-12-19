@@ -1,9 +1,10 @@
 # G10 — Bảng kết quả, metrics bổ sung và hiệu năng E1
 
 - **Ngày đo:** 2026-12-19.
-- **Phạm vi:** 14 CSV được giao (`current_14_files`), query set khóa `current_14_q40_v1`, E1 TF-IDF/LSA theo lock G8.
+- **Phạm vi:** `current_14_files` gồm 14 CSV mà chủ dự án xác nhận giảng viên giao; danh sách/checksum nằm trong [`data_scope.md`](../../data_scope.md), `audit/assigned_files.csv` và manifest G1. Không có bản chỉ dẫn gốc của giảng viên trong repo, nên provenance là xác nhận của chủ dự án. Kết quả chỉ áp dụng corpus title cục bộ này, không phải toàn bộ GIANT.
 - **Config lock:** SHA-256 `605bc4329a2d442a995d03330157dabf1adc723f0cfd701fa6be2869a718ca57`.
-- **Môi trường:** Docker service `lsa`, Python 3.13.18, NumPy 2.4.6, ARM64 (`aarch64`), 8 CPU nhìn thấy; không đặt quota CPU/memory riêng trong cgroup.
+- **Môi trường:** Docker service `lsa`, Python 3.13.18, NumPy 2.4.6, ARM64 (`aarch64`), 8 CPU nhìn thấy; không đặt quota CPU/memory riêng trong cgroup. Model CPU cụ thể không được profile.
+- **Giao thức nhãn:** qrels một người chấm đã được AMEND trước khi tạo test pool theo [`Phụ lục qrels v1.0`](../proposal/Phu_luc_giao_thuc_qrels_v1.0.md), các bản v1.1/v1.2 và [CHANGELOG](../proposal/CHANGELOG.md). Trạng thái này là sai khác có chủ ý với v6 hai annotator; `rel_rater2` trống, không có agreement. Chủ dự án xác nhận đúng hash qrels test lúc `2026-12-19T04:30:27Z`, sau metrics; biên nhận local không backdate. Vì vậy kết quả là conditional/owner-ratified-after-results, không được mô tả là đã có phê duyệt tường minh hash trước metrics.
 - **Giới hạn nhãn:** một người gán nhãn; `lsa-reviewer-2` chỉ audit read-only. Không có nhãn người chấm thứ hai hay inter-annotator agreement. Các kết quả chỉ áp dụng cho corpus, query set, Pool A và qrels ở trên.
 - Các số dưới đây lấy từ audit/checksum và output đã lưu; không tạo nhãn, thay query, đổi `k` hay dùng test để chọn tham số.
 
@@ -28,7 +29,7 @@
 | Tài liệu có vector TF-IDF bằng 0 / feature count / `nnz` | 779 / 21.559 / 341.488 | Matrix CSR float32, shape `39.021 × 21.559` |
 | Độ chính xác parser title / ngôn ngữ và độ dài title | Chưa đo | Không có gold parser; việc kiểm tra nhãn gold đã được chủ dự án yêu cầu bỏ qua. Không suy ra chất lượng trích xuất từ coverage |
 
-Kiểm kê G1 ghi nhận 39.816 title ứng viên từ các bản ghi style 0; corpus deduplicate theo DOI còn 39.800 title. Parser status trong corpus được chọn: 37.371 `parse_ok`, 2.429 `recovered`, 705 `missing_or_failed`. Không diễn giải các trạng thái parse thành độ chính xác title.
+Kiểm kê G1 ghi nhận 39.816 title ứng viên từ các bản ghi style 0; corpus deduplicate theo DOI còn 39.800 title. Đề cương v6 có con số sơ bộ 39.765 DOI có title, chênh 35; hai cách trích/định nghĩa chưa được đối chiếu đầy đủ nên giữ là sai khác chưa giải quyết, không âm thầm thay số trong v6. Parser status trong corpus được chọn: 37.371 `parse_ok`, 2.429 `recovered`, 705 `missing_or_failed`; không diễn giải trạng thái parse thành độ chính xác title. Xem [audit title G1](G1-title-audit.md).
 
 ## Bảng B — Độ nhạy k trên development
 
@@ -48,8 +49,8 @@ Qrels frozen có 585 cặp: 428 nhãn 0, 39 nhãn 1, 62 nhãn 2, 56 nhãn U; `re
 
 | Cấu hình | k | nDCG@10 ↑ | P@5 ↑ | MRR@10 ↑ | Thời gian dựng offline đã đo | Online nóng p50 / p95 mỗi query |
 |---|---:|---:|---:|---:|---|---:|
-| E1_T0 — Title TF-IDF | — | 0,7442 | 0,6000 | 0,7071 | Offline theo các profile bên dưới: tổng tham chiếu ≈701,505 s | 2,423 / 4,345 ms |
-| E1_T1 — Title LSA | 50 | 0,1564 | 0,1429 | 0,3214 | Offline theo các profile bên dưới: tổng tham chiếu ≈701,505 s | 3,845 / 8,438 ms |
+| E1_T0 — Title TF-IDF | — | 0,7442 | 0,6000 | 0,7071 | G1 audit/title + corpus/title + TF-IDF ≈700,940 s | 2,423 / 4,345 ms |
+| E1_T1 — Title LSA | 50 | 0,1564 | 0,1429 | 0,3214 | Các bước chung + SVD k=50 ≈701,505 s | 3,845 / 8,438 ms |
 
 Δ nDCG@10 (LSA−TF-IDF) = −0,5878; median Δ = −0,5540; thắng/hòa/thua của LSA = 1/0/6. CI bootstrap ghép cặp 95% `[−0,8128; −0,3236]` (10.000 lần, seed 42, lấy mẫu theo cụm `information_need_id`). Kết quả chưa hỗ trợ H1 theo ngưỡng v6; không khái quát ngoài dữ liệu và qrels này.
 
@@ -67,15 +68,15 @@ Ba dòng U là kịch bản độ nhạy đồng nhất trên cùng 30 query, kh
 
 ## Bảng C4 — Bộ nhớ và độ trễ
 
-| Run/profile | CSR TF-IDF bytes | Embedding bytes | SVD components bytes | Peak RSS tiến trình | Online p50 / p95 |
+| Run/profile | CSR arrays `nbytes` | Embedding array `nbytes` | Components array `nbytes` | Peak RSS tiến trình | Online p50 / p95 |
 |---|---:|---:|---:|---:|---:|
 | E1_T0 / build TF-IDF | 2.887.992 | — | — | 215.945.216 byte (205,94 MiB) | 2,423 / 4,345 ms |
-| E1_T1 / build SVD k=50 | Cùng X: 2.887.992 | 7.804.328 | 4.311.928 | 226.775.040 byte (216,27 MiB) | 3,845 / 8,438 ms |
+| E1_T1 / build SVD k=50 | Cùng X: 2.887.992 | 7.804.200 | 4.311.800 | 226.775.040 byte (216,27 MiB) | 3,845 / 8,438 ms |
 | Audit CSV + title parser G1, một process | — | — | — | 74.842.112 byte (71,38 MiB) | — |
 | Corpus/title profile | — | — | — | 268.255.232 byte (255,83 MiB) | — |
 | Benchmark online, cả hai hệ thống nạp trong cùng process | — | — | — | 196.132.864 byte (187,05 MiB) | Theo hàng hệ thống phía trên |
 
-Dense embedding + components chiếm 12.116.256 byte, khoảng 4,20× CSR ở biểu diễn lưu đã đo. Peak RSS là mức cao nhất của từng tiến trình riêng, gồm Python/thư viện; không phải RAM chỉ riêng model. Online đo 5 warm-up và 30 lượt/query trên 40 query, gồm diagnostics/tokenize, transform, scoring, Top-10; đã khớp 80/80 Top-10 đã lưu. Không gồm thời gian nạp model/index khi khởi động. Benchmark nóng không đại diện cho latency trên phần cứng khác.
+Dense embedding + components chiếm `array.nbytes` 12.116.000 byte, khoảng 4,1953× CSR. File `.npy` lần lượt là 7.804.328 và 4.311.928 byte, mỗi file lớn hơn `array.nbytes` 128 byte do header; không dùng file size để so với CSR array bytes. Peak RSS là mức cao nhất của từng tiến trình riêng, gồm Python/thư viện; không phải RAM chỉ riêng model. Online đo 5 warm-up và 30 lượt/query trên 40 query, gồm diagnostics/tokenize, transform, scoring, Top-10; p50/p95 trong bảng là percentile trên toàn bộ 1.200 lượt đo mỗi hệ thống; trung vị p50/p95 theo query lần lượt là TF-IDF 2,382/3,910 ms và LSA 3,844/6,539 ms. Top-10 khớp 80/80 run đã lưu. Không gồm thời gian nạp model/index lúc khởi động; model CPU cụ thể không được ghi, nên benchmark chỉ mô tả môi trường Docker hiện tại.
 
 ## Bảng D — Chất lượng theo nhóm test
 
@@ -91,14 +92,14 @@ Chỉ có 7 complete-case; L/P/S có lần lượt 2/1/4 query. Bảng không d�
 
 Coverage là tỷ lệ feature do analyzer tạo ra có trong vocabulary; đây không phải bằng chứng về tài liệu liên quan.
 
-| Nhóm test | Query | Unigram OOV / tổng (coverage) | Feature OOV / tổng (coverage) | TF-IDF bằng 0 | LSA bằng 0 |
-|---|---:|---:|---:|---:|---:|
-| L — Lexical | 10 | 0/22 (1,0000) | 0/22 (1,0000) | 0/10 | 0/10 |
-| P — Paraphrase | 10 | 5/113 (0,9558) | 5/113 (0,9558) | 0/10 | 0/10 |
-| S — Specialized | 10 | 2/68 (0,9706) | 2/68 (0,9706) | 0/10 | 0/10 |
-| **Tổng test** | **30** | **7/203 (0,9655)** | **7/203 (0,9655)** | **0/30** | **0/30** |
+| Nhóm test | Query | Unigram OOV / tổng (coverage) | Unique unigram OOV / tổng (coverage) | Feature OOV / tổng (coverage) | TF-IDF bằng 0 | LSA bằng 0 |
+|---|---:|---:|---:|---:|---:|---:|
+| L — Lexical | 10 | 0/22 (1,0000) | 0/22 (1,0000) | 0/22 (1,0000) | 0/10 | 0/10 |
+| P — Paraphrase | 10 | 5/113 (0,9558) | 5/112 (0,9554) | 5/113 (0,9558) | 0/10 | 0/10 |
+| S — Specialized | 10 | 2/68 (0,9706) | 2/68 (0,9706) | 2/68 (0,9706) | 0/10 | 0/10 |
+| **Tổng test** | **30** | **7/203 (0,9655)** | **7/202 (0,9653)** | **7/203 (0,9655)** | **0/30** | **0/30** |
 
-Trên cả development + test, có 7/272 unigram/feature OOV, coverage 0,9743; trung bình feature coverage theo query 0,9795 và thấp nhất 0,8333. Cả 7 token OOV thuộc test P/S. Không dùng OOV hay vector khác 0 làm bằng chứng relevance.
+Trên cả development + test, có 7/272 unigram/feature OOV (coverage 0,9743), 7/269 unique unigram OOV (0,9740); trung bình feature coverage theo query 0,9795 và thấp nhất 0,8333. Cả 7 token OOV thuộc test P/S. Không dùng OOV hay vector khác 0 làm bằng chứng relevance.
 
 ## Bảng E — Trường hợp thắng/thua và Top-5
 
@@ -125,12 +126,14 @@ OOV được đếm bằng analyzer của vectorizer đã khóa và vocabulary h
 | Build SVD/LSA k=50 từ matrix đã có | 0,565 s | 0,250 s | 226.775.040 byte (216,27 MiB) |
 | Online nóng, model/index đã nạp | Không đo bước nạp | — | 196.132.864 byte (187,05 MiB) |
 
-G1 audit + parser title mất 407,567 s; đây là lần đo riêng với output profile riêng, đối soát 14/14 file, 63.364.642 dòng, hash khớp manifest, title parser PASS count reconcile với full CSV audit. Corpus build profile dùng sẵn `title_audit.csv`/`doi_audit.csv` và quét fallback; TF-IDF/SVD cũng được dựng trong profile riêng nhưng hash/config khớp lock. Cộng thời gian bốn profile G1 audit/title + corpus/title + TF-IDF + SVD cho một tổng tham chiếu khoảng **701,505 s (11 phút 42 giây)**; đây là tổng số đo các giai đoạn riêng, không phải thời gian của một lệnh duy nhất. **M-10 đã hoàn tất** theo các giai đoạn offline đã đo. Online p50/p95 là end-to-end cho một query đã nạp model/index, gồm diagnostics/tokenize, transform, scoring và Top-10; cold-start/nạp model/index chưa đo. Peak RSS gồm runtime/thư viện.
+G1 audit + parser title mất 407,567 s; đây là lần đo riêng với output profile riêng, đối soát 14/14 file, 63.364.642 dòng, hash khớp manifest, title parser count reconcile với full CSV audit. Corpus build profile dùng sẵn `title_audit.csv`/`doi_audit.csv` và quét fallback; TF-IDF/SVD cũng được dựng trong profile riêng nhưng hash/config khớp lock. Tổng offline tham chiếu cho E1_T0 (G1 audit/title + corpus/title + TF-IDF) là khoảng 700,940 s; với SVD k=50 cho E1_T1 là **701,505 s (11 phút 42 giây)**. Đây là tổng số đo các giai đoạn riêng, không phải thời gian của một lệnh duy nhất. **M-10 đã hoàn tất** theo các giai đoạn offline đã đo. Online p50/p95 là end-to-end cho một query đã nạp model/index, gồm diagnostics/tokenize, transform, scoring và Top-10; cold-start/nạp model/index chưa đo. Peak RSS gồm runtime/thư viện.
 
 ## Nguồn và checksum
 
 - G9 test evidence: [Pool A, qrels, eligibility, metrics](G9-test-pool-current-14-q40-v1.md); qrels frozen SHA-256 `ebe552fe29c7e8ac04626c6516ce28fa7ef377a671bb6e2f239a0b334921aa34`.
+- Ratification local: `data_processed/g9_test_pool_current_14_q40_v1/qrels_frozen/qrels_owner_ratification_after_metrics_2026-12-19.json`, SHA-256 `e3868ca84b47548c24eeda9db8051ecf2c748c235eb1aa269cb890a53faf7a0c`; qrels/metrics data vẫn local và không commit.
 - G1 CSV/title audit: [CSV](G1-csv-audit.md), [title](G1-title-audit.md).
+- Protocol qrels một người đã được AMEND trước G7 theo [phụ lục chính thức](../proposal/Phu_luc_giao_thuc_qrels_v1.0.md) và các bản biểu mẫu v1.1/v1.2; xem [G7 review](../proposal_reviews/G7_review.md). Đây là protocol ngoại lệ so với yêu cầu hai annotator trong file v6, không phải tương đương hai người chấm.
 - Query diagnostics summary local: SHA-256 `ca0206211b49f63069790ea2b40689277029eadc04c5519674b1173f7b2d8cc2`; manifest `dfbdf2bc1506842ccd3b92eec5b231d9117bcc3bd99d5c33cd3db13e64529183`.
 - Online benchmark summary local: SHA-256 `2bcd3fc609b4f5b8c83010e8a135da3dcec0ecd4421166e247a3520dae24d2f6`; manifest `9d3af101845427a46df326940a238cba69486a48dfd36d3a86b45760a17b4c28`.
 - Corpus / TF-IDF / SVD profile summary SHA-256 lần lượt: `0d30319f438e72da0375b7232d4591a89ecb18cea07a9f733d45c797531ef579`, `d65e79a0e0af96bb309fc9a3a1d5b0b1e3e89a772fdb9f6365538263f9e683bb`, `2b72e14d9dc91244c30c4de93a065f567e9ec39f168d23c469049f95aa14c55c`.
@@ -141,5 +144,5 @@ G1 audit + parser title mất 407,567 s; đây là lần đo riêng với output
 ## Tiến độ G10
 
 - **Đã có bằng chứng:** M-01–M-14. Bảng A/A0/B/C1/C3/C4/D/D2/E nằm trong tài liệu này.
-- **Còn mở:** REV-G10-01/02 (review độc lập); G9 review độc lập vẫn BLOCK.
+- **Review:** REV-G10-01/02 hoàn tất; reviewer độc lập duyệt có ghi chú. Xem [G10 review](../proposal_reviews/G10_review.md). G9 cũng được reviewer duyệt có ghi chú; các giới hạn còn lại được nêu trong biên bản review.
 - **Phạm vi:** kết quả thắng/thua mô tả đúng qrels đã khóa. Không có đủ hơn một trường hợp LSA thắng để lập 3–5 ví dụ thắng; ghi rõ thiếu mẫu thay vì bổ sung truy vấn/nhãn hoặc chọn từ test theo kết quả.

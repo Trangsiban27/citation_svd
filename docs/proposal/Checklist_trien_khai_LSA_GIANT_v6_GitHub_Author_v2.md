@@ -26,8 +26,8 @@
 | G6. Top-K + baseline | P0 | [Điền] | `E1_T0`/`E1_T1` trả kết quả trên cùng corpus | Chưa | Chưa | Chưa |
 | G7. Query set + qrels development | P1 | [Điền] | 10 dev + 30 test được khóa; pool development gán nhãn | Chưa | Chưa | Chưa |
 | G8. Chọn k, khóa test | P1 | [Điền] | Chọn k bằng dev; config lock và run IDs | Chưa | Chưa | Chưa |
-| G9. Chạy test và gán nhãn | P1 | Trangsiban27 | Pool A, qrels test, trạng thái mọi query được ghi | Đã chạy; chờ review độc lập | BLOCK tạm thời | `11016e4`, `cac323b` (đã push main) |
-| G10. Metrics, robustness, hiệu năng | P1 | Trangsiban27 | nDCG/P@5/MRR, CI, U scenarios, OOV, RAM/latency, bảng kết quả | M-01–M-14 xong; review độc lập còn mở | Chưa rà | `cac323b`, `091f28f`, `618eb85`, `990c2d8`, `ccd45d7`, `56fbf36`, `eedcb71`, `b0df791` (đã push main) |
+| G9. Chạy test và gán nhãn | P1 | Trangsiban27 | Pool A, qrels test, trạng thái mọi query được ghi | Review độc lập hoàn tất; duyệt có ghi chú, qrels được owner ratify sau metrics | PASS có ghi chú về thời điểm ratification | `11016e4`, `cac323b`, `9212477` và commit review bên dưới |
+| G10. Metrics, robustness, hiệu năng | P1 | Trangsiban27 | nDCG/P@5/MRR, CI, U scenarios, OOV, RAM/latency, bảng kết quả | M-01–M-14 và review độc lập hoàn tất; duyệt có ghi chú | PASS có giới hạn mẫu đo | `cac323b`, `091f28f`, `618eb85`, `990c2d8`, `ccd45d7`, `56fbf36`, `eedcb71`, `b0df791` và commit review bên dưới |
 | G11. Đối chứng mở rộng E3/E4/BM25 | P2 | [Điền] | Chỉ thực hiện khi E1/E2 hoàn tất, có nhãn riêng | Chưa | Chưa | Chưa |
 | G12. Báo cáo và nghiệm thu | P0/P1 | [Điền] | Kết quả thật, truy vết và tài liệu tham khảo chính xác | Chưa | Chưa | Chưa |
 
@@ -459,18 +459,18 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 ## G9 — Test chính E1, pooling, qrels và trạng thái truy vấn (§6.2.2–6.2.3)
 
-**Bằng chứng hiện có:** [Pool A, qrels frozen, audit, eligibility và metrics](../evidence/G9-test-pool-current-14-q40-v1.md); 585 cặp. Qrels `qrels_test_current_14_q40_v1_2026-12-19`, SHA-256 `ebe552fe29c7e8ac04626c6516ce28fa7ef377a671bb6e2f239a0b334921aa34`. Chủ dự án trả lời “Tiếp tục” sau khi được báo checksum và eligibility; chỉ dẫn được hiểu là cho phép đóng băng và tính metrics, không ghi thành câu “duyệt” tường minh. G9 review độc lập còn chờ.
+**Bằng chứng hiện có:** [Pool A, qrels frozen, audit, eligibility và metrics](../evidence/G9-test-pool-current-14-q40-v1.md); 585 cặp. Qrels `qrels_test_current_14_q40_v1_2026-12-19`, SHA-256 `ebe552fe29c7e8ac04626c6516ce28fa7ef377a671bb6e2f239a0b334921aa34`. Freeze ban đầu diễn giải “Tiếp tục” là chỉ dẫn cho phép; chủ dự án xác nhận tường minh đúng hash lúc 2026-12-19 04:30:27 UTC, sau metrics summary lúc 01:06:10 UTC. Biên nhận bổ sung có checksum trong evidence; xác nhận không ghi lùi ngày và không được xem là phê duyệt trước metrics. Reviewer độc lập duyệt có ghi chú; chi tiết tại [G9 review](../proposal_reviews/G9_review.md).
 
 **Tiến độ owner review:** 585/585 nhãn đã lưu; `lsa-reviewer-2` audit read-only đủ 585 (546 `no_issue`, 37 `insufficient_evidence`, 2 `owner_review_needed`). Theo chỉ dẫn chủ dự án, 39/39 outcome bị gắn cờ đã đổi sang `U`, có change log và owner response. Qrels đã đóng băng và metrics đã chạy; 7/30 query complete-case, thấp hơn ngưỡng H1 24/30. Kết quả và giới hạn ở bằng chứng G9.
 
 - [x] **TE-01 [P1]** Chạy đúng 30 test query với `E1_T0/E1_T1` đã khóa k=50, không đổi corpus, tokenizer, IDF, seed hoặc tie-break. 600 dòng Top-10; cấu hình và hash ở [bằng chứng G9](../evidence/G9-test-pool-current-14-q40-v1.md).
 - [x] **TE-02 [P1]** Tạo Pool A từ union Top-10 của `E1_T0` và `E1_T1_k50` theo DOI; pool có 585 cặp duy nhất, đủ 30 query.
 - [x] **TE-03 [P1]** Gộp DOI trùng trong pool và giữ 600 `source_run_id/source_rank` rows để audit; ranking, DOI và mapping chỉ lưu local, không commit.
-- [x] **TE-04 [P1]** Theo `QREL-ONE-HUMAN-AUDIT-v1.2`: chủ dự án gán nhãn mù duy nhất, `rel_rater2` để trống; audit read-only ghi log riêng; qrels đã frozen trước metrics. Chỉ dẫn “Tiếp tục” được ghi là căn cứ được diễn giải để đóng băng, không phải câu “duyệt” tường minh. Công bố giới hạn không có agreement/rationale từng dòng; bản dịch title không tính là chứng cứ.
+- [x] **TE-04 [P1]** Theo `QREL-ONE-HUMAN-AUDIT-v1.2`: chủ dự án gán nhãn mù duy nhất, `rel_rater2` để trống; audit read-only ghi log riêng. Metrics chạy trên hash qrels frozen; xác nhận tường minh đúng hash được chủ dự án gửi sau metrics và được ghi thành ratification bổ sung, không backdate. Kết quả được báo là conditional/owner-ratified-after-results; công bố không có agreement/rationale từng dòng và bản dịch title không là chứng cứ.
 - [x] **TE-05 [P1]** Tạo `evaluation_eligibility.csv` cho đủ 30 test query với `empty_pool`, `missing_label`, `unresolved_u`, `complete_case`; chi tiết trong evidence G9.
 - [x] **TE-06 [P1]** Không có `missing_label`: 585/585 pool pairs có judgment hợp lệ; chưa có giá trị thiếu nào bị coi là 0.
 - [x] **TE-07 [P1]** IDCG=0 được quy ước nDCG=0; số query IDCG=0: complete-case 0, `U→0` 9, `U→1` 0, `U→2` 0.
-- [ ] **TE-08 [P1]** Với một mô hình trả kết quả rỗng nhưng **pool chung có kết quả** và query hợp lệ, mô hình đó nhận điểm truy xuất 0.
+- [x] **TE-08 [P1 — N/A, điều kiện không phát sinh]** Không có mô hình trả kết quả rỗng trên query hợp lệ có pool chung: cả hai run đều có 10/10 kết quả cho 30 query. Vì vậy không có trường hợp để thực thi quy tắc điểm 0; không suy diễn rằng nhánh xử lý empty-run đã được thực nghiệm.
 - [x] **TE-09 [P1]** Ghi `empty_pool=0/30`; cả 30 query đều có kết quả/pool, nên không query nào bị loại vì empty pool.
 - [x] **TE-10 [P1]** Báo pooled nDCG trên cùng 7 query `complete_case` cho hai mô hình; nDCG@10 lần lượt 0,7442 (TF-IDF) và 0,1564 (LSA k=50).
 - [x] **TE-11 [P1]** Tính ba kịch bản đồng nhất `U→0/1/2` trên cùng 30 query và cùng cặp query–DOI cho cả hai mô hình; kết quả và CI ở bằng chứng G9.
@@ -479,14 +479,14 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 ### Rà soát bắt buộc sau G9 — kiểm soát tính phù hợp của đề cương
 
-- [ ] **REV-G9-01 [P0]** Đối chiếu đề cương hiện hành (§6.2, §6.4) với kết quả **đã có bằng chứng**: Tính đầy đủ qrels test, 30 query, U/empty_pool, nguồn nhãn và việc giữ nguyên thứ hạng/config đã khóa. Ghi sai khác, rủi ro và ảnh hưởng tới giai đoạn kế tiếp.
-- [ ] **REV-G9-02 [P0]** Lập `docs/proposal_reviews/G9_review.md`, chọn `KEEP / AMEND / BLOCK`; Ghi mọi khác biệt so với giao thức. Không sửa ngược phương pháp chính sau khi xem test; đưa đề xuất mới vào posthoc. Nếu cần sửa, tạo phiên bản đề cương mới và cập nhật changelog; commit/push task rà soát như mọi task khác.
+- [x] **REV-G9-01 [P0]** Reviewer `lsa-reviewer-2` đã đối chiếu §6.2/§6.4, qrels, 30 query, U/empty_pool, nguồn nhãn, ranking/config, hash và metrics ở chế độ read-only. Ghi chú gồm mức độc lập giới hạn, ratification sau metrics, parser gold chưa xác nhận, phạm vi dữ liệu theo xác nhận owner và chênh 39.765/39.800.
+- [x] **REV-G9-02 [P0]** Lập [G9 review](../proposal_reviews/G9_review.md), quyết định `KEEP` (reviewer: approve with notes). Không đổi phương pháp, qrels, nhãn, metrics, H1 hoặc ngưỡng sau test; ghi rõ owner-ratified-after-results.
 
-**Gate G9:** Thứ hạng test bất biến, qrels đã khóa và metrics có bằng chứng. Kết quả không hỗ trợ H1; review G9 độc lập và đồng bộ commit/checklist còn chờ trước khi đóng gate.
+**Gate G9:** PASS có ghi chú. Ranking, qrels và metrics được giữ nguyên; reviewer xác nhận tính nhất quán kỹ thuật. Báo cáo phải ghi rõ owner ratify hash sau metrics, chỉ 7/30 complete-case, phương pháp một người gán nhãn, parser gold chưa xác nhận và phạm vi corpus cục bộ. Kết quả không hỗ trợ H1.
 
 ## G10 — Metrics, thống kê, độ nhạy, OOV và hiệu năng (§6.3–6.4)
 
-**Bằng chứng metrics/coverage/hiệu năng và bảng A/A0/B/C1/C3/C4/D/D2/E:** [G10 E1 trên 40 query đã khóa](../evidence/G10-metrics-performance-current-14-q40-v1.md). Các output chi tiết giữ local. Review G10 độc lập chưa thực hiện.
+**Bằng chứng metrics/coverage/hiệu năng và bảng A/A0/B/C1/C3/C4/D/D2/E:** [G10 E1 trên 40 query đã khóa](../evidence/G10-metrics-performance-current-14-q40-v1.md). Các output chi tiết giữ local. Reviewer `lsa-reviewer-2` đã rà read-only và duyệt có ghi chú; biên bản tại [G10 review](../proposal_reviews/G10_review.md).
 
 - [x] **M-01 [P1]** Tính `DCG@10`, `IDCG@10` từ toàn Pool A dưới cùng kịch bản và pooled nDCG; IDCG=0 được quy ước nDCG=0.
 - [x] **M-02 [P1]** Tính `P@5` theo nhãn 1/2 là liên quan và `MRR@10` theo thứ hạng kết quả liên quan đầu tiên.
@@ -497,19 +497,19 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **M-07 [P1]** Đối chiếu H1 nội bộ v6: 7/30 complete-case; CI complete-case Δ `[-0,8128; -0,3236]`; các Δ U đều âm và trải `0,2222` > `0,02`.
 - [x] **M-08 [P1]** Không đạt tiêu chí H1; kết luận “chưa đủ bằng chứng hỗ trợ H1”, không tuyên bố LSA thắng.
 - [x] **M-09 [P1]** Báo OOV/coverage và vector query 0 cho 40 query và L/P/S. 7/272 unigram và 7/272 feature là OOV; 0/40 TF-IDF-zero, 0/40 LSA-zero. Chi tiết theo split/category ở G10 evidence.
-- [x] **M-10 [P1]** Báo thời gian offline đọc/parser/TF-IDF/SVD/lưu index và online end-to-end. G1 audit+title parser 407,567 s; corpus/title 292,644 s; TF-IDF 0,729 s; SVD 0,565 s. Tổng tham chiếu các profile riêng ≈701,505 s. Online hot-query end-to-end đã có ở M-11; cold-start chưa đo và được ghi là giới hạn.
+- [x] **M-10 [P1]** Báo thời gian offline đọc/parser/TF-IDF/SVD/lưu index và online end-to-end. G1 audit+title parser 407,567 s; corpus/title 292,644 s; TF-IDF 0,729 s; SVD 0,565 s. Tổng tham chiếu các profile riêng: E1_T0 ≈700,940 s; E1_T1 ≈701,505 s. Online hot-query end-to-end đã có ở M-11; cold-start chưa đo và được ghi là giới hạn.
 - [x] **M-11 [P1]** Đo online p50/p95 trên cùng 40 query, 5 warm-up và 30 lần lặp/query; lưu CPU/RAM, dtype và điều kiện Docker. Top-10 profile khớp 80/80 run gốc.
-- [x] **M-12 [P1]** Đo CSR TF-IDF `2.887.992` byte so với embedding dense + components `12.116.256` byte và peak RSS riêng cho corpus/TF-IDF/SVD/online. LSA không tiết kiệm bộ nhớ ở biểu diễn đã đo; giới hạn phạm vi peak RSS nêu trong G10 evidence.
+- [x] **M-12 [P1]** Đo CSR TF-IDF array `2.887.992` byte so với embedding+components `array.nbytes=12.116.000` byte; tách riêng header file `.npy`; đo peak RSS cho corpus/TF-IDF/SVD/online. LSA dùng nhiều byte array hơn CSR trong cấu hình đã đo; giới hạn phạm vi peak RSS nêu trong G10 evidence.
 - [x] **M-13 [P1]** Tạo các bảng kết quả v6: A/A0 (data), B (dev k), C1 (test), C3 (U/pool), C4 (RAM/latency), D/D2 (L/P/S và OOV), E (Top-5 & lỗi); đánh dấu rõ các mục chưa đo/chưa chạy.
 - [x] **M-14 [P1]** Phân tích các trường hợp LSA thắng/thua trên nhãn và từ khóa/title đã lưu. Chỉ có 1/7 complete-case là LSA thắng và 6 thua, nên không đủ 3–5 ví dụ thắng; báo đúng số trường hợp, không chọn thêm nhãn/truy vấn.
 
 
 ### Rà soát bắt buộc sau G10 — kiểm soát tính phù hợp của đề cương
 
-- [ ] **REV-G10-01 [P0]** Đối chiếu đề cương hiện hành (§6.3–6.5, §7) với kết quả **đã có bằng chứng**: nDCG/P@5/MRR, CI/nhãn U, biến động pooled nDCG, OOV, bộ nhớ sparse/dense, độ trễ và số mẫu thực. Ghi sai khác, rủi ro và ảnh hưởng tới giai đoạn kế tiếp.
-- [ ] **REV-G10-02 [P0]** Lập `docs/proposal_reviews/G10_review.md`, chọn `KEEP / AMEND / BLOCK`; Chỉ điều chỉnh cách trình bày/giới hạn kết luận theo số đo; thay phương pháp đánh giá sau test phải được gọi posthoc. Nếu cần sửa, tạo phiên bản đề cương mới và cập nhật changelog; commit/push task rà soát như mọi task khác.
+- [x] **REV-G10-01 [P0]** Reviewer `lsa-reviewer-2` đã đối chiếu §6.3–6.5/§7, metrics, CI, kịch bản U, coverage, RAM, latency và mẫu số; ghi rõ cỡ development nhỏ, kết quả H1, giới hạn parser/corpus, CPU và cold-start.
+- [x] **REV-G10-02 [P0]** Lập [G10 review](../proposal_reviews/G10_review.md), quyết định `KEEP` (reviewer: approve with notes). Không thay phương pháp hoặc kết quả sau test; giữ nguyên giới hạn trong diễn giải.
 
-**Gate G10:** Có số đo thật, CI và mẫu số minh bạch, chất lượng và chi phí báo riêng, phát hiện được cả kết quả bất lợi cho LSA. Ngoài đầu ra chuyên môn, bắt buộc hoàn thành review đề cương và đồng bộ commit của giai đoạn.
+**Gate G10:** PASS có ghi chú. M-01–M-14 có bằng chứng và review độc lập hoàn tất. Kết quả chỉ mô tả corpus/query/pool hiện hành; không tuyên bố H1 được hỗ trợ. Giữ công khai giới hạn cỡ mẫu development, parser gold, phạm vi 14 file, thời gian cold-start và cấu hình phần cứng.
 
 ## G11 — Đối chứng mở rộng, chỉ thực hiện khi E1/E2 xong (§5.8, §6.2.4)
 
@@ -620,8 +620,8 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 | G6 | `docs/proposal_reviews/G6_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G7 | `docs/proposal_reviews/G7_review.md` | AMEND; gate đã PASS, qrels frozen; G8 đang chạy development | v6 + phụ lục `QREL-ONE-HUMAN-AUDIT-v1.2` | `695f0aa`, `da7a772`, `a77471e`, `1afa3da`, `9ee0fe4`, `74da6c9`, `c03fdb1`, `fd39bd6`, `0e620be`, `e004ce8`, `f587b40`, `337233a`, `cd1ed1e`, `9d74ffc`, `528773a`, `516c75a`, `ee86419` (đã push main) | Trangsiban27 |
 | G8 | `docs/proposal_reviews/G8_review.md` | KEEP; gate PASS, khóa k=50 trước test; chỉ 2 dev complete-case, lựa chọn k bất ổn | v6, không đổi giả thuyết/ngưỡng | `6f3ef71`, `b4e19af`, `b4cf98a` (đã push main) | Trangsiban27 |
-| G9 | `docs/proposal_reviews/G9_review.md` | BLOCK tạm thời; bản dự thảo chờ kiểm tra độc lập | v6, không đổi RQ2/H1/metrics/ngưỡng | `11016e4`, `cac323b`, `9212477` (mã/evidence, đã push main) | Chưa xác nhận |
-| G10 | `docs/proposal_reviews/G10_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
+| G9 | `docs/proposal_reviews/G9_review.md` | KEEP; reviewer độc lập duyệt có ghi chú; owner ratify qrels sau metrics | v6 + AMEND qrels đã ban hành; không đổi RQ2/H1/metrics/ngưỡng | `11016e4`, `cac323b`, `9212477` và commit review này | `lsa-reviewer-2` (independence=limited) |
+| G10 | `docs/proposal_reviews/G10_review.md` | KEEP; reviewer độc lập duyệt có ghi chú | v6, không đổi phương pháp/metrics/ngưỡng | Các commit đo G10 và commit review này | `lsa-reviewer-2` (independence=limited) |
 | G11 | `docs/proposal_reviews/G11_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 | G12 | `docs/proposal_reviews/G12_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
 
