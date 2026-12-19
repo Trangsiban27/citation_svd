@@ -103,7 +103,9 @@ Các lệnh truy vấn chỉ đọc model/index và không tạo relevance label
 - **Chưa có:** parser gold và accuracy/CI parser; do đó RQ1/chất lượng parser chưa kết luận.
 - **RPT-13:** manifest/config/hash/paths và lệnh đã được lập ở phụ lục này; việc phân phối artifact local vẫn phụ thuộc quyền truy cập repo data và quy tắc không commit qrels/mapping.
 
-## 8. Hướng dẫn chạy lại RPT-14
+## 8. Quy trình RPT-14 (đang bỏ qua)
+
+**Trạng thái ngày 19/12/2026:** Chủ dự án yêu cầu bỏ qua lượt replay. RPT-14 chưa nghiệm thu, chưa có xác minh tái lập độc lập và không được đánh dấu hoàn thành. Các bước dưới đây chỉ được giữ làm hướng dẫn dự phòng nếu sau này chủ dự án muốn thực hiện; chúng không phải bằng chứng đã chạy.
 
 RPT-14 là một lượt tái lập có kiểm soát trên máy người khác: dựng image Docker từ code trong Git, chạy một query development đã có kết quả tham chiếu, chạy lại ví dụ TF-IDF/SVD toy và đối chiếu bảng test đã khóa. Đây không phải chạy lại ranking/evaluator trên test, chọn lại `k`, hay tạo/chỉnh relevance label.
 

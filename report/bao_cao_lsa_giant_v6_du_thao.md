@@ -248,7 +248,7 @@ Các quartile trên là SJR năm 2025 được xem trong hồ sơ tạp chí; kh
 | RPT-07 | Chưa đạt | Parser gold và accuracy/CI chưa có theo chỉ dẫn chủ dự án |
 | RPT-08–12 | Có nội dung dự thảo | Metrics, U, pooling, limitations, tài liệu tham khảo và kết luận đúng số liệu |
 | RPT-13 | Một phần | Có [phụ lục tái lập](phu_luc_tai_lap_G12.md) với manifest/hash/config/lệnh; qrels, mapping, data/output chi tiết vẫn local theo quy tắc dự án |
-| RPT-14 | Chưa nghiệm thu | Chưa có người khác chạy lại truy vấn từ môi trường clean và đối chiếu đầu ra |
+| RPT-14 | Chưa nghiệm thu | Chủ dự án yêu cầu bỏ qua lượt replay; chưa xác minh khả năng tái lập độc lập |
 | RPT-15 | Đã review bản nháp | Reviewer độc lập đã rà diễn đạt, nguồn và phân biệt trạng thái; xem [`G12 draft review`](../docs/proposal_reviews/G12_draft_review.md). Vẫn cần review nghiệm thu sau khi hoàn tất các mục còn lại. |
 
-G12 chưa đóng. G11 đang tạm hoãn theo quyết định của chủ dự án để ưu tiên tái lập pipeline chính; đây chưa phải quyết định `SKIP_OPTIONAL`. RPT-14 cần người khác chạy và ghi biên bản theo phụ lục. RPT-07 vẫn chưa có parser gold theo chỉ dẫn chủ dự án; review nghiệm thu G12 chỉ thực hiện sau khi các điều kiện còn lại được xử lý hoặc giới hạn được công bố rõ.
+G12 chưa đóng. G11 đang tạm hoãn theo quyết định của chủ dự án để ưu tiên pipeline chính; đây chưa phải quyết định `SKIP_OPTIONAL`. Chủ dự án yêu cầu bỏ qua lượt replay RPT-14, nên khả năng tái lập độc lập chưa được xác minh và phải được nêu là giới hạn. RPT-07 chưa có parser gold theo chỉ dẫn chủ dự án; RPT-13 và review nghiệm thu G12 còn mở.

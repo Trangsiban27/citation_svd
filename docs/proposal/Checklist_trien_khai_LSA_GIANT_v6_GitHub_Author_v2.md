@@ -29,7 +29,7 @@
 | G9. Chạy test và gán nhãn | P1 | Trangsiban27 | Pool A, qrels test, trạng thái mọi query được ghi | Review độc lập hoàn tất; duyệt có ghi chú, qrels được owner ratify sau metrics | PASS có ghi chú về thời điểm ratification | `11016e4`, `cac323b`, `9212477`, `e1c80da` (đã push main) |
 | G10. Metrics, robustness, hiệu năng | P1 | Trangsiban27 | nDCG/P@5/MRR, CI, U scenarios, OOV, RAM/latency, bảng kết quả | M-01–M-14 và review độc lập hoàn tất; duyệt có ghi chú | PASS có giới hạn mẫu đo | `cac323b`, `091f28f`, `618eb85`, `990c2d8`, `ccd45d7`, `56fbf36`, `eedcb71`, `b0df791`, `e1c80da` (đã push main) |
 | G11. Đối chứng mở rộng E3/E4/BM25 | P2 | [Điền] | Chỉ thực hiện khi E1/E2 hoàn tất, có nhãn riêng | Tạm hoãn theo quyết định chủ dự án; chưa đóng | Chưa | Chưa |
-| G12. Báo cáo và nghiệm thu | P0/P1 | Trangsiban27 | Kết quả thật, truy vết và tài liệu tham khảo chính xác | Báo cáo/phụ lục đã được review bản nháp; RPT-01–06, 08–12, 15 có nội dung; RPT-07, 13–14 và review cuối còn mở | Chưa nghiệm thu | `0963b7c`, `40fd57a`, `548d3bc` (đã push main) |
+| G12. Báo cáo và nghiệm thu | P0/P1 | Trangsiban27 | Kết quả thật, truy vết và tài liệu tham khảo chính xác | Báo cáo/phụ lục đã được review bản nháp; RPT-01–06, 08–12, 15 có nội dung; RPT-14 được chủ dự án yêu cầu bỏ qua nhưng chưa kiểm chứng; RPT-07, 13 và review cuối còn mở | Chưa nghiệm thu | `0963b7c`, `40fd57a`, `548d3bc` (đã push main) |
 
 **Quy tắc tiến độ:** Chỉ qua mốc tiếp theo khi đầu ra của mốc trước đã được kiểm tra chéo, task rà soát đề cương của giai đoạn đã hoàn tất và các commit liên quan đã được đẩy lên GitHub. Không đưa số liệu khảo sát 14 CSV cục bộ thành kết quả chính thức nếu phần GIANT giảng viên giao chưa được xác nhận.
 
@@ -552,7 +552,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 - [x] **RPT-11 [P1]** Tách bài phương pháp khỏi nguồn GIANT; ghi quartile là SJR 2025 cấp tạp chí/ngành, không thay JCR.
 - [x] **RPT-12 [P0]** Bản dự thảo giữ trạng thái “chưa đo” cho parser gold/cold-start và không thay test bằng số pilot.
 - [ ] **RPT-13 [P1]** Phụ lục manifest/config/seed/hash/mapping/query/qrels/result/log paths đã lập; chưa đạt bàn giao đầy đủ vì qrels, mapping DOI và outputs giữ local, parser gold chưa có, artifact tái lập chưa được cung cấp cho người khác. Xem [phụ lục tái lập](../../report/phu_luc_tai_lap_G12.md).
-- [ ] **RPT-14 [P0]** Người khác trong nhóm có thể chạy lại ít nhất một truy vấn và đối chiếu Top-K, TF-IDF toy, SVD toy và bảng kết quả từ cấu hình đã khóa; thực hiện theo [hướng dẫn replay](../../report/phu_luc_tai_lap_G12.md#8-hướng-dẫn-chạy-lại-rpt-14), lưu biên bản trước khi đánh dấu.
+- [ ] **RPT-14 [P0]** Người khác trong nhóm có thể chạy lại ít nhất một truy vấn và đối chiếu Top-K, TF-IDF toy, SVD toy và bảng kết quả từ cấu hình đã khóa. **Theo quyết định chủ dự án ngày 19/12/2026, lượt replay hiện được bỏ qua; chưa có xác minh tái lập độc lập và không đánh dấu hoàn thành.** Quy trình dự phòng được lưu tại [phụ lục](../../report/phu_luc_tai_lap_G12.md#8-quy-trình-rpt-14-đang-bỏ-qua).
 - [x] **RPT-15 [P1]** Reviewer đã rà bản dự thảo về diễn đạt, nguồn và phân biệt rõ **đề xuất**, **đã chạy**, **đã kiểm chứng**, **không thể kết luận**. Review nghiệm thu cuối còn mở sau khi hoàn thành các mục còn thiếu.
 
 
