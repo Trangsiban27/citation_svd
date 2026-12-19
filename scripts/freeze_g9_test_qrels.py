@@ -1,4 +1,4 @@
-"""Freeze an explicitly owner-approved test qrels draft as a versioned artifact."""
+"""Freeze the owner-directed test qrels draft as a versioned artifact."""
 
 from __future__ import annotations
 
@@ -36,6 +36,7 @@ def freeze_qrels(
     approved_by: str,
     approved_at_utc: str,
     frozen_version: str,
+    approval_time_note: str | None = None,
 ) -> dict[str, Any]:
     draft_path = draft_path.resolve()
     draft_manifest_path = draft_manifest_path.resolve()
@@ -106,8 +107,8 @@ def freeze_qrels(
         "qrels_sha256": sha256_file(qrels_path),
         "approved_by": approved_by,
         "approved_at_utc": approved_at_utc,
-        "approval_time_note": "Timestamp recorded when applying the owner's explicit approval; message arrival time was not separately captured.",
-        "frozen_by": "Codex, at the project owner's explicit direction",
+        "approval_time_note": approval_time_note or "Timestamp recorded when applying the owner's explicit approval; message arrival time was not separately captured.",
+        "frozen_by": "Codex, following the owner's instruction 'Tiếp tục' interpreted as authorization to freeze and proceed",
         "frozen_at_utc": frozen_at,
         "metrics_run": False,
         "test_used_for_k_selection": False,
@@ -124,11 +125,12 @@ def main() -> None:
     parser.add_argument("--expected-draft-sha256", required=True)
     parser.add_argument("--approved-by", required=True)
     parser.add_argument("--approved-at-utc", required=True)
+    parser.add_argument("--approval-time-note")
     parser.add_argument("--frozen-version", default="qrels_test_current_14_q40_v1_2026-12-18")
     args = parser.parse_args()
     result = freeze_qrels(
         args.draft, args.draft_manifest, args.output_dir, args.expected_draft_sha256,
-        args.approved_by, args.approved_at_utc, args.frozen_version,
+        args.approved_by, args.approved_at_utc, args.frozen_version, args.approval_time_note,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
