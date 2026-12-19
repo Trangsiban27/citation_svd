@@ -27,7 +27,7 @@
 | Thuật toán, công thức, tham số | `E1_T0` và `E1_T1_k50`; config lock và ranking hashes hợp lệ; `k=50` được chọn ở development. | Không có dấu hiệu dùng test để đổi k, truy vấn, corpus hay phương pháp. |
 | Đánh giá, nhãn và test | 428 nhãn 0, 39 nhãn 1, 62 nhãn 2, 56 nhãn U; 7/30 complete-case, 23/30 unresolved-U; không có missing label/empty pool. Một người gán nhãn; reviewer chỉ audit read-only, không có inter-annotator agreement. | Qrels đủ 585 cặp và trạng thái query rõ; khả năng kết luận bị hạn chế bởi số complete-case và nhãn U. Phản hồi “Tiếp tục” được diễn giải để đóng băng, căn cứ này đã ghi trong manifest. |
 | Metrics và giả thuyết | Complete-case nDCG@10: TF-IDF 0,7442; LSA 0,1564; Δ −0,5878, CI 95% [−0,8128; −0,3236]. Các Δ `U→0/1/2` đều âm; span 0,2222. | Không đạt tiêu chí H1 nội bộ v6 (24/30 complete-case, CI cận dưới dương, ba Δ U dương và span ≤0,02). Không tuyên bố H1 được hỗ trợ. |
-| Nguồn lực và rủi ro | Review độc lập G9 chưa xong. G10 evidence hiện có M-09, M-11–M-14; M-10 còn thiếu thời gian audit/parser G1 đầy đủ và review G10 độc lập chưa thực hiện. | Không đóng Gate G9/G10 trong bản dự thảo này. |
+| Nguồn lực và rủi ro | Review độc lập G9 chưa xong. G10 evidence M-01–M-14 đã có; review G10 độc lập chưa thực hiện. | Không đóng Gate G9/G10 trong bản dự thảo này. |
 
 ## Quyết định dự thảo
 
@@ -44,5 +44,5 @@ Giữ nguyên v6 và lock G8. Không có căn cứ để `AMEND` phương pháp 
 ## Việc cần hoàn tất
 
 1. Reviewer độc lập đối chiếu G9 review với lock, script và summary; chỉ dùng qrels đã frozen, không tạo hoặc sửa nhãn.
-2. Hoàn tất hoặc ghi rõ trạng thái TE-08; M-09, M-11–M-14 đã có evidence G10, còn M-10 và review độc lập G10 theo checklist.
+2. Hoàn tất hoặc ghi rõ trạng thái TE-08; G10 M-01–M-14 có evidence, tiếp tục review độc lập G10 theo checklist.
 3. Sau khi review độc lập, cập nhật quyết định chính thức `KEEP / AMEND / BLOCK` và trạng thái gate; không sửa hồi tố ranking, qrels hay giả thuyết.

@@ -48,8 +48,8 @@ Qrels frozen có 585 cặp: 428 nhãn 0, 39 nhãn 1, 62 nhãn 2, 56 nhãn U; `re
 
 | Cấu hình | k | nDCG@10 ↑ | P@5 ↑ | MRR@10 ↑ | Thời gian dựng offline đã đo | Online nóng p50 / p95 mỗi query |
 |---|---:|---:|---:|---:|---|---:|
-| E1_T0 — Title TF-IDF | — | 0,7442 | 0,6000 | 0,7071 | TF-IDF 0,729 s; chưa gồm audit/parser G1 | 2,423 / 4,345 ms |
-| E1_T1 — Title LSA | 50 | 0,1564 | 0,1429 | 0,3214 | SVD 0,565 s; chưa gồm audit/parser G1 | 3,845 / 8,438 ms |
+| E1_T0 — Title TF-IDF | — | 0,7442 | 0,6000 | 0,7071 | Offline theo các profile bên dưới: tổng tham chiếu ≈701,505 s | 2,423 / 4,345 ms |
+| E1_T1 — Title LSA | 50 | 0,1564 | 0,1429 | 0,3214 | Offline theo các profile bên dưới: tổng tham chiếu ≈701,505 s | 3,845 / 8,438 ms |
 
 Δ nDCG@10 (LSA−TF-IDF) = −0,5878; median Δ = −0,5540; thắng/hòa/thua của LSA = 1/0/6. CI bootstrap ghép cặp 95% `[−0,8128; −0,3236]` (10.000 lần, seed 42, lấy mẫu theo cụm `information_need_id`). Kết quả chưa hỗ trợ H1 theo ngưỡng v6; không khái quát ngoài dữ liệu và qrels này.
 
@@ -71,6 +71,7 @@ Ba dòng U là kịch bản độ nhạy đồng nhất trên cùng 30 query, kh
 |---|---:|---:|---:|---:|---:|
 | E1_T0 / build TF-IDF | 2.887.992 | — | — | 215.945.216 byte (205,94 MiB) | 2,423 / 4,345 ms |
 | E1_T1 / build SVD k=50 | Cùng X: 2.887.992 | 7.804.328 | 4.311.928 | 226.775.040 byte (216,27 MiB) | 3,845 / 8,438 ms |
+| Audit CSV + title parser G1, một process | — | — | — | 74.842.112 byte (71,38 MiB) | — |
 | Corpus/title profile | — | — | — | 268.255.232 byte (255,83 MiB) | — |
 | Benchmark online, cả hai hệ thống nạp trong cùng process | — | — | — | 196.132.864 byte (187,05 MiB) | Theo hàng hệ thống phía trên |
 
@@ -117,12 +118,14 @@ OOV được đếm bằng analyzer của vectorizer đã khóa và vocabulary h
 
 | Bước offline đã profile | Thời gian tường gồm đọc/fit/lưu | Fit SVD riêng | Peak RSS tiến trình |
 |---|---:|---:|---:|
+| G1 audit 14 CSV, gồm SHA-256 từng file và scan CSV | 406,447 s | — | 74.842.112 byte chung với bước parser title trong process này |
+| G1 parser title, 40.521 bản ghi style 0 và ghi output | 1,121 s | — | — |
 | Corpus/title và quét fallback trên 14 CSV | 292,644 s | — | 268.255.232 byte (255,83 MiB) |
 | Build TF-IDF từ corpus đã dựng | 0,729 s | — | 215.945.216 byte (205,94 MiB) |
 | Build SVD/LSA k=50 từ matrix đã có | 0,565 s | 0,250 s | 226.775.040 byte (216,27 MiB) |
 | Online nóng, model/index đã nạp | Không đo bước nạp | — | 196.132.864 byte (187,05 MiB) |
 
-Ba profile offline đầu cộng lại khoảng 293,938 s. **M-10 còn mở**: tổng này chưa có thời gian audit/parser G1 ban đầu trên dữ liệu nguồn; corpus profile dùng sẵn `title_audit.csv`/`doi_audit.csv`. Online p50/p95 là hot in-memory, chưa gồm nạp model/index. Peak RSS đo theo tiến trình gồm runtime/thư viện.
+G1 audit + parser title mất 407,567 s; đây là lần đo riêng với output profile riêng, đối soát 14/14 file, 63.364.642 dòng, hash khớp manifest, title parser PASS count reconcile với full CSV audit. Corpus build profile dùng sẵn `title_audit.csv`/`doi_audit.csv` và quét fallback; TF-IDF/SVD cũng được dựng trong profile riêng nhưng hash/config khớp lock. Cộng thời gian bốn profile G1 audit/title + corpus/title + TF-IDF + SVD cho một tổng tham chiếu khoảng **701,505 s (11 phút 42 giây)**; đây là tổng số đo các giai đoạn riêng, không phải thời gian của một lệnh duy nhất. **M-10 đã hoàn tất** theo các giai đoạn offline đã đo. Online p50/p95 là end-to-end cho một query đã nạp model/index, gồm diagnostics/tokenize, transform, scoring và Top-10; cold-start/nạp model/index chưa đo. Peak RSS gồm runtime/thư viện.
 
 ## Nguồn và checksum
 
@@ -131,10 +134,11 @@ Ba profile offline đầu cộng lại khoảng 293,938 s. **M-10 còn mở**: t
 - Query diagnostics summary local: SHA-256 `ca0206211b49f63069790ea2b40689277029eadc04c5519674b1173f7b2d8cc2`; manifest `dfbdf2bc1506842ccd3b92eec5b231d9117bcc3bd99d5c33cd3db13e64529183`.
 - Online benchmark summary local: SHA-256 `2bcd3fc609b4f5b8c83010e8a135da3dcec0ecd4421166e247a3520dae24d2f6`; manifest `9d3af101845427a46df326940a238cba69486a48dfd36d3a86b45760a17b4c28`.
 - Corpus / TF-IDF / SVD profile summary SHA-256 lần lượt: `0d30319f438e72da0375b7232d4591a89ecb18cea07a9f733d45c797531ef579`, `d65e79a0e0af96bb309fc9a3a1d5b0b1e3e89a772fdb9f6365538263f9e683bb`, `2b72e14d9dc91244c30c4de93a065f567e9ec39f168d23c469049f95aa14c55c`.
+- G1 audit/title runtime profile summary local `data_processed/g10_offline_profile_current_14_v1/g1_audit_title_profile_20261219_full.json`, SHA-256 `d943f8568f94894f208e70b159b57ac1c12b2bdeababcc76393b62effa2108f9`; output audit/title profile và file cấp DOI giữ local.
 - Qrels, rankings, run tables, per-query metrics và profile chi tiết vẫn local trong `data_processed/`; không commit dữ liệu cấp DOI hay nhãn.
 
 ## Tiến độ G10
 
-- **Đã có bằng chứng:** M-01–M-09, M-11–M-14. Bảng A/A0/B/C1/C3/C4/D/D2/E nằm trong tài liệu này.
-- **Còn mở:** M-10 (chưa profile thời gian audit/parser G1 đầy đủ); REV-G10-01/02 (review độc lập), cùng G9 review độc lập đang BLOCK.
+- **Đã có bằng chứng:** M-01–M-14. Bảng A/A0/B/C1/C3/C4/D/D2/E nằm trong tài liệu này.
+- **Còn mở:** REV-G10-01/02 (review độc lập); G9 review độc lập vẫn BLOCK.
 - **Phạm vi:** kết quả thắng/thua mô tả đúng qrels đã khóa. Không có đủ hơn một trường hợp LSA thắng để lập 3–5 ví dụ thắng; ghi rõ thiếu mẫu thay vì bổ sung truy vấn/nhãn hoặc chọn từ test theo kết quả.
