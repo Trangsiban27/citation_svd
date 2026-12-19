@@ -28,7 +28,7 @@
 | G8. Chọn k, khóa test | P1 | [Điền] | Chọn k bằng dev; config lock và run IDs | Chưa | Chưa | Chưa |
 | G9. Chạy test và gán nhãn | P1 | Trangsiban27 | Pool A, qrels test, trạng thái mọi query được ghi | Review độc lập hoàn tất; duyệt có ghi chú, qrels được owner ratify sau metrics | PASS có ghi chú về thời điểm ratification | `11016e4`, `cac323b`, `9212477`, `e1c80da` (đã push main) |
 | G10. Metrics, robustness, hiệu năng | P1 | Trangsiban27 | nDCG/P@5/MRR, CI, U scenarios, OOV, RAM/latency, bảng kết quả | M-01–M-14 và review độc lập hoàn tất; duyệt có ghi chú | PASS có giới hạn mẫu đo | `cac323b`, `091f28f`, `618eb85`, `990c2d8`, `ccd45d7`, `56fbf36`, `eedcb71`, `b0df791`, `e1c80da` (đã push main) |
-| G11. Đối chứng mở rộng E3/E4/BM25 | P2 | [Điền] | Chỉ thực hiện khi E1/E2 hoàn tất, có nhãn riêng | Chưa | Chưa | Chưa |
+| G11. Đối chứng mở rộng E3/E4/BM25 | P2 | [Điền] | Chỉ thực hiện khi E1/E2 hoàn tất, có nhãn riêng | Tạm hoãn theo quyết định chủ dự án; chưa đóng | Chưa | Chưa |
 | G12. Báo cáo và nghiệm thu | P0/P1 | Trangsiban27 | Kết quả thật, truy vết và tài liệu tham khảo chính xác | Báo cáo/phụ lục đã được review bản nháp; RPT-01–06, 08–12, 15 có nội dung; RPT-07, 13–14 và review cuối còn mở | Chưa nghiệm thu | `0963b7c`, `40fd57a`, `548d3bc` (đã push main) |
 
 **Quy tắc tiến độ:** Chỉ qua mốc tiếp theo khi đầu ra của mốc trước đã được kiểm tra chéo, task rà soát đề cương của giai đoạn đã hoàn tất và các commit liên quan đã được đẩy lên GitHub. Không đưa số liệu khảo sát 14 CSV cục bộ thành kết quả chính thức nếu phần GIANT giảng viên giao chưa được xác nhận.
@@ -512,6 +512,8 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 **Gate G10:** PASS có ghi chú. M-01–M-14 có bằng chứng và review độc lập hoàn tất. Kết quả chỉ mô tả corpus/query/pool hiện hành; không tuyên bố H1 được hỗ trợ. Giữ công khai giới hạn cỡ mẫu development, parser gold, phạm vi 14 file, thời gian cold-start và cấu hình phần cứng.
 
 ## G11 — Đối chứng mở rộng, chỉ thực hiện khi E1/E2 xong (§5.8, §6.2.4)
+
+**Trạng thái:** Tạm hoãn theo quyết định chủ dự án ngày 19/12/2026 để ưu tiên hoàn thiện và tái lập pipeline chính theo cấu hình đã khóa trước khi mở rộng. Chưa chạy Pool B/C, E3/E4 hoặc BM25; không tạo nhãn mới và không thay đổi query set, qrels, k, test ranking hay metrics. Đây là hoãn tiến độ, **chưa phải** quyết định `SKIP_OPTIONAL`, nên G11 và các ô bên dưới vẫn chưa hoàn thành. Khi quay lại, cần xét điều kiện tiền đăng ký EX-01 vì thứ hạng E1 đã được xem; mọi phân tích mới phải được ghi rõ là thăm dò nếu không còn đáp ứng điều kiện tiền đăng ký.
 
 - [ ] **EX-01 [P2]** Chọn **9 test query trước khi xem thứ hạng** (3 L, 3 P, 3 S) để khảo sát độ nhạy pooling; ghi seed.
 - [ ] **EX-02 [P2]** Tạo **Pool B** từ union Top-20 của E1_T0/E1_T1, chấm thêm DOI ngoài Pool A; không thay đổi Top-10 gốc.

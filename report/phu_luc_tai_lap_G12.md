@@ -40,6 +40,8 @@ Parser gold không có: chủ dự án yêu cầu bỏ kiểm tra thủ công; �
 
 Code được khóa trong manifests: truy xuất `8ea7576`; chuẩn bị test/Pool A `3590d92`; evaluator test `cac323b`. `k=50` chọn từ development trước khi tạo test ranking; bootstrap 10.000 lần, seed 42. Query set là biên tập thủ công, không dùng seed lấy mẫu.
 
+Kiểm tra tính toàn vẹn bổ sung ngày 2026-12-19: SHA-256 của experiment lock, cấu hình TF-IDF, cấu hình SVD k=50 và query set lần lượt khớp các giá trị trên; ba commit mã nguồn được dẫn cũng tồn tại trong lịch sử Git cục bộ. Đây chỉ là kiểm tra hash và tham chiếu phiên bản, không phải chạy lại retrieval/evaluator hay xác nhận độc lập RPT-14. Không có tham số, query, qrels, ranking hoặc metric nào được thay đổi.
+
 ## 4. Development artifacts
 
 Các đường dẫn dưới đây là local, không được Git theo dõi. Hash xác nhận artifact chính xác dùng cho lựa chọn k và ví dụ Top-5 `DEV-L-01`.
