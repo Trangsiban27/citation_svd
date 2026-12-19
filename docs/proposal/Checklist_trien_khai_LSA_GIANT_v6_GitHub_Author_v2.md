@@ -625,7 +625,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 | G9 | `docs/proposal_reviews/G9_review.md` | KEEP; reviewer độc lập duyệt có ghi chú; owner ratify qrels sau metrics | v6 + AMEND qrels đã ban hành; không đổi RQ2/H1/metrics/ngưỡng | `11016e4`, `cac323b`, `9212477`, `e1c80da` (đã push main) | `lsa-reviewer-2` (independence=limited) |
 | G10 | `docs/proposal_reviews/G10_review.md` | KEEP; reviewer độc lập duyệt có ghi chú | v6, không đổi phương pháp/metrics/ngưỡng | Các commit đo G10; review `e1c80da` (đã push main) | `lsa-reviewer-2` (independence=limited) |
 | G11 | `docs/proposal_reviews/G11_review.md` | Chưa rà | Chưa xác định | Chưa có | [Điền] |
-| G12 | `docs/proposal_reviews/G12_draft_review.md` (review bản nháp, chưa phải review cuối) | AMEND_DRAFT; tiếp tục hoàn thiện, gate chưa nghiệm thu | v6; không đổi phương pháp/RQ2/H1/metrics/ngưỡng | `0963b7c` + commit review này | `lsa-reviewer-2` (independence=limited) |
+| G12 | `docs/proposal_reviews/G12_draft_review.md` (review bản nháp, chưa phải review cuối) | AMEND_DRAFT; tiếp tục hoàn thiện, gate chưa nghiệm thu | v6; không đổi phương pháp/RQ2/H1/metrics/ngưỡng | `0963b7c`, `40fd57a` (đã push main) | `lsa-reviewer-2` (independence=limited) |
 
 ---
 
