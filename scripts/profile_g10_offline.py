@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from build_lsa_embedding import build_embedding
+from build_title_corpus import build_corpus
 from build_tfidf_index import build_index
 
 
@@ -40,6 +41,8 @@ def profile(
     stage: str,
     lock_path: Path,
     corpus_dir: Path,
+    input_dir: Path,
+    data_root: Path,
     tfidf_dir: Path,
     tfidf_config: Path,
     lsa_config: Path,
@@ -60,7 +63,17 @@ def profile(
     lock = read_json(lock_path)
     started = time.perf_counter()
     fit_seconds = None
-    if stage == "tfidf":
+    if stage == "corpus":
+        metadata = build_corpus(input_dir, data_root, artifact_dir)
+        if (metadata["corpus_manifest_sha256"] != lock["corpus"]["corpus_manifest_sha256"]
+                or metadata["corpus_doi_list_sha256"] != lock["corpus"]["corpus_doi_sha256"]):
+            raise ValueError("Corpus profile rebuild không khớp corpus/DOI hashes đã khóa.")
+        fit_seconds = None
+        output_files = (artifact_dir / "corpus_manifest.csv", artifact_dir / "corpus_doi_list.txt",
+                        artifact_dir / "corpus_funnel.json")
+        input_files = (input_dir / "title_audit.csv", input_dir / "doi_audit.csv",
+                       Path("audit/assigned_files.csv"), Path("audit/manifest.csv"))
+    elif stage == "tfidf":
         metadata = build_index(corpus_dir, tfidf_config, artifact_dir)
         expected_matrix = lock["corpus"]["tfidf_matrix_sha256"]
         expected_map = lock["corpus"]["tfidf_index_map_sha256"]
@@ -110,17 +123,19 @@ def profile(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", choices=("tfidf", "lsa"), required=True)
+    parser.add_argument("--stage", choices=("corpus", "tfidf", "lsa"), required=True)
     parser.add_argument("--lock", type=Path, default=Path("config/experiment_config.lock.json"))
     parser.add_argument("--corpus-dir", type=Path, default=Path("/data/processed/corpus_title_current_14_v1"))
+    parser.add_argument("--input-dir", type=Path, default=Path("/data/processed/g1_audit_current_14"))
+    parser.add_argument("--data-root", type=Path, default=Path("/data/giant"))
     parser.add_argument("--tfidf-dir", type=Path, default=Path("/data/processed/tfidf_current_14_v1_checked"))
     parser.add_argument("--tfidf-config", type=Path, default=Path("config/tfidf_baseline_v1.json"))
     parser.add_argument("--lsa-config", type=Path, default=Path("config/svd_e1_test_k50_locked.json"))
     parser.add_argument("--artifact-dir", type=Path, required=True)
     parser.add_argument("--summary", type=Path, required=True)
     args = parser.parse_args()
-    result = profile(args.stage, args.lock, args.corpus_dir, args.tfidf_dir,
-                     args.tfidf_config, args.lsa_config, args.artifact_dir, args.summary)
+    result = profile(args.stage, args.lock, args.corpus_dir, args.input_dir, args.data_root,
+                     args.tfidf_dir, args.tfidf_config, args.lsa_config, args.artifact_dir, args.summary)
     print(json.dumps({
         "profile_id": result["profile_id"],
         "wall_seconds_including_read_fit_and_save": result["wall_seconds_including_read_fit_and_save"],
