@@ -459,7 +459,7 @@ Mỗi giai đoạn phải có **hai task rà soát**, thực hiện sau các tas
 
 ## G9 — Test chính E1, pooling, qrels và trạng thái truy vấn (§6.2.2–6.2.3)
 
-**Bằng chứng hiện có:** [Pool A, qrels nháp, audit và eligibility](../evidence/G9-test-pool-current-14-q40-v1.md); 585 cặp. Qrels draft SHA-256 `1dcdf0ca12351ad4a82e248e9956c6653f9f7dda0ef80e12871b50c6336c5c71`, đang chờ chủ dự án duyệt.
+**Bằng chứng hiện có:** [Pool A, qrels nháp, audit và eligibility](../evidence/G9-test-pool-current-14-q40-v1.md); 585 cặp. Qrels draft SHA-256 `1dcdf0ca12351ad4a82e248e9956c6653f9f7dda0ef80e12871b50c6336c5c71`, đang chờ chủ dự án duyệt; evidence/checklist/history commit `25f103b` đã push main.
 
 **Tiến độ owner review:** 585/585 nhãn đã lưu; `lsa-reviewer-2` audit read-only đủ 585 (546 `no_issue`, 37 `insufficient_evidence`, 2 `owner_review_needed`). Theo chỉ dẫn chủ dự án, 39/39 outcome bị gắn cờ đã đổi sang `U`, có change log và owner response; qrels nháp đã xuất. `TE-04` còn mở chờ duyệt/đóng băng qrels trước metrics. Bản nháp có 7/30 query complete-case, thấp hơn ngưỡng H1 24/30; chưa tính metrics.
 
